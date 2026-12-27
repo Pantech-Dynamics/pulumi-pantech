@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- Regenerated from the Terraform provider's 0.18.0 branch: `getDiskOfferings` takes `currency` and reports
+  `monthlyPriceMinor`, `getInstance` reports `userDataPresent` and `customImageId`, and the `baseUrl` description
+  says it must use https.
+
 ## [0.1.0] - unreleased
 
 First release, built from version 0.18.0 of the Pantech Terraform provider.

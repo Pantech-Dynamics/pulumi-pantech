@@ -200,7 +200,7 @@ export const getDatabaseEngines: typeof import("./getDatabaseEngines").getDataba
 export const getDatabaseEnginesOutput: typeof import("./getDatabaseEngines").getDatabaseEnginesOutput = null as any;
 utilities.lazyLoad(exports, ["getDatabaseEngines","getDatabaseEnginesOutput"], () => require("./getDatabaseEngines"));
 
-export { GetDiskOfferingsResult } from "./getDiskOfferings";
+export { GetDiskOfferingsArgs, GetDiskOfferingsResult, GetDiskOfferingsOutputArgs } from "./getDiskOfferings";
 export const getDiskOfferings: typeof import("./getDiskOfferings").getDiskOfferings = null as any;
 export const getDiskOfferingsOutput: typeof import("./getDiskOfferings").getDiskOfferingsOutput = null as any;
 utilities.lazyLoad(exports, ["getDiskOfferings","getDiskOfferingsOutput"], () => require("./getDiskOfferings"));

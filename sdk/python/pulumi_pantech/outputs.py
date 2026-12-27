@@ -4445,14 +4445,16 @@ class GetDiskOfferingsDiskOfferingResult(dict):
                  currency: _builtins.str,
                  custom_size: _builtins.bool,
                  hourly_price_minor: _builtins.int,
+                 monthly_price_minor: _builtins.int,
                  name: _builtins.str,
                  size_gb: _builtins.int,
                  slug: _builtins.str,
                  storage_type: _builtins.str):
         """
-        :param _builtins.str currency: Currency of the price.
+        :param _builtins.str currency: Currency of the prices: "NGN" or "USD".
         :param _builtins.bool custom_size: True when the size is chosen with `size_gb` when the volume is ordered.
-        :param _builtins.int hourly_price_minor: Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+        :param _builtins.int hourly_price_minor: Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
+        :param _builtins.int monthly_price_minor: Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `size_gb`.
         :param _builtins.str name: Display name of the offering.
         :param _builtins.int size_gb: Size in gigabytes for a fixed offering, or null for a customized one.
         :param _builtins.str slug: Stable short name of the offering, used as `disk_offering_slug`.
@@ -4461,6 +4463,7 @@ class GetDiskOfferingsDiskOfferingResult(dict):
         pulumi.set(__self__, "currency", currency)
         pulumi.set(__self__, "custom_size", custom_size)
         pulumi.set(__self__, "hourly_price_minor", hourly_price_minor)
+        pulumi.set(__self__, "monthly_price_minor", monthly_price_minor)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "size_gb", size_gb)
         pulumi.set(__self__, "slug", slug)
@@ -4470,7 +4473,7 @@ class GetDiskOfferingsDiskOfferingResult(dict):
     @pulumi.getter
     def currency(self) -> _builtins.str:
         """
-        Currency of the price.
+        Currency of the prices: "NGN" or "USD".
         """
         return pulumi.get(self, "currency")
 
@@ -4486,9 +4489,17 @@ class GetDiskOfferingsDiskOfferingResult(dict):
     @pulumi.getter(name="hourlyPriceMinor")
     def hourly_price_minor(self) -> _builtins.int:
         """
-        Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+        Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
         """
         return pulumi.get(self, "hourly_price_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="monthlyPriceMinor")
+    def monthly_price_minor(self) -> _builtins.int:
+        """
+        Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `size_gb`.
+        """
+        return pulumi.get(self, "monthly_price_minor")
 
     @_builtins.property
     @pulumi.getter

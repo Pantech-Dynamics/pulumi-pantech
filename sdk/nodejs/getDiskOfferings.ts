@@ -18,18 +18,38 @@ import * as utilities from "./utilities";
  * const all = pantech.getDiskOfferings({});
  * export const localOfferings = all.then(all => .filter(o => o.storageType == "local").map(o => (o.slug)));
  * export const customizedOfferings = all.then(all => .filter(o => o.customSize).map(o => (o.slug)));
+ * const usd = pantech.getDiskOfferings({
+ *     currency: "USD",
+ * });
+ * export const monthlyUsd = usd.then(usd => .reduce((__obj, o) => ({ ...__obj, [o.slug]: o.monthlyPriceMinor / 100 }), {}));
  * ```
  */
-export function getDiskOfferings(opts?: pulumi.InvokeOptions): Promise<GetDiskOfferingsResult> {
+export function getDiskOfferings(args?: GetDiskOfferingsArgs, opts?: pulumi.InvokeOptions): Promise<GetDiskOfferingsResult> {
+    args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("pantech:index/getDiskOfferings:getDiskOfferings", {
+        "currency": args.currency,
     }, opts);
+}
+
+/**
+ * A collection of arguments for invoking getDiskOfferings.
+ */
+export interface GetDiskOfferingsArgs {
+    /**
+     * Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+     */
+    currency?: string;
 }
 
 /**
  * A collection of values returned by getDiskOfferings.
  */
 export interface GetDiskOfferingsResult {
+    /**
+     * Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+     */
+    readonly currency?: string;
     /**
      * The available disk offerings.
      */
@@ -51,10 +71,26 @@ export interface GetDiskOfferingsResult {
  * const all = pantech.getDiskOfferings({});
  * export const localOfferings = all.then(all => .filter(o => o.storageType == "local").map(o => (o.slug)));
  * export const customizedOfferings = all.then(all => .filter(o => o.customSize).map(o => (o.slug)));
+ * const usd = pantech.getDiskOfferings({
+ *     currency: "USD",
+ * });
+ * export const monthlyUsd = usd.then(usd => .reduce((__obj, o) => ({ ...__obj, [o.slug]: o.monthlyPriceMinor / 100 }), {}));
  * ```
  */
-export function getDiskOfferingsOutput(opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDiskOfferingsResult> {
+export function getDiskOfferingsOutput(args?: GetDiskOfferingsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDiskOfferingsResult> {
+    args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("pantech:index/getDiskOfferings:getDiskOfferings", {
+        "currency": args.currency,
     }, opts);
+}
+
+/**
+ * A collection of arguments for invoking getDiskOfferings.
+ */
+export interface GetDiskOfferingsOutputArgs {
+    /**
+     * Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+     */
+    currency?: pulumi.Input<string | undefined>;
 }

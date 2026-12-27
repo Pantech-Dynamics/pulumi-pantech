@@ -26,10 +26,13 @@ class GetInstanceResult:
     """
     A collection of values returned by getInstance.
     """
-    def __init__(__self__, created_at=None, deletion_protection=None, desired_state=None, encrypted=None, id=None, image_slug=None, name=None, network_id=None, observed_state=None, plan_slug=None, private_ipv4=None, public_ipv4=None, region=None, security_group_id=None, subnet_id=None, tags=None, zone=None):
+    def __init__(__self__, created_at=None, custom_image_id=None, deletion_protection=None, desired_state=None, encrypted=None, id=None, image_slug=None, name=None, network_id=None, observed_state=None, plan_slug=None, private_ipv4=None, public_ipv4=None, region=None, security_group_id=None, subnet_id=None, tags=None, user_data_present=None, zone=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
+        if custom_image_id and not isinstance(custom_image_id, str):
+            raise TypeError("Expected argument 'custom_image_id' to be a str")
+        pulumi.set(__self__, "custom_image_id", custom_image_id)
         if deletion_protection and not isinstance(deletion_protection, bool):
             raise TypeError("Expected argument 'deletion_protection' to be a bool")
         pulumi.set(__self__, "deletion_protection", deletion_protection)
@@ -75,6 +78,9 @@ class GetInstanceResult:
         if tags and not isinstance(tags, dict):
             raise TypeError("Expected argument 'tags' to be a dict")
         pulumi.set(__self__, "tags", tags)
+        if user_data_present and not isinstance(user_data_present, bool):
+            raise TypeError("Expected argument 'user_data_present' to be a bool")
+        pulumi.set(__self__, "user_data_present", user_data_present)
         if zone and not isinstance(zone, str):
             raise TypeError("Expected argument 'zone' to be a str")
         pulumi.set(__self__, "zone", zone)
@@ -86,6 +92,14 @@ class GetInstanceResult:
         When the instance was created, in RFC 3339 UTC, to the second.
         """
         return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="customImageId")
+    def custom_image_id(self) -> _builtins.str:
+        """
+        Custom image (cimg_...) the instance was created or last rebuilt from, or null when it runs a catalogue image.
+        """
+        return pulumi.get(self, "custom_image_id")
 
     @_builtins.property
     @pulumi.getter(name="deletionProtection")
@@ -208,6 +222,14 @@ class GetInstanceResult:
         return pulumi.get(self, "tags")
 
     @_builtins.property
+    @pulumi.getter(name="userDataPresent")
+    def user_data_present(self) -> _builtins.bool:
+        """
+        Whether the instance was created, or last rebuilt, with a first-boot user data script. The script itself is never returned: it may hold secrets.
+        """
+        return pulumi.get(self, "user_data_present")
+
+    @_builtins.property
     @pulumi.getter
     def zone(self) -> _builtins.str:
         """
@@ -223,6 +245,7 @@ class AwaitableGetInstanceResult(GetInstanceResult):
             yield self
         return GetInstanceResult(
             created_at=self.created_at,
+            custom_image_id=self.custom_image_id,
             deletion_protection=self.deletion_protection,
             desired_state=self.desired_state,
             encrypted=self.encrypted,
@@ -238,6 +261,7 @@ class AwaitableGetInstanceResult(GetInstanceResult):
             security_group_id=self.security_group_id,
             subnet_id=self.subnet_id,
             tags=self.tags,
+            user_data_present=self.user_data_present,
             zone=self.zone)
 
 
@@ -269,6 +293,7 @@ def get_instance(id: Optional[_builtins.str] = None,
 
     return AwaitableGetInstanceResult(
         created_at=pulumi.get(__ret__, 'created_at'),
+        custom_image_id=pulumi.get(__ret__, 'custom_image_id'),
         deletion_protection=pulumi.get(__ret__, 'deletion_protection'),
         desired_state=pulumi.get(__ret__, 'desired_state'),
         encrypted=pulumi.get(__ret__, 'encrypted'),
@@ -284,6 +309,7 @@ def get_instance(id: Optional[_builtins.str] = None,
         security_group_id=pulumi.get(__ret__, 'security_group_id'),
         subnet_id=pulumi.get(__ret__, 'subnet_id'),
         tags=pulumi.get(__ret__, 'tags'),
+        user_data_present=pulumi.get(__ret__, 'user_data_present'),
         zone=pulumi.get(__ret__, 'zone'))
 def get_instance_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                         name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -312,6 +338,7 @@ def get_instance_output(id: pulumi.Input[Optional[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke_output('pantech:index/getInstance:getInstance', __args__, opts=opts, typ=GetInstanceResult)
     return __ret__.apply(lambda __response__: GetInstanceResult(
         created_at=pulumi.get(__response__, 'created_at'),
+        custom_image_id=pulumi.get(__response__, 'custom_image_id'),
         deletion_protection=pulumi.get(__response__, 'deletion_protection'),
         desired_state=pulumi.get(__response__, 'desired_state'),
         encrypted=pulumi.get(__response__, 'encrypted'),
@@ -327,4 +354,5 @@ def get_instance_output(id: pulumi.Input[Optional[_builtins.str]] = None,
         security_group_id=pulumi.get(__response__, 'security_group_id'),
         subnet_id=pulumi.get(__response__, 'subnet_id'),
         tags=pulumi.get(__response__, 'tags'),
+        user_data_present=pulumi.get(__response__, 'user_data_present'),
         zone=pulumi.get(__response__, 'zone')))

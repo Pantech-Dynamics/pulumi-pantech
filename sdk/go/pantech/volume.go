@@ -28,7 +28,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := pantech.GetDiskOfferings(ctx, map[string]interface{}{}, nil)
+//			_, err := pantech.GetDiskOfferings(ctx, &pantech.GetDiskOfferingsArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}

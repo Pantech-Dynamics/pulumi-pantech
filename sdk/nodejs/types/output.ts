@@ -804,7 +804,7 @@ export interface GetDatabaseEnginesEngineVersion {
 
 export interface GetDiskOfferingsDiskOffering {
     /**
-     * Currency of the price.
+     * Currency of the prices: "NGN" or "USD".
      */
     currency: string;
     /**
@@ -812,9 +812,13 @@ export interface GetDiskOfferingsDiskOffering {
      */
     customSize: boolean;
     /**
-     * Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+     * Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
      */
     hourlyPriceMinor: number;
+    /**
+     * Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `sizeGb`.
+     */
+    monthlyPriceMinor: number;
     /**
      * Display name of the offering.
      */

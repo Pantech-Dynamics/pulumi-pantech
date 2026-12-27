@@ -20,7 +20,7 @@ type Provider struct {
 
 	// API key (starts with PAN_). Can also be set with the PANTECH_API_KEY environment variable (PANTECHDYNAMICS_API_KEY also works).
 	ApiKey pulumi.StringPtrOutput `pulumi:"apiKey"`
-	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
 	BaseUrl pulumi.StringPtrOutput `pulumi:"baseUrl"`
 	// How long a single API request may take before it is abandoned, as a duration such as "90s" or "2m". Defaults to 60s. Raise it if the API is slow: some calls have taken over a minute. A request that times out is retried where it is safe to, so a call can take up to three times this long. It does not limit how long an apply waits for a resource: that is the timeouts argument on each resource. Can also be set with the PANTECH_REQUEST_TIMEOUT environment variable (PANTECHDYNAMICS_REQUEST_TIMEOUT also works).
 	RequestTimeout pulumi.StringPtrOutput `pulumi:"requestTimeout"`
@@ -67,7 +67,7 @@ func NewProvider(ctx *pulumi.Context,
 type providerArgs struct {
 	// API key (starts with PAN_). Can also be set with the PANTECH_API_KEY environment variable (PANTECHDYNAMICS_API_KEY also works).
 	ApiKey *string `pulumi:"apiKey"`
-	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
 	BaseUrl *string `pulumi:"baseUrl"`
 	// How long a single API request may take before it is abandoned, as a duration such as "90s" or "2m". Defaults to 60s. Raise it if the API is slow: some calls have taken over a minute. A request that times out is retried where it is safe to, so a call can take up to three times this long. It does not limit how long an apply waits for a resource: that is the timeouts argument on each resource. Can also be set with the PANTECH_REQUEST_TIMEOUT environment variable (PANTECHDYNAMICS_REQUEST_TIMEOUT also works).
 	RequestTimeout *string `pulumi:"requestTimeout"`
@@ -77,7 +77,7 @@ type providerArgs struct {
 type ProviderArgs struct {
 	// API key (starts with PAN_). Can also be set with the PANTECH_API_KEY environment variable (PANTECHDYNAMICS_API_KEY also works).
 	ApiKey pulumi.StringPtrInput
-	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+	// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
 	BaseUrl pulumi.StringPtrInput
 	// How long a single API request may take before it is abandoned, as a duration such as "90s" or "2m". Defaults to 60s. Raise it if the API is slow: some calls have taken over a minute. A request that times out is retried where it is safe to, so a call can take up to three times this long. It does not limit how long an apply waits for a resource: that is the timeouts argument on each resource. Can also be set with the PANTECH_REQUEST_TIMEOUT environment variable (PANTECHDYNAMICS_REQUEST_TIMEOUT also works).
 	RequestTimeout pulumi.StringPtrInput
@@ -148,7 +148,7 @@ func (o ProviderOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiKey }).(pulumi.StringPtrOutput)
 }
 
-// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+// Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
 func (o ProviderOutput) BaseUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.BaseUrl }).(pulumi.StringPtrOutput)
 }

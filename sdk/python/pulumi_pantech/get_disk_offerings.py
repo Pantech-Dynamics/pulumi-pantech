@@ -27,13 +27,24 @@ class GetDiskOfferingsResult:
     """
     A collection of values returned by getDiskOfferings.
     """
-    def __init__(__self__, disk_offerings=None, id=None):
+    def __init__(__self__, currency=None, disk_offerings=None, id=None):
+        if currency and not isinstance(currency, str):
+            raise TypeError("Expected argument 'currency' to be a str")
+        pulumi.set(__self__, "currency", currency)
         if disk_offerings and not isinstance(disk_offerings, list):
             raise TypeError("Expected argument 'disk_offerings' to be a list")
         pulumi.set(__self__, "disk_offerings", disk_offerings)
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def currency(self) -> Optional[_builtins.str]:
+        """
+        Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+        """
+        return pulumi.get(self, "currency")
 
     @_builtins.property
     @pulumi.getter(name="diskOfferings")
@@ -58,11 +69,13 @@ class AwaitableGetDiskOfferingsResult(GetDiskOfferingsResult):
         if False:
             yield self
         return GetDiskOfferingsResult(
+            currency=self.currency,
             disk_offerings=self.disk_offerings,
             id=self.id)
 
 
-def get_disk_offerings(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDiskOfferingsResult:
+def get_disk_offerings(currency: Optional[_builtins.str] = None,
+                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDiskOfferingsResult:
     """
     Lists the disk offerings a volume can be ordered with. Use an offering's slug as the `disk_offering_slug` of a pantech.Volume. The storage type matters: local storage offerings can be attached directly to instances.
 
@@ -75,16 +88,24 @@ def get_disk_offerings(opts: Optional[pulumi.InvokeOptions] = None) -> Awaitable
     all = pantech.get_disk_offerings()
     pulumi.export("localOfferings", [o.slug for o in all.disk_offerings if o.storage_type == "local"])
     pulumi.export("customizedOfferings", [o.slug for o in all.disk_offerings if o.custom_size])
+    usd = pantech.get_disk_offerings(currency="USD")
+    pulumi.export("monthlyUsd", {o.slug: float(o.monthly_price_minor) / float(100) for o in usd.disk_offerings})
     ```
+
+
+    :param _builtins.str currency: Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
     """
     __args__ = dict()
+    __args__['currency'] = currency
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('pantech:index/getDiskOfferings:getDiskOfferings', __args__, opts=opts, typ=GetDiskOfferingsResult).value
 
     return AwaitableGetDiskOfferingsResult(
+        currency=pulumi.get(__ret__, 'currency'),
         disk_offerings=pulumi.get(__ret__, 'disk_offerings'),
         id=pulumi.get(__ret__, 'id'))
-def get_disk_offerings_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiskOfferingsResult]:
+def get_disk_offerings_output(currency: pulumi.Input[Optional[_builtins.str]] = None,
+                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDiskOfferingsResult]:
     """
     Lists the disk offerings a volume can be ordered with. Use an offering's slug as the `disk_offering_slug` of a pantech.Volume. The storage type matters: local storage offerings can be attached directly to instances.
 
@@ -97,11 +118,18 @@ def get_disk_offerings_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.
     all = pantech.get_disk_offerings()
     pulumi.export("localOfferings", [o.slug for o in all.disk_offerings if o.storage_type == "local"])
     pulumi.export("customizedOfferings", [o.slug for o in all.disk_offerings if o.custom_size])
+    usd = pantech.get_disk_offerings(currency="USD")
+    pulumi.export("monthlyUsd", {o.slug: float(o.monthly_price_minor) / float(100) for o in usd.disk_offerings})
     ```
+
+
+    :param _builtins.str currency: Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
     """
     __args__ = dict()
+    __args__['currency'] = currency
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('pantech:index/getDiskOfferings:getDiskOfferings', __args__, opts=opts, typ=GetDiskOfferingsResult)
     return __ret__.apply(lambda __response__: GetDiskOfferingsResult(
+        currency=pulumi.get(__response__, 'currency'),
         disk_offerings=pulumi.get(__response__, 'disk_offerings'),
         id=pulumi.get(__response__, 'id')))

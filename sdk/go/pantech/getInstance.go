@@ -61,6 +61,8 @@ type LookupInstanceArgs struct {
 type LookupInstanceResult struct {
 	// When the instance was created, in RFC 3339 UTC, to the second.
 	CreatedAt string `pulumi:"createdAt"`
+	// Custom image (cimg_...) the instance was created or last rebuilt from, or null when it runs a catalogue image.
+	CustomImageId string `pulumi:"customImageId"`
 	// Whether deletion of the instance is refused (set by Pantech support).
 	DeletionProtection bool `pulumi:"deletionProtection"`
 	// "running" or "stopped", as last requested.
@@ -91,6 +93,8 @@ type LookupInstanceResult struct {
 	SubnetId string `pulumi:"subnetId"`
 	// Key and value labels of the instance.
 	Tags map[string]string `pulumi:"tags"`
+	// Whether the instance was created, or last rebuilt, with a first-boot user data script. The script itself is never returned: it may hold secrets.
+	UserDataPresent bool `pulumi:"userDataPresent"`
 	// Zone the instance is in.
 	Zone string `pulumi:"zone"`
 }
@@ -130,6 +134,11 @@ func (o LookupInstanceResultOutput) ToLookupInstanceResultOutputWithContext(ctx 
 // When the instance was created, in RFC 3339 UTC, to the second.
 func (o LookupInstanceResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupInstanceResult) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// Custom image (cimg_...) the instance was created or last rebuilt from, or null when it runs a catalogue image.
+func (o LookupInstanceResultOutput) CustomImageId() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupInstanceResult) string { return v.CustomImageId }).(pulumi.StringOutput)
 }
 
 // Whether deletion of the instance is refused (set by Pantech support).
@@ -205,6 +214,11 @@ func (o LookupInstanceResultOutput) SubnetId() pulumi.StringOutput {
 // Key and value labels of the instance.
 func (o LookupInstanceResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupInstanceResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// Whether the instance was created, or last rebuilt, with a first-boot user data script. The script itself is never returned: it may hold secrets.
+func (o LookupInstanceResultOutput) UserDataPresent() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupInstanceResult) bool { return v.UserDataPresent }).(pulumi.BoolOutput)
 }
 
 // Zone the instance is in.

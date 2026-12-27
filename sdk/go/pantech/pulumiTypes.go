@@ -11733,12 +11733,14 @@ func (o GetDatabaseEnginesEngineVersionArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetDiskOfferingsDiskOffering struct {
-	// Currency of the price.
+	// Currency of the prices: "NGN" or "USD".
 	Currency string `pulumi:"currency"`
 	// True when the size is chosen with `sizeGb` when the volume is ordered.
 	CustomSize bool `pulumi:"customSize"`
-	// Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+	// Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
 	HourlyPriceMinor int `pulumi:"hourlyPriceMinor"`
+	// Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `sizeGb`.
+	MonthlyPriceMinor int `pulumi:"monthlyPriceMinor"`
 	// Display name of the offering.
 	Name string `pulumi:"name"`
 	// Size in gigabytes for a fixed offering, or null for a customized one.
@@ -11761,12 +11763,14 @@ type GetDiskOfferingsDiskOfferingInput interface {
 }
 
 type GetDiskOfferingsDiskOfferingArgs struct {
-	// Currency of the price.
+	// Currency of the prices: "NGN" or "USD".
 	Currency pulumi.StringInput `pulumi:"currency"`
 	// True when the size is chosen with `sizeGb` when the volume is ordered.
 	CustomSize pulumi.BoolInput `pulumi:"customSize"`
-	// Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+	// Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
 	HourlyPriceMinor pulumi.IntInput `pulumi:"hourlyPriceMinor"`
+	// Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `sizeGb`.
+	MonthlyPriceMinor pulumi.IntInput `pulumi:"monthlyPriceMinor"`
 	// Display name of the offering.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Size in gigabytes for a fixed offering, or null for a customized one.
@@ -11828,7 +11832,7 @@ func (o GetDiskOfferingsDiskOfferingOutput) ToGetDiskOfferingsDiskOfferingOutput
 	return o
 }
 
-// Currency of the price.
+// Currency of the prices: "NGN" or "USD".
 func (o GetDiskOfferingsDiskOfferingOutput) Currency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiskOfferingsDiskOffering) string { return v.Currency }).(pulumi.StringOutput)
 }
@@ -11838,9 +11842,14 @@ func (o GetDiskOfferingsDiskOfferingOutput) CustomSize() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDiskOfferingsDiskOffering) bool { return v.CustomSize }).(pulumi.BoolOutput)
 }
 
-// Price per hour, in minor currency units (for example kobo). For a customized offering this is the price per gigabyte per hour.
+// Price per hour, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per hour.
 func (o GetDiskOfferingsDiskOfferingOutput) HourlyPriceMinor() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDiskOfferingsDiskOffering) int { return v.HourlyPriceMinor }).(pulumi.IntOutput)
+}
+
+// Price of a 730-hour month, in minor currency units (kobo or cents). For a customized offering this is the price per gigabyte per month: multiply by `sizeGb`.
+func (o GetDiskOfferingsDiskOfferingOutput) MonthlyPriceMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDiskOfferingsDiskOffering) int { return v.MonthlyPriceMinor }).(pulumi.IntOutput)
 }
 
 // Display name of the offering.

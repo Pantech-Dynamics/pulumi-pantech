@@ -27,38 +27,63 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			all, err := pantech.GetDiskOfferings(ctx, map[string]interface{}{}, nil)
+//			all, err := pantech.GetDiskOfferings(ctx, &pantech.GetDiskOfferingsArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
 //			ctx.Export("localOfferings", pulumi.Array("TODO: For expression"))
 //			ctx.Export("customizedOfferings", pulumi.Array("TODO: For expression"))
+//			usd, err := pantech.GetDiskOfferings(ctx, &pantech.GetDiskOfferingsArgs{
+//				Currency: pulumi.StringRef("USD"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("monthlyUsd", pulumi.ToFloat64Map("TODO: For expression"))
 //			return nil
 //		})
 //	}
 //
 // ```
-func GetDiskOfferings(ctx *pulumi.Context, opts ...pulumi.InvokeOption) (*GetDiskOfferingsResult, error) {
+func GetDiskOfferings(ctx *pulumi.Context, args *GetDiskOfferingsArgs, opts ...pulumi.InvokeOption) (*GetDiskOfferingsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDiskOfferingsResult
-	err := ctx.Invoke("pantech:index/getDiskOfferings:getDiskOfferings", nil, &rv, opts...)
+	err := ctx.Invoke("pantech:index/getDiskOfferings:getDiskOfferings", args, &rv, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return &rv, nil
 }
 
+// A collection of arguments for invoking getDiskOfferings.
+type GetDiskOfferingsArgs struct {
+	// Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+	Currency *string `pulumi:"currency"`
+}
+
 // A collection of values returned by getDiskOfferings.
 type GetDiskOfferingsResult struct {
+	// Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+	Currency *string `pulumi:"currency"`
 	// The available disk offerings.
 	DiskOfferings []GetDiskOfferingsDiskOffering `pulumi:"diskOfferings"`
 	// Always "diskOfferings". Present because every data source needs an id.
 	Id string `pulumi:"id"`
 }
 
-func GetDiskOfferingsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) GetDiskOfferingsResultOutput {
+func GetDiskOfferingsOutput(ctx *pulumi.Context, args GetDiskOfferingsOutputArgs, opts ...pulumi.InvokeOption) GetDiskOfferingsResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("pantech:index/getDiskOfferings:getDiskOfferings", nil, GetDiskOfferingsResultOutput{}, options).(GetDiskOfferingsResultOutput)
+	return ctx.InvokeOutput("pantech:index/getDiskOfferings:getDiskOfferings", args, GetDiskOfferingsResultOutput{}, options).(GetDiskOfferingsResultOutput)
+}
+
+// A collection of arguments for invoking getDiskOfferings.
+type GetDiskOfferingsOutputArgs struct {
+	// Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+	Currency pulumi.StringPtrInput `pulumi:"currency"`
+}
+
+func (GetDiskOfferingsOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDiskOfferingsArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getDiskOfferings.
@@ -74,6 +99,11 @@ func (o GetDiskOfferingsResultOutput) ToGetDiskOfferingsResultOutput() GetDiskOf
 
 func (o GetDiskOfferingsResultOutput) ToGetDiskOfferingsResultOutputWithContext(ctx context.Context) GetDiskOfferingsResultOutput {
 	return o
+}
+
+// Price the offerings in "NGN" or "USD". Leave it out to use your organization's billing currency, which is what you are charged in.
+func (o GetDiskOfferingsResultOutput) Currency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetDiskOfferingsResult) *string { return v.Currency }).(pulumi.StringPtrOutput)
 }
 
 // The available disk offerings.

@@ -26,7 +26,7 @@ class ProviderArgs:
         The set of arguments for constructing a Provider resource.
 
         :param pulumi.Input[_builtins.str] api_key: API key (starts with PAN_). Can also be set with the PANTECH_API_KEY environment variable (PANTECHDYNAMICS_API_KEY also works).
-        :param pulumi.Input[_builtins.str] base_url: Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+        :param pulumi.Input[_builtins.str] base_url: Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
         :param pulumi.Input[_builtins.str] request_timeout: How long a single API request may take before it is abandoned, as a duration such as "90s" or "2m". Defaults to 60s. Raise it if the API is slow: some calls have taken over a minute. A request that times out is retried where it is safe to, so a call can take up to three times this long. It does not limit how long an apply waits for a resource: that is the timeouts argument on each resource. Can also be set with the PANTECH_REQUEST_TIMEOUT environment variable (PANTECHDYNAMICS_REQUEST_TIMEOUT also works).
         """
         if api_key is None:
@@ -58,7 +58,7 @@ class ProviderArgs:
     @pulumi.getter(name="baseUrl")
     def base_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+        Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
         """
         return pulumi.get(self, "base_url")
 
@@ -99,7 +99,7 @@ class Provider(pulumi.ProviderResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] api_key: API key (starts with PAN_). Can also be set with the PANTECH_API_KEY environment variable (PANTECHDYNAMICS_API_KEY also works).
-        :param pulumi.Input[_builtins.str] base_url: Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+        :param pulumi.Input[_builtins.str] base_url: Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
         :param pulumi.Input[_builtins.str] request_timeout: How long a single API request may take before it is abandoned, as a duration such as "90s" or "2m". Defaults to 60s. Raise it if the API is slow: some calls have taken over a minute. A request that times out is retried where it is safe to, so a call can take up to three times this long. It does not limit how long an apply waits for a resource: that is the timeouts argument on each resource. Can also be set with the PANTECH_REQUEST_TIMEOUT environment variable (PANTECHDYNAMICS_REQUEST_TIMEOUT also works).
         """
         ...
@@ -171,7 +171,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter(name="baseUrl")
     def base_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
+        Base URL of the Pantech Dynamics public API, including the /public/v1 prefix: https://api.pantechdynamics.com/public/v1 in production. It must use https, so the API key is never sent unencrypted (plain http is accepted only for a loopback address on the same machine, for local testing). A wrong prefix makes every call fail with 404 GATEWAY_NO_ROUTE. Can also be set with the PANTECH_BASE_URL environment variable (PANTECHDYNAMICS_BASE_URL also works).
         """
         return pulumi.get(self, "base_url")
 

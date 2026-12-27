@@ -51,6 +51,10 @@ export interface GetInstanceResult {
      */
     readonly createdAt: string;
     /**
+     * Custom image (cimg_...) the instance was created or last rebuilt from, or null when it runs a catalogue image.
+     */
+    readonly customImageId: string;
+    /**
      * Whether deletion of the instance is refused (set by Pantech support).
      */
     readonly deletionProtection: boolean;
@@ -110,6 +114,10 @@ export interface GetInstanceResult {
      * Key and value labels of the instance.
      */
     readonly tags: {[key: string]: string};
+    /**
+     * Whether the instance was created, or last rebuilt, with a first-boot user data script. The script itself is never returned: it may hold secrets.
+     */
+    readonly userDataPresent: boolean;
     /**
      * Zone the instance is in.
      */
