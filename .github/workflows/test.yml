@@ -75,6 +75,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      # The bridge shells out to the Pulumi CLI to generate each SDK. Pinned to
+      # the version the committed SDKs were generated with, so the diff check
+      # below compares like with like.
+      - uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
+        with:
+          pulumi-version: 3.283.0
       - name: Generate and build the SDKs
         run: make build_sdks
       - name: Check the committed SDKs are current
