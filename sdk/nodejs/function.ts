@@ -97,7 +97,7 @@ export class Function extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
      */
     declare public readonly runtime: pulumi.Output<string>;
     /**
@@ -251,7 +251,7 @@ export interface FunctionState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
      */
     runtime?: pulumi.Input<string | undefined>;
     /**
@@ -318,7 +318,7 @@ export interface FunctionArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+     * The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
      */
     runtime: pulumi.Input<string>;
     /**

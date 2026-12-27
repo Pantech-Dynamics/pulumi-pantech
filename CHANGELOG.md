@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- `Function.runtime` accepts `go1.27` (Go 1.27); `go1.25` is deprecated but still deploys.
 - Regenerated from the Terraform provider's 0.18.0 branch: `getDiskOfferings` takes `currency` and reports
   `monthlyPriceMinor`, `getInstance` reports `userDataPresent` and `customImageId`, and the `baseUrl` description
   says it must use https.

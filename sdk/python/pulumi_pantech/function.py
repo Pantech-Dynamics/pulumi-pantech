@@ -40,7 +40,7 @@ class FunctionArgs:
         The set of arguments for constructing a Function resource.
 
         :param pulumi.Input[_builtins.str] name: 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
-        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         :param pulumi.Input[_builtins.str] zone_id: The zone it runs in, such as "af-abj-1". Changing it replaces the function.
         :param pulumi.Input[_builtins.str] auth: Who may call its URL: "key" (callers send one of its pantech.FunctionKey keys; the default) or "public" (anyone with the URL).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment: Environment variables, by name. Names are letters, digits and underscores, not starting with a digit or PANTECH_; at most 4 KiB in all, secrets included.
@@ -98,7 +98,7 @@ class FunctionArgs:
     @pulumi.getter
     def runtime(self) -> pulumi.Input[_builtins.str]:
         """
-        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         """
         return pulumi.get(self, "runtime")
 
@@ -296,7 +296,7 @@ class _FunctionState:
         :param pulumi.Input[_builtins.int] max_concurrency: The most calls it runs at once, 1 to 50. Defaults to the platform's (10).
         :param pulumi.Input[_builtins.int] memory_mib: Memory per instance: 128 (the default), 256, 512, 1024 or 2048 MiB.
         :param pulumi.Input[_builtins.str] name: 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
-        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] secret_environment: Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
         :param pulumi.Input[_builtins.str] source_code: The code as one file, at most 256 KiB, named by `source_filename`. Set this or `source_zip`.
         :param pulumi.Input[_builtins.str] source_filename: The file name of `source_code`, with no folders, such as "index.mjs", "main.py" or "handler.go". Required with `source_code`.
@@ -471,7 +471,7 @@ class _FunctionState:
     @pulumi.getter
     def runtime(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         """
         return pulumi.get(self, "runtime")
 
@@ -627,7 +627,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_concurrency: The most calls it runs at once, 1 to 50. Defaults to the platform's (10).
         :param pulumi.Input[_builtins.int] memory_mib: Memory per instance: 128 (the default), 256, 512, 1024 or 2048 MiB.
         :param pulumi.Input[_builtins.str] name: 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
-        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] secret_environment: Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
         :param pulumi.Input[_builtins.str] source_code: The code as one file, at most 256 KiB, named by `source_filename`. Set this or `source_zip`.
         :param pulumi.Input[_builtins.str] source_filename: The file name of `source_code`, with no folders, such as "index.mjs", "main.py" or "handler.go". Required with `source_code`.
@@ -768,7 +768,7 @@ class Function(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] max_concurrency: The most calls it runs at once, 1 to 50. Defaults to the platform's (10).
         :param pulumi.Input[_builtins.int] memory_mib: Memory per instance: 128 (the default), 256, 512, 1024 or 2048 MiB.
         :param pulumi.Input[_builtins.str] name: 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
-        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        :param pulumi.Input[_builtins.str] runtime: The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] secret_environment: Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
         :param pulumi.Input[_builtins.str] source_code: The code as one file, at most 256 KiB, named by `source_filename`. Set this or `source_zip`.
         :param pulumi.Input[_builtins.str] source_filename: The file name of `source_code`, with no folders, such as "index.mjs", "main.py" or "handler.go". Required with `source_code`.
@@ -934,7 +934,7 @@ class Function(pulumi.CustomResource):
     @pulumi.getter
     def runtime(self) -> pulumi.Output[_builtins.str]:
         """
-        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+        The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
         """
         return pulumi.get(self, "runtime")
 

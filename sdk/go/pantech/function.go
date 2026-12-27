@@ -44,7 +44,7 @@ type Function struct {
 	MemoryMib pulumi.IntOutput `pulumi:"memoryMib"`
 	// 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 	Runtime pulumi.StringOutput `pulumi:"runtime"`
 	// Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
 	SecretEnvironment pulumi.StringMapOutput `pulumi:"secretEnvironment"`
@@ -131,7 +131,7 @@ type functionState struct {
 	MemoryMib *int `pulumi:"memoryMib"`
 	// 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
 	Name *string `pulumi:"name"`
-	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 	Runtime *string `pulumi:"runtime"`
 	// Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
 	SecretEnvironment map[string]string `pulumi:"secretEnvironment"`
@@ -173,7 +173,7 @@ type FunctionState struct {
 	MemoryMib pulumi.IntPtrInput
 	// 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
 	Name pulumi.StringPtrInput
-	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 	Runtime pulumi.StringPtrInput
 	// Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
 	SecretEnvironment pulumi.StringMapInput
@@ -217,7 +217,7 @@ type functionArgs struct {
 	MemoryMib *int `pulumi:"memoryMib"`
 	// 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
 	Name string `pulumi:"name"`
-	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 	Runtime string `pulumi:"runtime"`
 	// Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
 	SecretEnvironment map[string]string `pulumi:"secretEnvironment"`
@@ -250,7 +250,7 @@ type FunctionArgs struct {
 	MemoryMib pulumi.IntPtrInput
 	// 1 to 63 lowercase letters, digits and hyphens, starting with a letter. Changing it replaces the function.
 	Name pulumi.StringInput
-	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+	// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 	Runtime pulumi.StringInput
 	// Environment variables stored encrypted and never shown again, for API keys and passwords. The values are kept in Pulumi state: treat the state as a secret. A name may not also be in environment.
 	SecretEnvironment pulumi.StringMapInput
@@ -406,7 +406,7 @@ func (o FunctionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, ruby3.3, php8.4.
+// The language and version: nodejs22, nodejs24, python3.12, python3.13, python3.14, bun1.3, go1.25, go1.27, ruby3.3, php8.4. go1.25 is deprecated: it still deploys, but use go1.27 for Go.
 func (o FunctionOutput) Runtime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Function) pulumi.StringOutput { return v.Runtime }).(pulumi.StringOutput)
 }
