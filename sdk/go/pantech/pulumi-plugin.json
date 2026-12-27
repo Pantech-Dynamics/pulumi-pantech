@@ -1,0 +1,6 @@
+{
+  "resource": true,
+  "name": "pantech",
+  "version": "0.1.0-alpha.0+dev",
+  "server": "github://api.github.com/Pantech-Dynamics/pulumi-pantech"
+}
