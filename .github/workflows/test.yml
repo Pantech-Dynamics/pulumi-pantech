@@ -92,6 +92,9 @@ jobs:
       - name: pip-audit
         run: |
           python -m venv "$RUNNER_TEMP/audit"
+          # The runner's bundled pip has known advisories; pip-audit reports
+          # every package in the venv, so bring pip itself up to date first.
+          "$RUNNER_TEMP/audit/bin/python" -m pip install --quiet --upgrade pip==26.3.1
           "$RUNNER_TEMP/audit/bin/pip" install --quiet pip-audit==2.9.0 sdk/python/bin/dist/*.whl
           "$RUNNER_TEMP/audit/bin/pip-audit" --skip-editable
       - name: govulncheck (Go SDK)
