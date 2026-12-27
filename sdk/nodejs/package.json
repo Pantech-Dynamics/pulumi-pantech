@@ -1,6 +1,6 @@
 {
     "name": "@pantechdynamic/pulumi",
-    "version": "0.1.0-alpha.0+dev",
+    "version": "0.1.0",
     "description": "A Pulumi package for creating and managing Pantech cloud resources.",
     "keywords": [
         "pantech",
@@ -22,7 +22,7 @@
     "pulumi": {
         "resource": true,
         "name": "pantech",
-        "version": "0.1.0-alpha.0+dev",
+        "version": "0.1.0",
         "server": "github://api.github.com/Pantech-Dynamics/pulumi-pantech"
     }
 }
