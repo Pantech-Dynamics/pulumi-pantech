@@ -21,3 +21,6 @@ First release, built from version 0.18.0 of the Pantech Terraform provider.
   (`github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech`).
 - Configuration through `pantech:apiKey` (a secret) or `PANTECH_API_KEY`.
 - Sensitive values (API key, user data, passwords, credential secrets, private keys and others) are Pulumi secrets.
+- API calls identify themselves as `pulumi-pantech/<version>` in the User-Agent, ahead of the Terraform
+  provider's own token. The API key must be sent over https: a plain-http `baseUrl` is refused except for
+  `localhost`, `127.0.0.1` and `::1`.

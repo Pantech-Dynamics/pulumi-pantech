@@ -87,7 +87,9 @@ func Provider() tfbridge.ProviderInfo {
 
 func providerInfo(ctx context.Context) tfbridge.ProviderInfo {
 	prov := tfbridge.ProviderInfo{
-		P:                 pfbridge.ShimProviderWithContext(ctx, tfprovider.New(version.Version)()),
+		// Its API calls identify as pulumi-pantech first, then the provider.
+		P: pfbridge.ShimProviderWithContext(ctx,
+			tfprovider.NewWithUserAgent(version.Version, "pulumi-pantech/"+version.Version)()),
 		Name:              "pantechdynamics",
 		Version:           version.Version,
 		DisplayName:       "Pantech",
