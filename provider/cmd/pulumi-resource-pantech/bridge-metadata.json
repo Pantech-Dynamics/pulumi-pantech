@@ -258,7 +258,13 @@
                 "fields": {
                     "app": {
                         "fields": {
+                            "added_subnet_rule_ids": {
+                                "maxItemsOne": false
+                            },
                             "ports": {
+                                "maxItemsOne": false
+                            },
+                            "required_subnet_rules": {
                                 "maxItemsOne": false
                             }
                         }

@@ -581,6 +581,10 @@ export interface ImageTimeouts {
 
 export interface InstanceApp {
     /**
+     * Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+     */
+    addedSubnetRuleIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * The address range the admin page and SSH answer while the admin page is locked.
      */
     adminAccessCidr?: pulumi.Input<string | undefined>;
@@ -609,7 +613,7 @@ export interface InstanceApp {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * Whether Pantech made and manages the firewall rules for the app.
+     * Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
      */
     firewallManaged?: pulumi.Input<boolean | undefined>;
     /**
@@ -633,9 +637,21 @@ export interface InstanceApp {
      */
     ports?: pulumi.Input<pulumi.Input<inputs.InstanceAppPort>[] | undefined>;
     /**
-     * In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+     * In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
      */
     publicIpState?: pulumi.Input<string | undefined>;
+    /**
+     * VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+     */
+    requiredSubnetRules?: pulumi.Input<pulumi.Input<inputs.InstanceAppRequiredSubnetRule>[] | undefined>;
+    /**
+     * VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+     */
+    subnetAccess?: pulumi.Input<string | undefined>;
+    /**
+     * The VPC subnet the instance is in; null outside a VPC.
+     */
+    subnetId?: pulumi.Input<string | undefined>;
     /**
      * Where the app answers once installed; null until the instance has an address.
      */
@@ -661,6 +677,45 @@ export interface InstanceAppPort {
     source?: pulumi.Input<string | undefined>;
 }
 
+export interface InstanceAppRequiredSubnetRule {
+    /**
+     * "allow".
+     */
+    action?: pulumi.Input<string | undefined>;
+    /**
+     * "ingress".
+     */
+    direction?: pulumi.Input<string | undefined>;
+    /**
+     * A suggested free rule number (from 5000); null when the subnet already admits the rule.
+     */
+    number?: pulumi.Input<number | undefined>;
+    /**
+     * The last port.
+     */
+    portEnd?: pulumi.Input<number | undefined>;
+    /**
+     * The first port.
+     */
+    portStart?: pulumi.Input<number | undefined>;
+    /**
+     * Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+     */
+    present?: pulumi.Input<boolean | undefined>;
+    /**
+     * "tcp".
+     */
+    protocol?: pulumi.Input<string | undefined>;
+    /**
+     * What the port is for, such as "SSH" or "Web".
+     */
+    purpose?: pulumi.Input<string | undefined>;
+    /**
+     * The CIDR the rule admits: 0.0.0.0/0 or your address.
+     */
+    source?: pulumi.Input<string | undefined>;
+}
+
 export interface InstanceAppSettings {
     /**
      * For apps whose first visitor becomes the administrator: the public IPv4 address, or a /16 to /32 range, that may reach the admin page and SSH until you open the page. Left out, the address the API is called from is used. Set it when Pulumi runs somewhere else (a CI runner) so only you can claim the app. Private and reserved ranges are refused.
@@ -675,7 +730,7 @@ export interface InstanceAppSettings {
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+     * In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
      */
     publicIp?: pulumi.Input<boolean | undefined>;
 }

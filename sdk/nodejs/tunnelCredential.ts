@@ -99,7 +99,7 @@ export class TunnelCredential extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastUsedAt: pulumi.Output<string>;
     /**
-     * The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+     * The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
      */
     declare public /*out*/ readonly loginCommand: pulumi.Output<string>;
     /**
@@ -184,7 +184,7 @@ export interface TunnelCredentialState {
      */
     lastUsedAt?: pulumi.Input<string | undefined>;
     /**
-     * The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+     * The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
      */
     loginCommand?: pulumi.Input<string | undefined>;
     /**

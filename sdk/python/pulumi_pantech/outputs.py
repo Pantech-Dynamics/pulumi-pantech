@@ -48,6 +48,7 @@ __all__ = [
     'ImageTimeouts',
     'InstanceApp',
     'InstanceAppPort',
+    'InstanceAppRequiredSubnetRule',
     'InstanceAppSettings',
     'InstanceDynamicIp',
     'InstanceTimeouts',
@@ -1804,7 +1805,9 @@ class InstanceApp(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "adminAccessCidr":
+        if key == "addedSubnetRuleIds":
+            suggest = "added_subnet_rule_ids"
+        elif key == "adminAccessCidr":
             suggest = "admin_access_cidr"
         elif key == "adminEmail":
             suggest = "admin_email"
@@ -1826,6 +1829,12 @@ class InstanceApp(dict):
             suggest = "password_shown"
         elif key == "publicIpState":
             suggest = "public_ip_state"
+        elif key == "requiredSubnetRules":
+            suggest = "required_subnet_rules"
+        elif key == "subnetAccess":
+            suggest = "subnet_access"
+        elif key == "subnetId":
+            suggest = "subnet_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in InstanceApp. Access the value via the '{suggest}' property getter instead.")
@@ -1839,6 +1848,7 @@ class InstanceApp(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 added_subnet_rule_ids: Optional[Sequence[_builtins.str]] = None,
                  admin_access_cidr: Optional[_builtins.str] = None,
                  admin_email: Optional[_builtins.str] = None,
                  admin_mode: Optional[_builtins.str] = None,
@@ -1853,9 +1863,13 @@ class InstanceApp(dict):
                  password_shown: Optional[_builtins.bool] = None,
                  ports: Optional[Sequence['outputs.InstanceAppPort']] = None,
                  public_ip_state: Optional[_builtins.str] = None,
+                 required_subnet_rules: Optional[Sequence['outputs.InstanceAppRequiredSubnetRule']] = None,
+                 subnet_access: Optional[_builtins.str] = None,
+                 subnet_id: Optional[_builtins.str] = None,
                  url: Optional[_builtins.str] = None,
                  version: Optional[_builtins.str] = None):
         """
+        :param Sequence[_builtins.str] added_subnet_rule_ids: Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
         :param _builtins.str admin_access_cidr: The address range the admin page and SSH answer while the admin page is locked.
         :param _builtins.str admin_email: The administrator's email address, or null.
         :param _builtins.str admin_mode: "preseeded" (an administrator was created with a generated password, shown once) or "first_visitor" (the first person to open the admin page becomes the administrator).
@@ -1863,16 +1877,21 @@ class InstanceApp(dict):
         :param _builtins.str admin_username: The administrator login Pantech created, or null.
         :param _builtins.str docs_url: The app's documentation.
         :param _builtins.str domain: The host name the app is served at, or null.
-        :param _builtins.bool firewall_managed: Whether Pantech made and manages the firewall rules for the app.
+        :param _builtins.bool firewall_managed: Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
         :param _builtins.int install_minutes: About how long the first-boot install takes.
         :param _builtins.str name: The app's name, such as "WordPress".
         :param _builtins.bool password_available: Whether the generated password can still be revealed (once).
         :param _builtins.bool password_shown: Whether the generated password has been revealed.
         :param Sequence['InstanceAppPortArgs'] ports: The firewall rules made for the app.
-        :param _builtins.str public_ip_state: In a VPC with `public_ip`: "pending", "requested" or "failed"; "none" otherwise.
+        :param _builtins.str public_ip_state: In a VPC with `public_ip`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `required_subnet_rules`.
+        :param Sequence['InstanceAppRequiredSubnetRuleArgs'] required_subnet_rules: VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+        :param _builtins.str subnet_access: VPC only: "configured_by_customer" when the subnet already admits every rule in `required_subnet_rules`, "not_configured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+        :param _builtins.str subnet_id: The VPC subnet the instance is in; null outside a VPC.
         :param _builtins.str url: Where the app answers once installed; null until the instance has an address.
         :param _builtins.str version: The version installed.
         """
+        if added_subnet_rule_ids is not None:
+            pulumi.set(__self__, "added_subnet_rule_ids", added_subnet_rule_ids)
         if admin_access_cidr is not None:
             pulumi.set(__self__, "admin_access_cidr", admin_access_cidr)
         if admin_email is not None:
@@ -1901,10 +1920,24 @@ class InstanceApp(dict):
             pulumi.set(__self__, "ports", ports)
         if public_ip_state is not None:
             pulumi.set(__self__, "public_ip_state", public_ip_state)
+        if required_subnet_rules is not None:
+            pulumi.set(__self__, "required_subnet_rules", required_subnet_rules)
+        if subnet_access is not None:
+            pulumi.set(__self__, "subnet_access", subnet_access)
+        if subnet_id is not None:
+            pulumi.set(__self__, "subnet_id", subnet_id)
         if url is not None:
             pulumi.set(__self__, "url", url)
         if version is not None:
             pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="addedSubnetRuleIds")
+    def added_subnet_rule_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+        """
+        return pulumi.get(self, "added_subnet_rule_ids")
 
     @_builtins.property
     @pulumi.getter(name="adminAccessCidr")
@@ -1966,7 +1999,7 @@ class InstanceApp(dict):
     @pulumi.getter(name="firewallManaged")
     def firewall_managed(self) -> Optional[_builtins.bool]:
         """
-        Whether Pantech made and manages the firewall rules for the app.
+        Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
         """
         return pulumi.get(self, "firewall_managed")
 
@@ -2014,9 +2047,33 @@ class InstanceApp(dict):
     @pulumi.getter(name="publicIpState")
     def public_ip_state(self) -> Optional[_builtins.str]:
         """
-        In a VPC with `public_ip`: "pending", "requested" or "failed"; "none" otherwise.
+        In a VPC with `public_ip`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `required_subnet_rules`.
         """
         return pulumi.get(self, "public_ip_state")
+
+    @_builtins.property
+    @pulumi.getter(name="requiredSubnetRules")
+    def required_subnet_rules(self) -> Optional[Sequence['outputs.InstanceAppRequiredSubnetRule']]:
+        """
+        VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+        """
+        return pulumi.get(self, "required_subnet_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetAccess")
+    def subnet_access(self) -> Optional[_builtins.str]:
+        """
+        VPC only: "configured_by_customer" when the subnet already admits every rule in `required_subnet_rules`, "not_configured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+        """
+        return pulumi.get(self, "subnet_access")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> Optional[_builtins.str]:
+        """
+        The VPC subnet the instance is in; null outside a VPC.
+        """
+        return pulumi.get(self, "subnet_id")
 
     @_builtins.property
     @pulumi.getter
@@ -2079,6 +2136,140 @@ class InstanceAppPort(dict):
 
 
 @pulumi.output_type
+class InstanceAppRequiredSubnetRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "portEnd":
+            suggest = "port_end"
+        elif key == "portStart":
+            suggest = "port_start"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceAppRequiredSubnetRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceAppRequiredSubnetRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceAppRequiredSubnetRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 direction: Optional[_builtins.str] = None,
+                 number: Optional[_builtins.int] = None,
+                 port_end: Optional[_builtins.int] = None,
+                 port_start: Optional[_builtins.int] = None,
+                 present: Optional[_builtins.bool] = None,
+                 protocol: Optional[_builtins.str] = None,
+                 purpose: Optional[_builtins.str] = None,
+                 source: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: "allow".
+        :param _builtins.str direction: "ingress".
+        :param _builtins.int number: A suggested free rule number (from 5000); null when the subnet already admits the rule.
+        :param _builtins.int port_end: The last port.
+        :param _builtins.int port_start: The first port.
+        :param _builtins.bool present: Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+        :param _builtins.str protocol: "tcp".
+        :param _builtins.str purpose: What the port is for, such as "SSH" or "Web".
+        :param _builtins.str source: The CIDR the rule admits: 0.0.0.0/0 or your address.
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if direction is not None:
+            pulumi.set(__self__, "direction", direction)
+        if number is not None:
+            pulumi.set(__self__, "number", number)
+        if port_end is not None:
+            pulumi.set(__self__, "port_end", port_end)
+        if port_start is not None:
+            pulumi.set(__self__, "port_start", port_start)
+        if present is not None:
+            pulumi.set(__self__, "present", present)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if purpose is not None:
+            pulumi.set(__self__, "purpose", purpose)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        "allow".
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def direction(self) -> Optional[_builtins.str]:
+        """
+        "ingress".
+        """
+        return pulumi.get(self, "direction")
+
+    @_builtins.property
+    @pulumi.getter
+    def number(self) -> Optional[_builtins.int]:
+        """
+        A suggested free rule number (from 5000); null when the subnet already admits the rule.
+        """
+        return pulumi.get(self, "number")
+
+    @_builtins.property
+    @pulumi.getter(name="portEnd")
+    def port_end(self) -> Optional[_builtins.int]:
+        """
+        The last port.
+        """
+        return pulumi.get(self, "port_end")
+
+    @_builtins.property
+    @pulumi.getter(name="portStart")
+    def port_start(self) -> Optional[_builtins.int]:
+        """
+        The first port.
+        """
+        return pulumi.get(self, "port_start")
+
+    @_builtins.property
+    @pulumi.getter
+    def present(self) -> Optional[_builtins.bool]:
+        """
+        Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+        """
+        return pulumi.get(self, "present")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        "tcp".
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def purpose(self) -> Optional[_builtins.str]:
+        """
+        What the port is for, such as "SSH" or "Web".
+        """
+        return pulumi.get(self, "purpose")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> Optional[_builtins.str]:
+        """
+        The CIDR the rule admits: 0.0.0.0/0 or your address.
+        """
+        return pulumi.get(self, "source")
+
+
+@pulumi.output_type
 class InstanceAppSettings(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2110,7 +2301,7 @@ class InstanceAppSettings(dict):
         :param _builtins.str admin_access_cidr: For apps whose first visitor becomes the administrator: the public IPv4 address, or a /16 to /32 range, that may reach the admin page and SSH until you open the page. Left out, the address the API is called from is used. Set it when Pulumi runs somewhere else (a CI runner) so only you can claim the app. Private and reserved ranges are refused.
         :param _builtins.str admin_email: The administrator's email address, at most 254 characters. Required for an app whose admin_email_required is true.
         :param _builtins.str domain: For apps with domain_supported: the host name the app is served at, such as "blog.example.com". Point its DNS at the instance yourself.
-        :param _builtins.bool public_ip: In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+        :param _builtins.bool public_ip: In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
         """
         if admin_access_cidr is not None:
             pulumi.set(__self__, "admin_access_cidr", admin_access_cidr)
@@ -2149,7 +2340,7 @@ class InstanceAppSettings(dict):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> Optional[_builtins.bool]:
         """
-        In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+        In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
         """
         return pulumi.get(self, "public_ip")
 

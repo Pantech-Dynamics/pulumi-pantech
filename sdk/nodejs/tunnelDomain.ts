@@ -79,7 +79,7 @@ export class TunnelDomain extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly serving: pulumi.Output<boolean>;
     /**
-     * "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+     * "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -165,7 +165,7 @@ export interface TunnelDomainState {
      */
     serving?: pulumi.Input<boolean | undefined>;
     /**
-     * "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+     * "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
      */
     status?: pulumi.Input<string | undefined>;
     /**

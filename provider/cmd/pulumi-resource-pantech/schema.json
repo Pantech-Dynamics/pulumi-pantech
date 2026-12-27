@@ -815,6 +815,13 @@
         },
         "pantech:index/InstanceApp:InstanceApp": {
             "properties": {
+                "addedSubnetRuleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.\n"
+                },
                 "adminAccessCidr": {
                     "type": "string",
                     "description": "The address range the admin page and SSH answer while the admin page is locked.\n"
@@ -845,7 +852,7 @@
                 },
                 "firewallManaged": {
                     "type": "boolean",
-                    "description": "Whether Pantech made and manages the firewall rules for the app.\n"
+                    "description": "Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.\n"
                 },
                 "installMinutes": {
                     "type": "integer",
@@ -872,7 +879,22 @@
                 },
                 "publicIpState": {
                     "type": "string",
-                    "description": "In a VPC with \u003cspan pulumi-lang-nodejs=\"`publicIp`\" pulumi-lang-dotnet=\"`PublicIp`\" pulumi-lang-go=\"`publicIp`\" pulumi-lang-python=\"`public_ip`\" pulumi-lang-yaml=\"`publicIp`\" pulumi-lang-java=\"`publicIp`\" pulumi-lang-hcl=\"`public_ip`\"\u003e`publicIp`\u003c/span\u003e: \"pending\", \"requested\" or \"failed\"; \"none\" otherwise.\n"
+                    "description": "In a VPC with \u003cspan pulumi-lang-nodejs=\"`publicIp`\" pulumi-lang-dotnet=\"`PublicIp`\" pulumi-lang-go=\"`publicIp`\" pulumi-lang-python=\"`public_ip`\" pulumi-lang-yaml=\"`publicIp`\" pulumi-lang-java=\"`publicIp`\" pulumi-lang-hcl=\"`public_ip`\"\u003e`publicIp`\u003c/span\u003e: \"pending\" until the instance runs, then \"requested\", or \"failed\" (attach an address yourself); \"none\" otherwise. The address opens nothing by itself: see \u003cspan pulumi-lang-nodejs=\"`requiredSubnetRules`\" pulumi-lang-dotnet=\"`RequiredSubnetRules`\" pulumi-lang-go=\"`requiredSubnetRules`\" pulumi-lang-python=\"`required_subnet_rules`\" pulumi-lang-yaml=\"`requiredSubnetRules`\" pulumi-lang-java=\"`requiredSubnetRules`\" pulumi-lang-hcl=\"`required_subnet_rules`\"\u003e`requiredSubnetRules`\u003c/span\u003e.\n"
+                },
+                "requiredSubnetRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/pantech:index/InstanceAppRequiredSubnetRule:InstanceAppRequiredSubnetRule"
+                    },
+                    "description": "VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.\n"
+                },
+                "subnetAccess": {
+                    "type": "string",
+                    "description": "VPC only: \"configured_by_customer\" when the subnet already admits every rule in \u003cspan pulumi-lang-nodejs=\"`requiredSubnetRules`\" pulumi-lang-dotnet=\"`RequiredSubnetRules`\" pulumi-lang-go=\"`requiredSubnetRules`\" pulumi-lang-python=\"`required_subnet_rules`\" pulumi-lang-yaml=\"`requiredSubnetRules`\" pulumi-lang-java=\"`requiredSubnetRules`\" pulumi-lang-hcl=\"`required_subnet_rules`\"\u003e`requiredSubnetRules`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"\"notConfigured\"\" pulumi-lang-dotnet=\"\"NotConfigured\"\" pulumi-lang-go=\"\"notConfigured\"\" pulumi-lang-python=\"\"not_configured\"\" pulumi-lang-yaml=\"\"notConfigured\"\" pulumi-lang-java=\"\"notConfigured\"\" pulumi-lang-hcl=\"\"not_configured\"\"\u003e\"notConfigured\"\u003c/span\u003e otherwise (the app is then not reachable from the internet). Null outside a VPC.\n"
+                },
+                "subnetId": {
+                    "type": "string",
+                    "description": "The VPC subnet the instance is in; null outside a VPC.\n"
                 },
                 "url": {
                     "type": "string",
@@ -887,6 +909,7 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
+                        "addedSubnetRuleIds",
                         "adminAccessCidr",
                         "adminEmail",
                         "adminMode",
@@ -901,6 +924,9 @@
                         "passwordShown",
                         "ports",
                         "publicIpState",
+                        "requiredSubnetRules",
+                        "subnetAccess",
+                        "subnetId",
                         "url",
                         "version"
                     ]
@@ -933,6 +959,62 @@
                 }
             }
         },
+        "pantech:index/InstanceAppRequiredSubnetRule:InstanceAppRequiredSubnetRule": {
+            "properties": {
+                "action": {
+                    "type": "string",
+                    "description": "\"allow\".\n"
+                },
+                "direction": {
+                    "type": "string",
+                    "description": "\"ingress\".\n"
+                },
+                "number": {
+                    "type": "integer",
+                    "description": "A suggested free rule number (from 5000); null when the subnet already admits the rule.\n"
+                },
+                "portEnd": {
+                    "type": "integer",
+                    "description": "The last port.\n"
+                },
+                "portStart": {
+                    "type": "integer",
+                    "description": "The first port.\n"
+                },
+                "present": {
+                    "type": "boolean",
+                    "description": "Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.\n"
+                },
+                "protocol": {
+                    "type": "string",
+                    "description": "\"tcp\".\n"
+                },
+                "purpose": {
+                    "type": "string",
+                    "description": "What the port is for, such as \"SSH\" or \"Web\".\n"
+                },
+                "source": {
+                    "type": "string",
+                    "description": "The CIDR the rule admits: 0.0.0.0/0 or your address.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "action",
+                        "direction",
+                        "number",
+                        "portEnd",
+                        "portStart",
+                        "present",
+                        "protocol",
+                        "purpose",
+                        "source"
+                    ]
+                }
+            }
+        },
         "pantech:index/InstanceAppSettings:InstanceAppSettings": {
             "properties": {
                 "adminAccessCidr": {
@@ -949,7 +1031,7 @@
                 },
                 "publicIp": {
                     "type": "boolean",
-                    "description": "In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.\n"
+                    "description": "In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).\n"
                 }
             },
             "type": "object"
@@ -8478,7 +8560,7 @@
                 },
                 "appSlug": {
                     "type": "string",
-                    "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the\u003cspan pulumi-lang-nodejs=\" pantech.getApps \" pulumi-lang-dotnet=\" pantech.getApps \" pulumi-lang-go=\" getApps \" pulumi-lang-python=\" get_apps \" pulumi-lang-yaml=\" pantech.getApps \" pulumi-lang-java=\" pantech.getApps \" pulumi-lang-hcl=\" data.pantechdynamics_apps \"\u003e pantech.getApps \u003c/span\u003edata source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
+                    "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the pantech.getApps data source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. In a VPC subnet nothing is opened for you: a subnet rule admits traffic to every server in the subnet, so the platform never changes subnet rules by itself; app.required_subnet_rules lists what the app needs. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
                 },
                 "createdAt": {
                     "type": "string",
@@ -8619,7 +8701,7 @@
                 },
                 "appSlug": {
                     "type": "string",
-                    "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the\u003cspan pulumi-lang-nodejs=\" pantech.getApps \" pulumi-lang-dotnet=\" pantech.getApps \" pulumi-lang-go=\" getApps \" pulumi-lang-python=\" get_apps \" pulumi-lang-yaml=\" pantech.getApps \" pulumi-lang-java=\" pantech.getApps \" pulumi-lang-hcl=\" data.pantechdynamics_apps \"\u003e pantech.getApps \u003c/span\u003edata source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
+                    "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the pantech.getApps data source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. In a VPC subnet nothing is opened for you: a subnet rule admits traffic to every server in the subnet, so the platform never changes subnet rules by itself; app.required_subnet_rules lists what the app needs. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
                 },
                 "desiredState": {
                     "type": "string",
@@ -8706,7 +8788,7 @@
                     },
                     "appSlug": {
                         "type": "string",
-                        "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the\u003cspan pulumi-lang-nodejs=\" pantech.getApps \" pulumi-lang-dotnet=\" pantech.getApps \" pulumi-lang-go=\" getApps \" pulumi-lang-python=\" get_apps \" pulumi-lang-yaml=\" pantech.getApps \" pulumi-lang-java=\" pantech.getApps \" pulumi-lang-hcl=\" data.pantechdynamics_apps \"\u003e pantech.getApps \u003c/span\u003edata source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
+                        "description": "A one-click app to install on the instance's first boot, such as \"wordpress\", from the pantech.getApps data source. The app's own image is used, so leave \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e out (or set it to the app's \u003cspan pulumi-lang-nodejs=\"`imageSlug`\" pulumi-lang-dotnet=\"`ImageSlug`\" pulumi-lang-go=\"`imageSlug`\" pulumi-lang-python=\"`image_slug`\" pulumi-lang-yaml=\"`imageSlug`\" pulumi-lang-java=\"`imageSlug`\" pulumi-lang-hcl=\"`image_slug`\"\u003e`imageSlug`\u003c/span\u003e); \u003cspan pulumi-lang-nodejs=\"`imageId`\" pulumi-lang-dotnet=\"`ImageId`\" pulumi-lang-go=\"`imageId`\" pulumi-lang-python=\"`image_id`\" pulumi-lang-yaml=\"`imageId`\" pulumi-lang-java=\"`imageId`\" pulumi-lang-hcl=\"`image_id`\"\u003e`imageId`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`userData`\" pulumi-lang-dotnet=\"`UserData`\" pulumi-lang-go=\"`userData`\" pulumi-lang-python=\"`user_data`\" pulumi-lang-yaml=\"`userData`\" pulumi-lang-java=\"`userData`\" pulumi-lang-hcl=\"`user_data`\"\u003e`userData`\u003c/span\u003e and encrypted = true cannot be used with it. The plan must meet the app's minimums. Outside a VPC, an instance created without \u003cspan pulumi-lang-nodejs=\"`securityGroupId`\" pulumi-lang-dotnet=\"`SecurityGroupId`\" pulumi-lang-go=\"`securityGroupId`\" pulumi-lang-python=\"`security_group_id`\" pulumi-lang-yaml=\"`securityGroupId`\" pulumi-lang-java=\"`securityGroupId`\" pulumi-lang-hcl=\"`security_group_id`\"\u003e`securityGroupId`\u003c/span\u003e gets a firewall of its own that opens the app's ports, with SSH only from your address. In a VPC subnet nothing is opened for you: a subnet rule admits traffic to every server in the subnet, so the platform never changes subnet rules by itself; app.required_subnet_rules lists what the app needs. The app's generated administrator password is never read by Pulumi, so it never enters the state: reveal it once in the console, the CLI or the API. Changing it replaces the instance, which destroys its disk. Available where one-click apps are enabled for your organization.\n"
                     },
                     "createdAt": {
                         "type": "string",
@@ -11220,7 +11302,7 @@
                 },
                 "loginCommand": {
                     "type": "string",
-                    "description": "The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.\n",
+                    "description": "The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.\n",
                     "secret": true
                 },
                 "name": {
@@ -11287,7 +11369,7 @@
                     },
                     "loginCommand": {
                         "type": "string",
-                        "description": "The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.\n",
+                        "description": "The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.\n",
                         "secret": true
                     },
                     "name": {
@@ -11335,7 +11417,7 @@
                 },
                 "status": {
                     "type": "string",
-                    "description": "\u003cspan pulumi-lang-nodejs=\"\"pendingVerification\"\" pulumi-lang-dotnet=\"\"PendingVerification\"\" pulumi-lang-go=\"\"pendingVerification\"\" pulumi-lang-python=\"\"pending_verification\"\" pulumi-lang-yaml=\"\"pendingVerification\"\" pulumi-lang-java=\"\"pendingVerification\"\" pulumi-lang-hcl=\"\"pending_verification\"\"\u003e\"pendingVerification\"\u003c/span\u003e, \"verified\" or \"failed\" (the records were not found within 72 hours: destroy and create it again).\n"
+                    "description": "\u003cspan pulumi-lang-nodejs=\"\"pendingVerification\"\" pulumi-lang-dotnet=\"\"PendingVerification\"\" pulumi-lang-go=\"\"pendingVerification\"\" pulumi-lang-python=\"\"pending_verification\"\" pulumi-lang-yaml=\"\"pendingVerification\"\" pulumi-lang-java=\"\"pendingVerification\"\" pulumi-lang-hcl=\"\"pending_verification\"\"\u003e\"pendingVerification\"\u003c/span\u003e, \"verified\" or \"failed\" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).\n"
                 },
                 "tunnelId": {
                     "type": "string",
@@ -11406,7 +11488,7 @@
                     },
                     "status": {
                         "type": "string",
-                        "description": "\u003cspan pulumi-lang-nodejs=\"\"pendingVerification\"\" pulumi-lang-dotnet=\"\"PendingVerification\"\" pulumi-lang-go=\"\"pendingVerification\"\" pulumi-lang-python=\"\"pending_verification\"\" pulumi-lang-yaml=\"\"pendingVerification\"\" pulumi-lang-java=\"\"pendingVerification\"\" pulumi-lang-hcl=\"\"pending_verification\"\"\u003e\"pendingVerification\"\u003c/span\u003e, \"verified\" or \"failed\" (the records were not found within 72 hours: destroy and create it again).\n"
+                        "description": "\u003cspan pulumi-lang-nodejs=\"\"pendingVerification\"\" pulumi-lang-dotnet=\"\"PendingVerification\"\" pulumi-lang-go=\"\"pendingVerification\"\" pulumi-lang-python=\"\"pending_verification\"\" pulumi-lang-yaml=\"\"pendingVerification\"\" pulumi-lang-java=\"\"pendingVerification\"\" pulumi-lang-hcl=\"\"pending_verification\"\"\u003e\"pendingVerification\"\u003c/span\u003e, \"verified\" or \"failed\" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).\n"
                     },
                     "tunnelId": {
                         "type": "string",

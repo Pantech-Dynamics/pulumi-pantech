@@ -93,7 +93,7 @@ class _TunnelDomainState:
         :param pulumi.Input[_builtins.str] hostname: Your host name, with at least three labels (app.example.com, not example.com), and not under a Pantech domain. A name can be on one tunnel only. Changing it replaces the domain.
         :param pulumi.Input[Sequence[pulumi.Input['TunnelDomainRecordArgs']]] records: The DNS records to publish, each with found reporting whether Pantech's last check saw it.
         :param pulumi.Input[_builtins.bool] serving: True once the name is verified and has a certificate: the edges serve it.
-        :param pulumi.Input[_builtins.str] status: "pending_verification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+        :param pulumi.Input[_builtins.str] status: "pending_verification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
         :param pulumi.Input[_builtins.str] tunnel_id: The tunnel (tun_...) to serve at this name. Changing it replaces the domain.
         :param pulumi.Input[_builtins.str] verification_deadline_at: Until when Pantech keeps checking for the records, or null once verified.
         :param pulumi.Input[_builtins.str] verified_at: When both records were found, or null.
@@ -181,7 +181,7 @@ class _TunnelDomainState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        "pending_verification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+        "pending_verification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
         """
         return pulumi.get(self, "status")
 
@@ -347,7 +347,7 @@ class TunnelDomain(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] hostname: Your host name, with at least three labels (app.example.com, not example.com), and not under a Pantech domain. A name can be on one tunnel only. Changing it replaces the domain.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TunnelDomainRecordArgs', 'TunnelDomainRecordArgsDict', 'outputs.TunnelDomainRecord']]]] records: The DNS records to publish, each with found reporting whether Pantech's last check saw it.
         :param pulumi.Input[_builtins.bool] serving: True once the name is verified and has a certificate: the edges serve it.
-        :param pulumi.Input[_builtins.str] status: "pending_verification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+        :param pulumi.Input[_builtins.str] status: "pending_verification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
         :param pulumi.Input[_builtins.str] tunnel_id: The tunnel (tun_...) to serve at this name. Changing it replaces the domain.
         :param pulumi.Input[_builtins.str] verification_deadline_at: Until when Pantech keeps checking for the records, or null once verified.
         :param pulumi.Input[_builtins.str] verified_at: When both records were found, or null.
@@ -435,7 +435,7 @@ class TunnelDomain(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        "pending_verification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+        "pending_verification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
         """
         return pulumi.get(self, "status")
 

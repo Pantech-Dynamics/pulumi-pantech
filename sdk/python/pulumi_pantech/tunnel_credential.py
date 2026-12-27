@@ -76,7 +76,7 @@ class _TunnelCredentialState:
         :param pulumi.Input[_builtins.str] enrollment_code: The one-time login code (XXXXX-XXXXX), only with enrollment, valid until `enrollment_expires_at`. Null otherwise or after an import.
         :param pulumi.Input[_builtins.str] enrollment_expires_at: Until when `enrollment_code` can be used, or null.
         :param pulumi.Input[_builtins.str] last_used_at: When a client last logged in with it, or null.
-        :param pulumi.Input[_builtins.str] login_command: The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+        :param pulumi.Input[_builtins.str] login_command: The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
         :param pulumi.Input[_builtins.str] name: Which machine uses it, such as "build-server", 1 to 64 characters. Changing it replaces the credential.
         :param pulumi.Input[_builtins.str] secret: The long-lived secret (ptc_...), only without enrollment. Shown once by the API, so it exists only in Pulumi state; null with enrollment or after an import.
         :param pulumi.Input[_builtins.str] status: "pending_enrollment" (the code was not used yet), "active" or "revoked". A credential revoked outside Pulumi is removed from state, so the next refreshed preview makes a new one.
@@ -164,7 +164,7 @@ class _TunnelCredentialState:
     @pulumi.getter(name="loginCommand")
     def login_command(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+        The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
         """
         return pulumi.get(self, "login_command")
 
@@ -369,7 +369,7 @@ class TunnelCredential(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] enrollment_code: The one-time login code (XXXXX-XXXXX), only with enrollment, valid until `enrollment_expires_at`. Null otherwise or after an import.
         :param pulumi.Input[_builtins.str] enrollment_expires_at: Until when `enrollment_code` can be used, or null.
         :param pulumi.Input[_builtins.str] last_used_at: When a client last logged in with it, or null.
-        :param pulumi.Input[_builtins.str] login_command: The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+        :param pulumi.Input[_builtins.str] login_command: The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
         :param pulumi.Input[_builtins.str] name: Which machine uses it, such as "build-server", 1 to 64 characters. Changing it replaces the credential.
         :param pulumi.Input[_builtins.str] secret: The long-lived secret (ptc_...), only without enrollment. Shown once by the API, so it exists only in Pulumi state; null with enrollment or after an import.
         :param pulumi.Input[_builtins.str] status: "pending_enrollment" (the code was not used yet), "active" or "revoked". A credential revoked outside Pulumi is removed from state, so the next refreshed preview makes a new one.
@@ -457,7 +457,7 @@ class TunnelCredential(pulumi.CustomResource):
     @pulumi.getter(name="loginCommand")
     def login_command(self) -> pulumi.Output[_builtins.str]:
         """
-        The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+        The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
         """
         return pulumi.get(self, "login_command")
 

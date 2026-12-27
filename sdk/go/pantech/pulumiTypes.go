@@ -4990,6 +4990,8 @@ func (o ImageTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
 }
 
 type InstanceApp struct {
+	// Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+	AddedSubnetRuleIds []string `pulumi:"addedSubnetRuleIds"`
 	// The address range the admin page and SSH answer while the admin page is locked.
 	AdminAccessCidr *string `pulumi:"adminAccessCidr"`
 	// The administrator's email address, or null.
@@ -5004,7 +5006,7 @@ type InstanceApp struct {
 	DocsUrl *string `pulumi:"docsUrl"`
 	// The host name the app is served at, or null.
 	Domain *string `pulumi:"domain"`
-	// Whether Pantech made and manages the firewall rules for the app.
+	// Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
 	FirewallManaged *bool `pulumi:"firewallManaged"`
 	// About how long the first-boot install takes.
 	InstallMinutes *int `pulumi:"installMinutes"`
@@ -5016,8 +5018,14 @@ type InstanceApp struct {
 	PasswordShown *bool `pulumi:"passwordShown"`
 	// The firewall rules made for the app.
 	Ports []InstanceAppPort `pulumi:"ports"`
-	// In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+	// In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
 	PublicIpState *string `pulumi:"publicIpState"`
+	// VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+	RequiredSubnetRules []InstanceAppRequiredSubnetRule `pulumi:"requiredSubnetRules"`
+	// VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+	SubnetAccess *string `pulumi:"subnetAccess"`
+	// The VPC subnet the instance is in; null outside a VPC.
+	SubnetId *string `pulumi:"subnetId"`
 	// Where the app answers once installed; null until the instance has an address.
 	Url *string `pulumi:"url"`
 	// The version installed.
@@ -5036,6 +5044,8 @@ type InstanceAppInput interface {
 }
 
 type InstanceAppArgs struct {
+	// Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+	AddedSubnetRuleIds pulumi.StringArrayInput `pulumi:"addedSubnetRuleIds"`
 	// The address range the admin page and SSH answer while the admin page is locked.
 	AdminAccessCidr pulumi.StringPtrInput `pulumi:"adminAccessCidr"`
 	// The administrator's email address, or null.
@@ -5050,7 +5060,7 @@ type InstanceAppArgs struct {
 	DocsUrl pulumi.StringPtrInput `pulumi:"docsUrl"`
 	// The host name the app is served at, or null.
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
-	// Whether Pantech made and manages the firewall rules for the app.
+	// Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
 	FirewallManaged pulumi.BoolPtrInput `pulumi:"firewallManaged"`
 	// About how long the first-boot install takes.
 	InstallMinutes pulumi.IntPtrInput `pulumi:"installMinutes"`
@@ -5062,8 +5072,14 @@ type InstanceAppArgs struct {
 	PasswordShown pulumi.BoolPtrInput `pulumi:"passwordShown"`
 	// The firewall rules made for the app.
 	Ports InstanceAppPortArrayInput `pulumi:"ports"`
-	// In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+	// In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
 	PublicIpState pulumi.StringPtrInput `pulumi:"publicIpState"`
+	// VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+	RequiredSubnetRules InstanceAppRequiredSubnetRuleArrayInput `pulumi:"requiredSubnetRules"`
+	// VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+	SubnetAccess pulumi.StringPtrInput `pulumi:"subnetAccess"`
+	// The VPC subnet the instance is in; null outside a VPC.
+	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
 	// Where the app answers once installed; null until the instance has an address.
 	Url pulumi.StringPtrInput `pulumi:"url"`
 	// The version installed.
@@ -5147,6 +5163,11 @@ func (o InstanceAppOutput) ToInstanceAppPtrOutputWithContext(ctx context.Context
 	}).(InstanceAppPtrOutput)
 }
 
+// Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+func (o InstanceAppOutput) AddedSubnetRuleIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceApp) []string { return v.AddedSubnetRuleIds }).(pulumi.StringArrayOutput)
+}
+
 // The address range the admin page and SSH answer while the admin page is locked.
 func (o InstanceAppOutput) AdminAccessCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceApp) *string { return v.AdminAccessCidr }).(pulumi.StringPtrOutput)
@@ -5182,7 +5203,7 @@ func (o InstanceAppOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceApp) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// Whether Pantech made and manages the firewall rules for the app.
+// Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
 func (o InstanceAppOutput) FirewallManaged() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceApp) *bool { return v.FirewallManaged }).(pulumi.BoolPtrOutput)
 }
@@ -5212,9 +5233,24 @@ func (o InstanceAppOutput) Ports() InstanceAppPortArrayOutput {
 	return o.ApplyT(func(v InstanceApp) []InstanceAppPort { return v.Ports }).(InstanceAppPortArrayOutput)
 }
 
-// In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+// In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
 func (o InstanceAppOutput) PublicIpState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceApp) *string { return v.PublicIpState }).(pulumi.StringPtrOutput)
+}
+
+// VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+func (o InstanceAppOutput) RequiredSubnetRules() InstanceAppRequiredSubnetRuleArrayOutput {
+	return o.ApplyT(func(v InstanceApp) []InstanceAppRequiredSubnetRule { return v.RequiredSubnetRules }).(InstanceAppRequiredSubnetRuleArrayOutput)
+}
+
+// VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+func (o InstanceAppOutput) SubnetAccess() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceApp) *string { return v.SubnetAccess }).(pulumi.StringPtrOutput)
+}
+
+// The VPC subnet the instance is in; null outside a VPC.
+func (o InstanceAppOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceApp) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
 }
 
 // Where the app answers once installed; null until the instance has an address.
@@ -5249,6 +5285,16 @@ func (o InstanceAppPtrOutput) Elem() InstanceAppOutput {
 		var ret InstanceApp
 		return ret
 	}).(InstanceAppOutput)
+}
+
+// Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+func (o InstanceAppPtrOutput) AddedSubnetRuleIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceApp) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AddedSubnetRuleIds
+	}).(pulumi.StringArrayOutput)
 }
 
 // The address range the admin page and SSH answer while the admin page is locked.
@@ -5321,7 +5367,7 @@ func (o InstanceAppPtrOutput) Domain() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether Pantech made and manages the firewall rules for the app.
+// Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
 func (o InstanceAppPtrOutput) FirewallManaged() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *InstanceApp) *bool {
 		if v == nil {
@@ -5381,13 +5427,43 @@ func (o InstanceAppPtrOutput) Ports() InstanceAppPortArrayOutput {
 	}).(InstanceAppPortArrayOutput)
 }
 
-// In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+// In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
 func (o InstanceAppPtrOutput) PublicIpState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceApp) *string {
 		if v == nil {
 			return nil
 		}
 		return v.PublicIpState
+	}).(pulumi.StringPtrOutput)
+}
+
+// VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+func (o InstanceAppPtrOutput) RequiredSubnetRules() InstanceAppRequiredSubnetRuleArrayOutput {
+	return o.ApplyT(func(v *InstanceApp) []InstanceAppRequiredSubnetRule {
+		if v == nil {
+			return nil
+		}
+		return v.RequiredSubnetRules
+	}).(InstanceAppRequiredSubnetRuleArrayOutput)
+}
+
+// VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+func (o InstanceAppPtrOutput) SubnetAccess() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceApp) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetAccess
+	}).(pulumi.StringPtrOutput)
+}
+
+// The VPC subnet the instance is in; null outside a VPC.
+func (o InstanceAppPtrOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceApp) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -5526,6 +5602,175 @@ func (o InstanceAppPortArrayOutput) Index(i pulumi.IntInput) InstanceAppPortOutp
 	}).(InstanceAppPortOutput)
 }
 
+type InstanceAppRequiredSubnetRule struct {
+	// "allow".
+	Action *string `pulumi:"action"`
+	// "ingress".
+	Direction *string `pulumi:"direction"`
+	// A suggested free rule number (from 5000); null when the subnet already admits the rule.
+	Number *int `pulumi:"number"`
+	// The last port.
+	PortEnd *int `pulumi:"portEnd"`
+	// The first port.
+	PortStart *int `pulumi:"portStart"`
+	// Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+	Present *bool `pulumi:"present"`
+	// "tcp".
+	Protocol *string `pulumi:"protocol"`
+	// What the port is for, such as "SSH" or "Web".
+	Purpose *string `pulumi:"purpose"`
+	// The CIDR the rule admits: 0.0.0.0/0 or your address.
+	Source *string `pulumi:"source"`
+}
+
+// InstanceAppRequiredSubnetRuleInput is an input type that accepts InstanceAppRequiredSubnetRuleArgs and InstanceAppRequiredSubnetRuleOutput values.
+// You can construct a concrete instance of `InstanceAppRequiredSubnetRuleInput` via:
+//
+//	InstanceAppRequiredSubnetRuleArgs{...}
+type InstanceAppRequiredSubnetRuleInput interface {
+	pulumi.Input
+
+	ToInstanceAppRequiredSubnetRuleOutput() InstanceAppRequiredSubnetRuleOutput
+	ToInstanceAppRequiredSubnetRuleOutputWithContext(context.Context) InstanceAppRequiredSubnetRuleOutput
+}
+
+type InstanceAppRequiredSubnetRuleArgs struct {
+	// "allow".
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// "ingress".
+	Direction pulumi.StringPtrInput `pulumi:"direction"`
+	// A suggested free rule number (from 5000); null when the subnet already admits the rule.
+	Number pulumi.IntPtrInput `pulumi:"number"`
+	// The last port.
+	PortEnd pulumi.IntPtrInput `pulumi:"portEnd"`
+	// The first port.
+	PortStart pulumi.IntPtrInput `pulumi:"portStart"`
+	// Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+	Present pulumi.BoolPtrInput `pulumi:"present"`
+	// "tcp".
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// What the port is for, such as "SSH" or "Web".
+	Purpose pulumi.StringPtrInput `pulumi:"purpose"`
+	// The CIDR the rule admits: 0.0.0.0/0 or your address.
+	Source pulumi.StringPtrInput `pulumi:"source"`
+}
+
+func (InstanceAppRequiredSubnetRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceAppRequiredSubnetRule)(nil)).Elem()
+}
+
+func (i InstanceAppRequiredSubnetRuleArgs) ToInstanceAppRequiredSubnetRuleOutput() InstanceAppRequiredSubnetRuleOutput {
+	return i.ToInstanceAppRequiredSubnetRuleOutputWithContext(context.Background())
+}
+
+func (i InstanceAppRequiredSubnetRuleArgs) ToInstanceAppRequiredSubnetRuleOutputWithContext(ctx context.Context) InstanceAppRequiredSubnetRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceAppRequiredSubnetRuleOutput)
+}
+
+// InstanceAppRequiredSubnetRuleArrayInput is an input type that accepts InstanceAppRequiredSubnetRuleArray and InstanceAppRequiredSubnetRuleArrayOutput values.
+// You can construct a concrete instance of `InstanceAppRequiredSubnetRuleArrayInput` via:
+//
+//	InstanceAppRequiredSubnetRuleArray{ InstanceAppRequiredSubnetRuleArgs{...} }
+type InstanceAppRequiredSubnetRuleArrayInput interface {
+	pulumi.Input
+
+	ToInstanceAppRequiredSubnetRuleArrayOutput() InstanceAppRequiredSubnetRuleArrayOutput
+	ToInstanceAppRequiredSubnetRuleArrayOutputWithContext(context.Context) InstanceAppRequiredSubnetRuleArrayOutput
+}
+
+type InstanceAppRequiredSubnetRuleArray []InstanceAppRequiredSubnetRuleInput
+
+func (InstanceAppRequiredSubnetRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceAppRequiredSubnetRule)(nil)).Elem()
+}
+
+func (i InstanceAppRequiredSubnetRuleArray) ToInstanceAppRequiredSubnetRuleArrayOutput() InstanceAppRequiredSubnetRuleArrayOutput {
+	return i.ToInstanceAppRequiredSubnetRuleArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceAppRequiredSubnetRuleArray) ToInstanceAppRequiredSubnetRuleArrayOutputWithContext(ctx context.Context) InstanceAppRequiredSubnetRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceAppRequiredSubnetRuleArrayOutput)
+}
+
+type InstanceAppRequiredSubnetRuleOutput struct{ *pulumi.OutputState }
+
+func (InstanceAppRequiredSubnetRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceAppRequiredSubnetRule)(nil)).Elem()
+}
+
+func (o InstanceAppRequiredSubnetRuleOutput) ToInstanceAppRequiredSubnetRuleOutput() InstanceAppRequiredSubnetRuleOutput {
+	return o
+}
+
+func (o InstanceAppRequiredSubnetRuleOutput) ToInstanceAppRequiredSubnetRuleOutputWithContext(ctx context.Context) InstanceAppRequiredSubnetRuleOutput {
+	return o
+}
+
+// "allow".
+func (o InstanceAppRequiredSubnetRuleOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// "ingress".
+func (o InstanceAppRequiredSubnetRuleOutput) Direction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *string { return v.Direction }).(pulumi.StringPtrOutput)
+}
+
+// A suggested free rule number (from 5000); null when the subnet already admits the rule.
+func (o InstanceAppRequiredSubnetRuleOutput) Number() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *int { return v.Number }).(pulumi.IntPtrOutput)
+}
+
+// The last port.
+func (o InstanceAppRequiredSubnetRuleOutput) PortEnd() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *int { return v.PortEnd }).(pulumi.IntPtrOutput)
+}
+
+// The first port.
+func (o InstanceAppRequiredSubnetRuleOutput) PortStart() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *int { return v.PortStart }).(pulumi.IntPtrOutput)
+}
+
+// Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+func (o InstanceAppRequiredSubnetRuleOutput) Present() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *bool { return v.Present }).(pulumi.BoolPtrOutput)
+}
+
+// "tcp".
+func (o InstanceAppRequiredSubnetRuleOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// What the port is for, such as "SSH" or "Web".
+func (o InstanceAppRequiredSubnetRuleOutput) Purpose() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *string { return v.Purpose }).(pulumi.StringPtrOutput)
+}
+
+// The CIDR the rule admits: 0.0.0.0/0 or your address.
+func (o InstanceAppRequiredSubnetRuleOutput) Source() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAppRequiredSubnetRule) *string { return v.Source }).(pulumi.StringPtrOutput)
+}
+
+type InstanceAppRequiredSubnetRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceAppRequiredSubnetRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceAppRequiredSubnetRule)(nil)).Elem()
+}
+
+func (o InstanceAppRequiredSubnetRuleArrayOutput) ToInstanceAppRequiredSubnetRuleArrayOutput() InstanceAppRequiredSubnetRuleArrayOutput {
+	return o
+}
+
+func (o InstanceAppRequiredSubnetRuleArrayOutput) ToInstanceAppRequiredSubnetRuleArrayOutputWithContext(ctx context.Context) InstanceAppRequiredSubnetRuleArrayOutput {
+	return o
+}
+
+func (o InstanceAppRequiredSubnetRuleArrayOutput) Index(i pulumi.IntInput) InstanceAppRequiredSubnetRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceAppRequiredSubnetRule {
+		return vs[0].([]InstanceAppRequiredSubnetRule)[vs[1].(int)]
+	}).(InstanceAppRequiredSubnetRuleOutput)
+}
+
 type InstanceAppSettings struct {
 	// For apps whose first visitor becomes the administrator: the public IPv4 address, or a /16 to /32 range, that may reach the admin page and SSH until you open the page. Left out, the address the API is called from is used. Set it when Pulumi runs somewhere else (a CI runner) so only you can claim the app. Private and reserved ranges are refused.
 	AdminAccessCidr *string `pulumi:"adminAccessCidr"`
@@ -5533,7 +5778,7 @@ type InstanceAppSettings struct {
 	AdminEmail *string `pulumi:"adminEmail"`
 	// For apps with domain_supported: the host name the app is served at, such as "blog.example.com". Point its DNS at the instance yourself.
 	Domain *string `pulumi:"domain"`
-	// In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+	// In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
 	PublicIp *bool `pulumi:"publicIp"`
 }
 
@@ -5555,7 +5800,7 @@ type InstanceAppSettingsArgs struct {
 	AdminEmail pulumi.StringPtrInput `pulumi:"adminEmail"`
 	// For apps with domain_supported: the host name the app is served at, such as "blog.example.com". Point its DNS at the instance yourself.
 	Domain pulumi.StringPtrInput `pulumi:"domain"`
-	// In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+	// In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
 	PublicIp pulumi.BoolPtrInput `pulumi:"publicIp"`
 }
 
@@ -5651,7 +5896,7 @@ func (o InstanceAppSettingsOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceAppSettings) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+// In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
 func (o InstanceAppSettingsOutput) PublicIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceAppSettings) *bool { return v.PublicIp }).(pulumi.BoolPtrOutput)
 }
@@ -5710,7 +5955,7 @@ func (o InstanceAppSettingsPtrOutput) Domain() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+// In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
 func (o InstanceAppSettingsPtrOutput) PublicIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *InstanceAppSettings) *bool {
 		if v == nil {
@@ -16547,6 +16792,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppPtrInput)(nil)).Elem(), InstanceAppArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppPortInput)(nil)).Elem(), InstanceAppPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppPortArrayInput)(nil)).Elem(), InstanceAppPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppRequiredSubnetRuleInput)(nil)).Elem(), InstanceAppRequiredSubnetRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppRequiredSubnetRuleArrayInput)(nil)).Elem(), InstanceAppRequiredSubnetRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppSettingsInput)(nil)).Elem(), InstanceAppSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAppSettingsPtrInput)(nil)).Elem(), InstanceAppSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceDynamicIpInput)(nil)).Elem(), InstanceDynamicIpArgs{})
@@ -16752,6 +16999,8 @@ func init() {
 	pulumi.RegisterOutputType(InstanceAppPtrOutput{})
 	pulumi.RegisterOutputType(InstanceAppPortOutput{})
 	pulumi.RegisterOutputType(InstanceAppPortArrayOutput{})
+	pulumi.RegisterOutputType(InstanceAppRequiredSubnetRuleOutput{})
+	pulumi.RegisterOutputType(InstanceAppRequiredSubnetRuleArrayOutput{})
 	pulumi.RegisterOutputType(InstanceAppSettingsOutput{})
 	pulumi.RegisterOutputType(InstanceAppSettingsPtrOutput{})
 	pulumi.RegisterOutputType(InstanceDynamicIpOutput{})

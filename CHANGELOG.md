@@ -9,6 +9,13 @@ All notable changes to this project are documented here. The format follows
 - Regenerated from the Terraform provider's 0.18.0 branch: `getDiskOfferings` takes `currency` and reports
   `monthlyPriceMinor`, `getInstance` reports `userDataPresent` and `customImageId`, and the `baseUrl` description
   says it must use https.
+- Regenerated again from that branch: `Instance.app` reports `subnetId`, `subnetAccess`, `requiredSubnetRules`
+  (`InstanceAppRequiredSubnetRule`: ports, source, suggested `number`, `present`) and `addedSubnetRuleIds` for a
+  one-click app in a VPC subnet. A subnet rule admits traffic to every server in the subnet, so the platform never
+  adds these rules by itself and the provider never asks it to: add them with `FirewallRule`, or through the API or
+  CLI, which require you to acknowledge the subnet-wide effect. Deleting such an instance waits until the instance
+  itself is gone. `TunnelCredential.loginCommand` never carries a secret (it stays secret), and a `TunnelDomain`
+  whose host name is verified on another tunnel ends `failed`.
 
 ## [0.1.0] - unreleased
 

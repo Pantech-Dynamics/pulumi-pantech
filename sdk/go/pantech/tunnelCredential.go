@@ -78,7 +78,7 @@ type TunnelCredential struct {
 	EnrollmentExpiresAt pulumi.StringOutput `pulumi:"enrollmentExpiresAt"`
 	// When a client last logged in with it, or null.
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
-	// The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+	// The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
 	LoginCommand pulumi.StringOutput `pulumi:"loginCommand"`
 	// Which machine uses it, such as "build-server", 1 to 64 characters. Changing it replaces the credential.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -137,7 +137,7 @@ type tunnelCredentialState struct {
 	EnrollmentExpiresAt *string `pulumi:"enrollmentExpiresAt"`
 	// When a client last logged in with it, or null.
 	LastUsedAt *string `pulumi:"lastUsedAt"`
-	// The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+	// The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
 	LoginCommand *string `pulumi:"loginCommand"`
 	// Which machine uses it, such as "build-server", 1 to 64 characters. Changing it replaces the credential.
 	Name *string `pulumi:"name"`
@@ -158,7 +158,7 @@ type TunnelCredentialState struct {
 	EnrollmentExpiresAt pulumi.StringPtrInput
 	// When a client last logged in with it, or null.
 	LastUsedAt pulumi.StringPtrInput
-	// The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+	// The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
 	LoginCommand pulumi.StringPtrInput
 	// Which machine uses it, such as "build-server", 1 to 64 characters. Changing it replaces the credential.
 	Name pulumi.StringPtrInput
@@ -305,7 +305,7 @@ func (o TunnelCredentialOutput) LastUsedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *TunnelCredential) pulumi.StringOutput { return v.LastUsedAt }).(pulumi.StringOutput)
 }
 
-// The command that logs the client in on the machine. Sensitive, as it may carry the secret or code.
+// The command that logs the client in on the machine. With enrollment it carries the one-time code. Without, it never carries the secret: it reads it from the PANTECH_TUNNEL_CREDENTIAL environment variable on standard input, so set that variable from your secret store first. Kept sensitive either way.
 func (o TunnelCredentialOutput) LoginCommand() pulumi.StringOutput {
 	return o.ApplyT(func(v *TunnelCredential) pulumi.StringOutput { return v.LoginCommand }).(pulumi.StringOutput)
 }

@@ -1850,6 +1850,10 @@ export interface ImageTimeouts {
 
 export interface InstanceApp {
     /**
+     * Subnet rules the platform added at your request through the API, CLI or console; they are removed when the instance is deleted. Empty when none.
+     */
+    addedSubnetRuleIds: string[];
+    /**
      * The address range the admin page and SSH answer while the admin page is locked.
      */
     adminAccessCidr: string;
@@ -1878,7 +1882,7 @@ export interface InstanceApp {
      */
     domain: string;
     /**
-     * Whether Pantech made and manages the firewall rules for the app.
+     * Whether Pantech made and manages the instance's own firewall for the app. Always false in a VPC subnet, whose rules are yours.
      */
     firewallManaged: boolean;
     /**
@@ -1902,9 +1906,21 @@ export interface InstanceApp {
      */
     ports: outputs.InstanceAppPort[];
     /**
-     * In a VPC with `publicIp`: "pending", "requested" or "failed"; "none" otherwise.
+     * In a VPC with `publicIp`: "pending" until the instance runs, then "requested", or "failed" (attach an address yourself); "none" otherwise. The address opens nothing by itself: see `requiredSubnetRules`.
      */
     publicIpState: string;
+    /**
+     * VPC only (null outside one): the ingress rules the app needs on its subnet. A subnet rule admits traffic to every server in the subnet, not only this instance, so the platform never adds them by itself and this provider never asks it to. Add the missing ones (present = false) with pantech.FirewallRule, preferably narrowed or in a subnet of the app's own, or through the API, CLI or console, which ask you to acknowledge the subnet-wide effect first.
+     */
+    requiredSubnetRules: outputs.InstanceAppRequiredSubnetRule[];
+    /**
+     * VPC only: "configured_by_customer" when the subnet already admits every rule in `requiredSubnetRules`, "notConfigured" otherwise (the app is then not reachable from the internet). Null outside a VPC.
+     */
+    subnetAccess: string;
+    /**
+     * The VPC subnet the instance is in; null outside a VPC.
+     */
+    subnetId: string;
     /**
      * Where the app answers once installed; null until the instance has an address.
      */
@@ -1930,6 +1946,45 @@ export interface InstanceAppPort {
     source: string;
 }
 
+export interface InstanceAppRequiredSubnetRule {
+    /**
+     * "allow".
+     */
+    action: string;
+    /**
+     * "ingress".
+     */
+    direction: string;
+    /**
+     * A suggested free rule number (from 5000); null when the subnet already admits the rule.
+     */
+    number: number;
+    /**
+     * The last port.
+     */
+    portEnd: number;
+    /**
+     * The first port.
+     */
+    portStart: number;
+    /**
+     * Whether the subnet already admits this traffic: an allow rule covers it and no lower-numbered deny rule takes any of its source first.
+     */
+    present: boolean;
+    /**
+     * "tcp".
+     */
+    protocol: string;
+    /**
+     * What the port is for, such as "SSH" or "Web".
+     */
+    purpose: string;
+    /**
+     * The CIDR the rule admits: 0.0.0.0/0 or your address.
+     */
+    source: string;
+}
+
 export interface InstanceAppSettings {
     /**
      * For apps whose first visitor becomes the administrator: the public IPv4 address, or a /16 to /32 range, that may reach the admin page and SSH until you open the page. Left out, the address the API is called from is used. Set it when Pulumi runs somewhere else (a CI runner) so only you can claim the app. Private and reserved ranges are refused.
@@ -1944,7 +1999,7 @@ export interface InstanceAppSettings {
      */
     domain?: string;
     /**
-     * In a VPC subnet only: give the instance a static public address once it runs, and open the app's ports in the subnet's firewall. The address is billed as a static IP.
+     * In a VPC subnet only: give the instance a static public address once it runs. The address is billed as a static IP. It opens nothing by itself: the subnet's firewall must admit the app's ports (see app.required_subnet_rules).
      */
     publicIp?: boolean;
 }

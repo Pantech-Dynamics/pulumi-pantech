@@ -36,7 +36,7 @@ type TunnelDomain struct {
 	Records TunnelDomainRecordArrayOutput `pulumi:"records"`
 	// True once the name is verified and has a certificate: the edges serve it.
 	Serving pulumi.BoolOutput `pulumi:"serving"`
-	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tunnel (tun_...) to serve at this name. Changing it replaces the domain.
 	TunnelId pulumi.StringOutput `pulumi:"tunnelId"`
@@ -92,7 +92,7 @@ type tunnelDomainState struct {
 	Records []TunnelDomainRecord `pulumi:"records"`
 	// True once the name is verified and has a certificate: the edges serve it.
 	Serving *bool `pulumi:"serving"`
-	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
 	Status *string `pulumi:"status"`
 	// The tunnel (tun_...) to serve at this name. Changing it replaces the domain.
 	TunnelId *string `pulumi:"tunnelId"`
@@ -113,7 +113,7 @@ type TunnelDomainState struct {
 	Records TunnelDomainRecordArrayInput
 	// True once the name is verified and has a certificate: the edges serve it.
 	Serving pulumi.BoolPtrInput
-	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+	// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
 	Status pulumi.StringPtrInput
 	// The tunnel (tun_...) to serve at this name. Changing it replaces the domain.
 	TunnelId pulumi.StringPtrInput
@@ -264,7 +264,7 @@ func (o TunnelDomainOutput) Serving() pulumi.BoolOutput {
 	return o.ApplyT(func(v *TunnelDomain) pulumi.BoolOutput { return v.Serving }).(pulumi.BoolOutput)
 }
 
-// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours: destroy and create it again).
+// "pendingVerification", "verified" or "failed" (the records were not found within 72 hours, or the host name is verified on another tunnel: destroy and create it again).
 func (o TunnelDomainOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TunnelDomain) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
