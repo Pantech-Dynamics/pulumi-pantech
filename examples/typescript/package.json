@@ -1,0 +1,13 @@
+{
+    "name": "pantech-example-ts",
+    "private": true,
+    "main": "index.ts",
+    "devDependencies": {
+        "@types/node": "^20",
+        "typescript": "^5.6.0"
+    },
+    "dependencies": {
+        "@pantechdynamic/pulumi": "^0.1.0",
+        "@pulumi/pulumi": "^3.269.0"
+    }
+}

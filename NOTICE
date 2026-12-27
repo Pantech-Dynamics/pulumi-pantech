@@ -1,0 +1,19 @@
+Pantech Resource Provider for Pulumi
+Copyright 2026 Pantech Dynamics
+
+Except as otherwise noted below and/or in individual files, this project is
+licensed under the Apache License, Version 2.0 (see LICENSE or
+<http://www.apache.org/licenses/LICENSE-2.0>).
+
+This project is a larger work that combines with software written by third
+parties, licensed under their own terms.
+
+Notably, the provider binary includes the Pantech Terraform provider
+(terraform-provider-pantechdynamics), which is licensed under the Mozilla
+Public License 2.0 (see <https://www.mozilla.org/en-US/MPL/2.0/>). Its source
+code is available at
+<https://github.com/Pantech-Dynamics/terraform-provider-pantechdynamics>.
+
+The provider is built with the Pulumi Terraform Bridge
+(<https://github.com/pulumi/pulumi-terraform-bridge>), licensed under the
+Apache License, Version 2.0.

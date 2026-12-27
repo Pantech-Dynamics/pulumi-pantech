@@ -1,0 +1,32 @@
+# Build output
+/bin/
+**/bin/
+**/obj/
+/dist/
+.make/
+.pulumi/
+
+# Dependencies and virtual environments
+**/node_modules/
+**/venv/
+**/__pycache__/
+*.egg-info/
+sdk/nodejs/package-lock.json
+sdk/nodejs/yarn.lock
+examples/**/package-lock.json
+
+# Go workspace files belong outside the repository
+go.work
+go.work.sum
+
+# Stack settings can hold encrypted secrets and account details
+Pulumi.*.yaml
+
+# Local tooling
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+.env.*
+coverage.txt

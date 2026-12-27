@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - unreleased
+
+First release, built from version 0.18.0 of the Pantech Terraform provider.
+
+### Added
+
+- Every resource of the Terraform provider (51), including `Instance` with `userData`, custom `Image`,
+  `Database` (PostgreSQL, MySQL, MariaDB and Valkey), `LoadBalancer` with WAF, rate limits, country rules and
+  trusted proxies, `Tunnel`, `TunnelDomain` and `TunnelCredential`.
+- Every data source as a function (42), including `getImage`, `getImages`, `getApps`, `getRateCard`,
+  `getIpPreset`, `getTunnels`, `getTunnelSummary` and `getIamActions`.
+- SDKs for Node.js (`@pantechdynamic/pulumi`), Python (`pulumi_pantech`) and Go
+  (`github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech`).
+- Configuration through `pantech:apiKey` (a secret) or `PANTECH_API_KEY`.
+- Sensitive values (API key, user data, passwords, credential secrets, private keys and others) are Pulumi secrets.

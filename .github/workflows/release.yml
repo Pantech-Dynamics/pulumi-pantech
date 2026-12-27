@@ -1,0 +1,146 @@
+name: release
+
+# Push a tag vX.Y.Z on the release commit (made with `make release_prep
+# PROVIDER_VERSION=X.Y.Z`). This workflow checks the committed SDKs carry that
+# version, publishes the plugin binaries, the npm and PyPI packages, and tags
+# the Go SDK as sdk/vX.Y.Z.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the release commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        name: Read the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::tag $GITHUB_REF_NAME is not vX.Y.Z"; exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: The committed SDKs carry the tag's version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          grep -q "\"version\": \"$VERSION\"" sdk/nodejs/package.json
+          grep -q "\"version\": \"$VERSION\"" sdk/go/pantech/pulumi-plugin.json
+          grep -q "semver.MustParse(\"$VERSION\")" sdk/go/pantech/internal/pulumiUtilities.go
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: provider/go.sum
+      - name: Test
+        run: make test
+
+  binaries:
+    name: Plugin binaries (GitHub release)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: provider/go.mod
+          cache-dependency-path: provider/go.sum
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  npm:
+    name: npm package
+    needs: [verify, binaries]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+      - name: Build
+        run: |
+          cd sdk/nodejs
+          npm install --no-audit --no-fund --ignore-scripts
+          npx --no-install tsc
+          cp ../../README.md ../../LICENSE ../../NOTICE package.json ./bin/
+      - name: Publish
+        run: cd sdk/nodejs/bin && npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    name: PyPI package
+    needs: [verify, binaries]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # PyPI trusted publishing, no token stored
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          cd sdk/python
+          cp ../../README.md .
+          python -m pip install --quiet build==1.2.2.post1
+          python -m build --outdir dist .
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: sdk/python/dist
+
+  go-sdk:
+    name: Go SDK tag
+    needs: [verify, binaries]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag sdk/vX.Y.Z on the release commit
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          git tag "sdk/v$VERSION" "$GITHUB_SHA"
+          git push origin "sdk/v$VERSION"

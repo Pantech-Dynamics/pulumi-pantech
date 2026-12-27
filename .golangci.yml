@@ -1,0 +1,38 @@
+version: "2"
+linters:
+  enable:
+    - goconst
+    - gosec
+    - lll
+    - misspell
+    - nakedret
+    - revive
+    - unconvert
+  settings:
+    lll:
+      line-length: 140
+    goconst:
+      # Field names in the secret-marking tables repeat by design.
+      ignore-string-values: ["^secret$"]
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      # Tests use literal fixtures (fake keys, tokens, long expected strings).
+      - path: _test\.go
+        linters: [goconst, lll, gosec]
+formatters:
+  enable:
+    - gci
+    - gofmt
+  settings:
+    gci:
+      sections:
+        - standard
+        - blank
+        - default
+        - localmodule

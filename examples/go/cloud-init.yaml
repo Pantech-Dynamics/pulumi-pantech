@@ -1,0 +1,8 @@
+#cloud-config
+# Runs once, on the instance's first boot. Keep real secrets out of this file:
+# fetch them at boot from your secret store instead.
+package_update: true
+packages:
+  - nginx
+runcmd:
+  - systemctl enable --now nginx

@@ -1,0 +1,3 @@
+name: pantech-example-ts
+runtime: nodejs
+description: A web server with user data, a custom image, Managed Valkey, Pantech Tunnel and an HTTPS load balancer with a WAF.

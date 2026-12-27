@@ -1,0 +1,45 @@
+# Builds the provider plugin for every platform Pulumi supports and publishes
+# the archives under the names Pulumi downloads:
+#   pulumi-resource-pantech-v<version>-<os>-<arch>.tar.gz
+version: 2
+
+project_name: pulumi-resource-pantech
+
+builds:
+  - id: provider
+    dir: provider
+    main: ./cmd/pulumi-resource-pantech
+    binary: pulumi-resource-pantech
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/Pantech-Dynamics/pulumi-pantech/provider/pkg/version.Version={{ .Version }}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: provider
+    ids: [provider]
+    formats: [tar.gz]
+    name_template: "{{ .Binary }}-v{{ .Version }}-{{ .Os }}-{{ .Arch }}"
+    files:
+      - LICENSE
+      - NOTICE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: Pantech-Dynamics
+    name: pulumi-pantech
+  draft: false
+  prerelease: auto

@@ -1,0 +1,934 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "pantechdynamics_access_policy": {
+                "current": "pantech:index/accessPolicy:AccessPolicy",
+                "fields": {
+                    "statement": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "actions": {
+                                    "maxItemsOne": false
+                                },
+                                "conditions": {
+                                    "fields": {
+                                        "source_ip": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "resources": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_access_policy_attachment": {
+                "current": "pantech:index/accessPolicyAttachment:AccessPolicyAttachment"
+            },
+            "pantechdynamics_access_settings": {
+                "current": "pantech:index/accessSettings:AccessSettings"
+            },
+            "pantechdynamics_bucket": {
+                "current": "pantech:index/bucket:Bucket",
+                "fields": {
+                    "cors_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_headers": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_methods": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_origins": {
+                                    "maxItemsOne": false
+                                },
+                                "expose_headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "lifecycle_rules": {
+                        "maxItemsOne": false
+                    },
+                    "public_prefixes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_bucket_domain": {
+                "current": "pantech:index/bucketDomain:BucketDomain"
+            },
+            "pantechdynamics_bucket_notification": {
+                "current": "pantech:index/bucketNotification:BucketNotification",
+                "fields": {
+                    "events": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_bucket_share": {
+                "current": "pantech:index/bucketShare:BucketShare",
+                "fields": {
+                    "prefixes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_certificate": {
+                "current": "pantech:index/certificate:Certificate",
+                "fields": {
+                    "names": {
+                        "maxItemsOne": false
+                    },
+                    "validation_records": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_certificate_import": {
+                "current": "pantech:index/certificateImport:CertificateImport",
+                "fields": {
+                    "names": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_cloud_connection": {
+                "current": "pantech:index/cloudConnection:CloudConnection",
+                "fields": {
+                    "agent_token_variables": {
+                        "maxItemsOne": false
+                    },
+                    "permissions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_cloud_connection_federation": {
+                "current": "pantech:index/cloudConnectionFederation:CloudConnectionFederation",
+                "fields": {
+                    "azure": {
+                        "fields": {
+                            "subscription_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "gcp": {
+                        "fields": {
+                            "project_ids": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "huawei": {
+                        "fields": {
+                            "projects": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_container_registry_namespace": {
+                "current": "pantech:index/containerRegistryNamespace:ContainerRegistryNamespace"
+            },
+            "pantechdynamics_container_registry_token": {
+                "current": "pantech:index/containerRegistryToken:ContainerRegistryToken",
+                "fields": {
+                    "repositories": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_container_repository": {
+                "current": "pantech:index/containerRepository:ContainerRepository"
+            },
+            "pantechdynamics_database": {
+                "current": "pantech:index/database:Database",
+                "fields": {
+                    "access_rules": {
+                        "maxItemsOne": false
+                    },
+                    "effective_access_rules": {
+                        "maxItemsOne": false
+                    },
+                    "ignored_security_group_rules": {
+                        "maxItemsOne": false
+                    },
+                    "security_group_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_database_encryption_key": {
+                "current": "pantech:index/databaseEncryptionKey:DatabaseEncryptionKey"
+            },
+            "pantechdynamics_database_private_endpoint": {
+                "current": "pantech:index/databasePrivateEndpoint:DatabasePrivateEndpoint"
+            },
+            "pantechdynamics_database_snapshot": {
+                "current": "pantech:index/databaseSnapshot:DatabaseSnapshot"
+            },
+            "pantechdynamics_dns_record": {
+                "current": "pantech:index/dnsRecord:DnsRecord",
+                "fields": {
+                    "values": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_dns_zone": {
+                "current": "pantech:index/dnsZone:DnsZone",
+                "fields": {
+                    "name_servers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_domain": {
+                "current": "pantech:index/domain:Domain",
+                "fields": {
+                    "current_name_servers": {
+                        "maxItemsOne": false
+                    },
+                    "name_servers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_dynamic_ip": {
+                "current": "pantech:index/dynamicIp:DynamicIp"
+            },
+            "pantechdynamics_firewall_rule": {
+                "current": "pantech:index/firewallRule:FirewallRule"
+            },
+            "pantechdynamics_function": {
+                "current": "pantech:index/function:Function"
+            },
+            "pantechdynamics_function_key": {
+                "current": "pantech:index/functionKey:FunctionKey"
+            },
+            "pantechdynamics_function_schedule": {
+                "current": "pantech:index/functionSchedule:FunctionSchedule"
+            },
+            "pantechdynamics_function_secret": {
+                "current": "pantech:index/functionSecret:FunctionSecret"
+            },
+            "pantechdynamics_goal": {
+                "current": "pantech:index/goal:Goal",
+                "fields": {
+                    "template": {
+                        "fields": {
+                            "instances": {
+                                "fields": {
+                                    "instance_ids": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            },
+                            "schedule": {
+                                "fields": {
+                                    "days": {
+                                        "maxItemsOne": false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_image": {
+                "current": "pantech:index/image:Image",
+                "fields": {
+                    "zones": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_instance": {
+                "current": "pantech:index/instance:Instance",
+                "fields": {
+                    "app": {
+                        "fields": {
+                            "ports": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_kubernetes_addon": {
+                "current": "pantech:index/kubernetesAddon:KubernetesAddon"
+            },
+            "pantechdynamics_kubernetes_cluster": {
+                "current": "pantech:index/kubernetesCluster:KubernetesCluster",
+                "fields": {
+                    "api_allowed_cidrs": {
+                        "maxItemsOne": false
+                    },
+                    "available_upgrade_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_kubernetes_node_pool": {
+                "current": "pantech:index/kubernetesNodePool:KubernetesNodePool",
+                "fields": {
+                    "taints": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_load_balancer": {
+                "current": "pantech:index/loadBalancer:LoadBalancer",
+                "fields": {
+                    "cidr_list": {
+                        "maxItemsOne": false
+                    },
+                    "cidr_presets": {
+                        "maxItemsOne": false
+                    },
+                    "geo": {
+                        "fields": {
+                            "allow_countries": {
+                                "maxItemsOne": false
+                            },
+                            "block_countries": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "instance_ids": {
+                        "maxItemsOne": false
+                    },
+                    "ip_allow": {
+                        "maxItemsOne": false
+                    },
+                    "ip_deny": {
+                        "maxItemsOne": false
+                    },
+                    "rate_limit": {
+                        "maxItemsOne": false
+                    },
+                    "trusted_proxies": {
+                        "fields": {
+                            "cidrs": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "waf": {
+                        "fields": {
+                            "disabled_rule_ids": {
+                                "maxItemsOne": false
+                            },
+                            "exclusion": {
+                                "maxItemsOne": false,
+                                "elem": {
+                                    "fields": {
+                                        "rule_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_network": {
+                "current": "pantech:index/network:Network"
+            },
+            "pantechdynamics_object_storage_key": {
+                "current": "pantech:index/objectStorageKey:ObjectStorageKey",
+                "fields": {
+                    "buckets": {
+                        "maxItemsOne": false
+                    },
+                    "prefixes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_object_storage_settings": {
+                "current": "pantech:index/objectStorageSettings:ObjectStorageSettings"
+            },
+            "pantechdynamics_port_forwarding_rule": {
+                "current": "pantech:index/portForwardingRule:PortForwardingRule"
+            },
+            "pantechdynamics_public_ip": {
+                "current": "pantech:index/publicIp:PublicIp"
+            },
+            "pantechdynamics_security_group": {
+                "current": "pantech:index/securityGroup:SecurityGroup",
+                "fields": {
+                    "rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_snapshot": {
+                "current": "pantech:index/snapshot:Snapshot"
+            },
+            "pantechdynamics_snapshot_schedule": {
+                "current": "pantech:index/snapshotSchedule:SnapshotSchedule"
+            },
+            "pantechdynamics_ssh_key": {
+                "current": "pantech:index/sshKey:SshKey"
+            },
+            "pantechdynamics_subnet": {
+                "current": "pantech:index/subnet:Subnet"
+            },
+            "pantechdynamics_team": {
+                "current": "pantech:index/team:Team"
+            },
+            "pantechdynamics_team_membership": {
+                "current": "pantech:index/teamMembership:TeamMembership"
+            },
+            "pantechdynamics_tunnel": {
+                "current": "pantech:index/tunnel:Tunnel"
+            },
+            "pantechdynamics_tunnel_credential": {
+                "current": "pantech:index/tunnelCredential:TunnelCredential"
+            },
+            "pantechdynamics_tunnel_domain": {
+                "current": "pantech:index/tunnelDomain:TunnelDomain",
+                "fields": {
+                    "records": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_volume": {
+                "current": "pantech:index/volume:Volume"
+            },
+            "pantechdynamics_webhook": {
+                "current": "pantech:index/webhook:Webhook",
+                "fields": {
+                    "events": {
+                        "maxItemsOne": false
+                    }
+                }
+            }
+        },
+        "datasources": {
+            "pantechdynamics_access_policy": {
+                "current": "pantech:index/getAccessPolicy:getAccessPolicy",
+                "fields": {
+                    "statements": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "actions": {
+                                    "maxItemsOne": false
+                                },
+                                "conditions": {
+                                    "fields": {
+                                        "source_ip": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "resources": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_access_policy_document": {
+                "current": "pantech:index/getAccessPolicyDocument:getAccessPolicyDocument",
+                "fields": {
+                    "statement": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "actions": {
+                                    "maxItemsOne": false
+                                },
+                                "conditions": {
+                                    "fields": {
+                                        "source_ip": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                },
+                                "resources": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_apps": {
+                "current": "pantech:index/getApps:getApps",
+                "fields": {
+                    "apps": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "ports": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_bucket": {
+                "current": "pantech:index/getBucket:getBucket",
+                "fields": {
+                    "public_prefixes": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_certificate": {
+                "current": "pantech:index/getCertificate:getCertificate",
+                "fields": {
+                    "names": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_certificate_export": {
+                "current": "pantech:index/getCertificateExport:getCertificateExport"
+            },
+            "pantechdynamics_cloud_providers": {
+                "current": "pantech:index/getCloudProviders:getCloudProviders",
+                "fields": {
+                    "providers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_container_repositories": {
+                "current": "pantech:index/getContainerRepositories:getContainerRepositories",
+                "fields": {
+                    "repositories": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_container_repository": {
+                "current": "pantech:index/getContainerRepository:getContainerRepository"
+            },
+            "pantechdynamics_database": {
+                "current": "pantech:index/getDatabase:getDatabase"
+            },
+            "pantechdynamics_database_ca_certificate": {
+                "current": "pantech:index/getDatabaseCaCertificate:getDatabaseCaCertificate"
+            },
+            "pantechdynamics_database_engines": {
+                "current": "pantech:index/getDatabaseEngines:getDatabaseEngines",
+                "fields": {
+                    "engines": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "eviction_policies": {
+                                    "maxItemsOne": false
+                                },
+                                "storage": {
+                                    "maxItemsOne": false
+                                },
+                                "versions": {
+                                    "maxItemsOne": false,
+                                    "elem": {
+                                        "fields": {
+                                            "zones": {
+                                                "maxItemsOne": false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_disk_offerings": {
+                "current": "pantech:index/getDiskOfferings:getDiskOfferings",
+                "fields": {
+                    "disk_offerings": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_dns_records": {
+                "current": "pantech:index/getDnsRecords:getDnsRecords",
+                "fields": {
+                    "records": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_dns_zone": {
+                "current": "pantech:index/getDnsZone:getDnsZone",
+                "fields": {
+                    "name_servers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_domain": {
+                "current": "pantech:index/getDomain:getDomain",
+                "fields": {
+                    "name_servers": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_domain_tlds": {
+                "current": "pantech:index/getDomainTlds:getDomainTlds",
+                "fields": {
+                    "tlds": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_dynamic_ip": {
+                "current": "pantech:index/getDynamicIp:getDynamicIp",
+                "fields": {
+                    "events": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_goals": {
+                "current": "pantech:index/getGoals:getGoals",
+                "fields": {
+                    "goals": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "template": {
+                                    "fields": {
+                                        "days": {
+                                            "maxItemsOne": false
+                                        },
+                                        "instance_ids": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_iam_actions": {
+                "current": "pantech:index/getIamActions:getIamActions",
+                "fields": {
+                    "actions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "resource_types": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_image": {
+                "current": "pantech:index/getImage:getImage",
+                "fields": {
+                    "agent_zones": {
+                        "maxItemsOne": false
+                    },
+                    "dynamic_ip_zones": {
+                        "maxItemsOne": false
+                    },
+                    "zones": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_images": {
+                "current": "pantech:index/getImages:getImages",
+                "fields": {
+                    "images": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "agent_zones": {
+                                    "maxItemsOne": false
+                                },
+                                "dynamic_ip_zones": {
+                                    "maxItemsOne": false
+                                },
+                                "zones": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_instance": {
+                "current": "pantech:index/getInstance:getInstance"
+            },
+            "pantechdynamics_instance_access": {
+                "current": "pantech:index/getInstanceAccess:getInstanceAccess",
+                "fields": {
+                    "sources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_instance_sizing": {
+                "current": "pantech:index/getInstanceSizing:getInstanceSizing"
+            },
+            "pantechdynamics_ip_preset": {
+                "current": "pantech:index/getIpPreset:getIpPreset",
+                "fields": {
+                    "cidrs": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_kubernetes_cluster": {
+                "current": "pantech:index/getKubernetesCluster:getKubernetesCluster",
+                "fields": {
+                    "api_allowed_cidrs": {
+                        "maxItemsOne": false
+                    },
+                    "available_upgrade_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_kubernetes_versions": {
+                "current": "pantech:index/getKubernetesVersions:getKubernetesVersions",
+                "fields": {
+                    "ha_zone_ids": {
+                        "maxItemsOne": false
+                    },
+                    "versions": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_load_balancer": {
+                "current": "pantech:index/getLoadBalancer:getLoadBalancer",
+                "fields": {
+                    "cidr_list": {
+                        "maxItemsOne": false
+                    },
+                    "instance_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_network": {
+                "current": "pantech:index/getNetwork:getNetwork"
+            },
+            "pantechdynamics_plan": {
+                "current": "pantech:index/getPlan:getPlan"
+            },
+            "pantechdynamics_plans": {
+                "current": "pantech:index/getPlans:getPlans",
+                "fields": {
+                    "plans": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_rate_card": {
+                "current": "pantech:index/getRateCard:getRateCard",
+                "fields": {
+                    "appliance_load_balancer": {
+                        "maxItemsOne": false
+                    },
+                    "meters": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "prices": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
+                    "object_storage_monthly_minimum": {
+                        "maxItemsOne": false
+                    },
+                    "plans": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "prices": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_region": {
+                "current": "pantech:index/getRegion:getRegion",
+                "fields": {
+                    "placements": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_regions": {
+                "current": "pantech:index/getRegions:getRegions",
+                "fields": {
+                    "regions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "placements": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_resource_map": {
+                "current": "pantech:index/getResourceMap:getResourceMap",
+                "fields": {
+                    "edges": {
+                        "maxItemsOne": false
+                    },
+                    "nodes": {
+                        "maxItemsOne": false
+                    },
+                    "partial": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_security_group": {
+                "current": "pantech:index/getSecurityGroup:getSecurityGroup",
+                "fields": {
+                    "rules": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "pantechdynamics_shared_buckets": {
+                "current": "pantech:index/getSharedBuckets:getSharedBuckets",
+                "fields": {
+                    "buckets": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "prefixes": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_ssh_key": {
+                "current": "pantech:index/getSshKey:getSshKey"
+            },
+            "pantechdynamics_tunnel_summary": {
+                "current": "pantech:index/getTunnelSummary:getTunnelSummary"
+            },
+            "pantechdynamics_tunnels": {
+                "current": "pantech:index/getTunnels:getTunnels",
+                "fields": {
+                    "tunnels": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "custom_domains": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_webhook_event_types": {
+                "current": "pantech:index/getWebhookEventTypes:getWebhookEventTypes",
+                "fields": {
+                    "event_types": {
+                        "maxItemsOne": false
+                    }
+                }
+            }
+        }
+    },
+    "auto-settings": {},
+    "default-resource-schema-fixups": {
+        "resources": {
+            "pantechdynamics_access_policy": {},
+            "pantechdynamics_access_policy_attachment": {},
+            "pantechdynamics_access_settings": {},
+            "pantechdynamics_bucket": {},
+            "pantechdynamics_bucket_domain": {},
+            "pantechdynamics_bucket_notification": {},
+            "pantechdynamics_bucket_share": {},
+            "pantechdynamics_certificate": {},
+            "pantechdynamics_certificate_import": {},
+            "pantechdynamics_cloud_connection": {},
+            "pantechdynamics_cloud_connection_federation": {},
+            "pantechdynamics_container_registry_namespace": {},
+            "pantechdynamics_container_registry_token": {},
+            "pantechdynamics_container_repository": {},
+            "pantechdynamics_database": {},
+            "pantechdynamics_database_encryption_key": {},
+            "pantechdynamics_database_private_endpoint": {},
+            "pantechdynamics_database_snapshot": {},
+            "pantechdynamics_dns_record": {},
+            "pantechdynamics_dns_zone": {},
+            "pantechdynamics_domain": {},
+            "pantechdynamics_dynamic_ip": {},
+            "pantechdynamics_firewall_rule": {},
+            "pantechdynamics_function": {},
+            "pantechdynamics_function_key": {},
+            "pantechdynamics_function_schedule": {},
+            "pantechdynamics_function_secret": {},
+            "pantechdynamics_goal": {},
+            "pantechdynamics_image": {},
+            "pantechdynamics_instance": {},
+            "pantechdynamics_kubernetes_addon": {},
+            "pantechdynamics_kubernetes_cluster": {},
+            "pantechdynamics_kubernetes_node_pool": {},
+            "pantechdynamics_load_balancer": {},
+            "pantechdynamics_network": {},
+            "pantechdynamics_object_storage_key": {},
+            "pantechdynamics_object_storage_settings": {},
+            "pantechdynamics_port_forwarding_rule": {},
+            "pantechdynamics_public_ip": {},
+            "pantechdynamics_security_group": {},
+            "pantechdynamics_snapshot": {},
+            "pantechdynamics_snapshot_schedule": {},
+            "pantechdynamics_ssh_key": {},
+            "pantechdynamics_subnet": {},
+            "pantechdynamics_team": {},
+            "pantechdynamics_team_membership": {},
+            "pantechdynamics_tunnel": {},
+            "pantechdynamics_tunnel_credential": {},
+            "pantechdynamics_tunnel_domain": {},
+            "pantechdynamics_volume": {},
+            "pantechdynamics_webhook": {}
+        }
+    }
+}
