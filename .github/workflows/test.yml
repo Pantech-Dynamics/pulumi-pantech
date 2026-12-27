@@ -37,7 +37,7 @@ jobs:
           git diff --exit-code -- provider/cmd/pulumi-resource-pantech
       - name: govulncheck
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           cd provider && "$(go env GOPATH)/bin/govulncheck" ./...
 
   lint:
@@ -99,7 +99,7 @@ jobs:
           "$RUNNER_TEMP/audit/bin/pip-audit" --skip-editable
       - name: govulncheck (Go SDK)
         run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
           cd sdk && "$(go env GOPATH)/bin/govulncheck" ./go/...
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
