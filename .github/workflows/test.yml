@@ -135,7 +135,7 @@ jobs:
       - name: TypeScript compiles against the SDK
         run: |
           cd examples/typescript
-          npm install --no-audit --no-fund --ignore-scripts "$RUNNER_TEMP/sdks/nodejs/bin" @pulumi/pulumi typescript @types/node
+          npm install --no-audit --no-fund --ignore-scripts --install-links "$RUNNER_TEMP/sdks/nodejs/bin" @pulumi/pulumi typescript @types/node
           npx --no-install tsc --noEmit -p .
       - name: Python runs with mocks
         run: |
