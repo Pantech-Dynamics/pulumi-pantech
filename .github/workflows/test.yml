@@ -82,7 +82,9 @@ jobs:
         with:
           pulumi-version: 3.283.0
       - name: Generate and build the SDKs
-        run: make build_sdks
+        # Generate with the version the committed SDKs carry (release_prep sets
+        # it), so the check below compares code, not version strings.
+        run: make build_sdks PROVIDER_VERSION="$(jq -r .version sdk/nodejs/package.json)"
       - name: Check the committed SDKs are current
         run: git diff --exit-code -- sdk
       - name: npm audit
