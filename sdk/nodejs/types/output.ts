@@ -39,6 +39,25 @@ export interface AccessPolicyStatementConditions {
     sourceIps?: string[];
 }
 
+export interface AlertRuleChannels {
+    /**
+     * Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+     */
+    email: boolean;
+    /**
+     * User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+     */
+    emailRecipients: string[];
+    /**
+     * Write an in-app notice for the same people. Defaults to false inside channels.
+     */
+    inbox: boolean;
+    /**
+     * Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+     */
+    webhook: boolean;
+}
+
 export interface BucketCorsRule {
     /**
      * Headers allowed in preflight requests. Defaults to an empty list.
@@ -509,6 +528,56 @@ export interface GetAccessPolicyStatementConditions {
      * The request must come from one of these 1 to 20 IPv4 or IPv6 CIDR blocks (a single address is its /32 or /128).
      */
     sourceIps: string[];
+}
+
+export interface GetAlertTypesAlertType {
+    /**
+     * How often it is checked: "minute" or "hour".
+     */
+    cadence: string;
+    /**
+     * What it watches.
+     */
+    description: string;
+    /**
+     * Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+     */
+    parameters: outputs.GetAlertTypesAlertTypeParameter[];
+    /**
+     * How serious its alerts are: "info", "warning" or "critical".
+     */
+    severity: string;
+    /**
+     * Its title, such as "Many servers created".
+     */
+    title: string;
+    /**
+     * The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+     */
+    type: string;
+}
+
+export interface GetAlertTypesAlertTypeParameter {
+    /**
+     * Its value when the rule leaves it out.
+     */
+    default: number;
+    /**
+     * What it sets.
+     */
+    description: string;
+    /**
+     * The largest value accepted.
+     */
+    max: number;
+    /**
+     * The smallest value accepted.
+     */
+    min: number;
+    /**
+     * The parameter's name.
+     */
+    name: string;
 }
 
 export interface GetAppsApp {
@@ -1282,6 +1351,99 @@ export interface GetKubernetesClusterAutoscaling {
      * Fewest workers, or 0 when autoscaling is off.
      */
     minWorkers: number;
+}
+
+export interface GetKubernetesClusterCostsDaily {
+    /**
+     * The part your workloads took.
+     */
+    allocatedMinor: number;
+    /**
+     * The day, YYYY-MM-DD.
+     */
+    date: string;
+    /**
+     * Capacity nobody used.
+     */
+    idleMinor: number;
+    /**
+     * What runs the cluster itself.
+     */
+    sharedMinor: number;
+    /**
+     * What the nodes cost that day.
+     */
+    totalMinor: number;
+}
+
+export interface GetKubernetesClusterCostsForecast {
+    /**
+     * How many complete days the projection is based on.
+     */
+    basisDays: number;
+    /**
+     * The month, YYYY-MM.
+     */
+    month: string;
+    /**
+     * What the month has cost so far.
+     */
+    monthToDateMinor: number;
+    /**
+     * What the whole month is likely to cost.
+     */
+    projectedMonthMinor: number;
+}
+
+export interface GetKubernetesClusterCostsItem {
+    /**
+     * Its cost.
+     */
+    costMinor: number;
+    /**
+     * The CPU part of its cost.
+     */
+    cpuCostMinor: number;
+    /**
+     * CPU it requested, in core-hours.
+     */
+    cpuRequestCoreHours: number;
+    /**
+     * CPU it used, in core-hours.
+     */
+    cpuUsedCoreHours: number;
+    /**
+     * The workload's kind, such as Deployment, when grouped by workload.
+     */
+    kind: string;
+    /**
+     * The memory part of its cost.
+     */
+    memoryCostMinor: number;
+    /**
+     * Memory it requested, in GiB-hours.
+     */
+    memoryRequestGibHours: number;
+    /**
+     * Memory it used, in GiB-hours.
+     */
+    memoryUsedGibHours: number;
+    /**
+     * The namespace.
+     */
+    namespace: string;
+    /**
+     * The most containers seen ended by running out of memory at once.
+     */
+    oomKills: number;
+    /**
+     * The most container restarts seen at once.
+     */
+    restarts: number;
+    /**
+     * The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+     */
+    workload: string;
 }
 
 export interface GetKubernetesClusterNode {

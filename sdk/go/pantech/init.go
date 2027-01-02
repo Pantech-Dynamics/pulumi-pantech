@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AccessPolicyAttachment{}
 	case "pantech:index/accessSettings:AccessSettings":
 		r = &AccessSettings{}
+	case "pantech:index/alertRule:AlertRule":
+		r = &AlertRule{}
 	case "pantech:index/bucket:Bucket":
 		r = &Bucket{}
 	case "pantech:index/bucketDomain:BucketDomain":
@@ -85,6 +87,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KubernetesAddon{}
 	case "pantech:index/kubernetesCluster:KubernetesCluster":
 		r = &KubernetesCluster{}
+	case "pantech:index/kubernetesCostInsights:KubernetesCostInsights":
+		r = &KubernetesCostInsights{}
 	case "pantech:index/kubernetesNodePool:KubernetesNodePool":
 		r = &KubernetesNodePool{}
 	case "pantech:index/loadBalancer:LoadBalancer":
@@ -167,6 +171,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"pantech",
 		"index/accessSettings",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"pantech",
+		"index/alertRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -312,6 +321,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"pantech",
 		"index/kubernetesCluster",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"pantech",
+		"index/kubernetesCostInsights",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -32,6 +32,18 @@
             "pantechdynamics_access_settings": {
                 "current": "pantech:index/accessSettings:AccessSettings"
             },
+            "pantechdynamics_alert_rule": {
+                "current": "pantech:index/alertRule:AlertRule",
+                "fields": {
+                    "channels": {
+                        "fields": {
+                            "email_recipients": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
             "pantechdynamics_bucket": {
                 "current": "pantech:index/bucket:Bucket",
                 "fields": {
@@ -285,6 +297,9 @@
                     }
                 }
             },
+            "pantechdynamics_kubernetes_cost_insights": {
+                "current": "pantech:index/kubernetesCostInsights:KubernetesCostInsights"
+            },
             "pantechdynamics_kubernetes_node_pool": {
                 "current": "pantech:index/kubernetesNodePool:KubernetesNodePool",
                 "fields": {
@@ -469,6 +484,21 @@
                                     }
                                 },
                                 "resources": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "pantechdynamics_alert_types": {
+                "current": "pantech:index/getAlertTypes:getAlertTypes",
+                "fields": {
+                    "alert_types": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "parameters": {
                                     "maxItemsOne": false
                                 }
                             }
@@ -723,6 +753,17 @@
                     }
                 }
             },
+            "pantechdynamics_kubernetes_cluster_costs": {
+                "current": "pantech:index/getKubernetesClusterCosts:getKubernetesClusterCosts",
+                "fields": {
+                    "daily": {
+                        "maxItemsOne": false
+                    },
+                    "items": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "pantechdynamics_kubernetes_versions": {
                 "current": "pantech:index/getKubernetesVersions:getKubernetesVersions",
                 "fields": {
@@ -887,6 +928,7 @@
             "pantechdynamics_access_policy": {},
             "pantechdynamics_access_policy_attachment": {},
             "pantechdynamics_access_settings": {},
+            "pantechdynamics_alert_rule": {},
             "pantechdynamics_bucket": {},
             "pantechdynamics_bucket_domain": {},
             "pantechdynamics_bucket_notification": {},
@@ -916,6 +958,7 @@
             "pantechdynamics_instance": {},
             "pantechdynamics_kubernetes_addon": {},
             "pantechdynamics_kubernetes_cluster": {},
+            "pantechdynamics_kubernetes_cost_insights": {},
             "pantechdynamics_kubernetes_node_pool": {},
             "pantechdynamics_load_balancer": {},
             "pantechdynamics_network": {},

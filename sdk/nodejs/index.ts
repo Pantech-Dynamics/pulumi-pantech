@@ -20,6 +20,11 @@ export type AccessSettings = import("./accessSettings").AccessSettings;
 export const AccessSettings: typeof import("./accessSettings").AccessSettings = null as any;
 utilities.lazyLoad(exports, ["AccessSettings"], () => require("./accessSettings"));
 
+export { AlertRuleArgs, AlertRuleState } from "./alertRule";
+export type AlertRule = import("./alertRule").AlertRule;
+export const AlertRule: typeof import("./alertRule").AlertRule = null as any;
+utilities.lazyLoad(exports, ["AlertRule"], () => require("./alertRule"));
+
 export { BucketArgs, BucketState } from "./bucket";
 export type Bucket = import("./bucket").Bucket;
 export const Bucket: typeof import("./bucket").Bucket = null as any;
@@ -150,6 +155,11 @@ export const getAccessPolicyDocument: typeof import("./getAccessPolicyDocument")
 export const getAccessPolicyDocumentOutput: typeof import("./getAccessPolicyDocument").getAccessPolicyDocumentOutput = null as any;
 utilities.lazyLoad(exports, ["getAccessPolicyDocument","getAccessPolicyDocumentOutput"], () => require("./getAccessPolicyDocument"));
 
+export { GetAlertTypesResult } from "./getAlertTypes";
+export const getAlertTypes: typeof import("./getAlertTypes").getAlertTypes = null as any;
+export const getAlertTypesOutput: typeof import("./getAlertTypes").getAlertTypesOutput = null as any;
+utilities.lazyLoad(exports, ["getAlertTypes","getAlertTypesOutput"], () => require("./getAlertTypes"));
+
 export { GetAppsArgs, GetAppsResult, GetAppsOutputArgs } from "./getApps";
 export const getApps: typeof import("./getApps").getApps = null as any;
 export const getAppsOutput: typeof import("./getApps").getAppsOutput = null as any;
@@ -275,6 +285,11 @@ export const getKubernetesCluster: typeof import("./getKubernetesCluster").getKu
 export const getKubernetesClusterOutput: typeof import("./getKubernetesCluster").getKubernetesClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getKubernetesCluster","getKubernetesClusterOutput"], () => require("./getKubernetesCluster"));
 
+export { GetKubernetesClusterCostsArgs, GetKubernetesClusterCostsResult, GetKubernetesClusterCostsOutputArgs } from "./getKubernetesClusterCosts";
+export const getKubernetesClusterCosts: typeof import("./getKubernetesClusterCosts").getKubernetesClusterCosts = null as any;
+export const getKubernetesClusterCostsOutput: typeof import("./getKubernetesClusterCosts").getKubernetesClusterCostsOutput = null as any;
+utilities.lazyLoad(exports, ["getKubernetesClusterCosts","getKubernetesClusterCostsOutput"], () => require("./getKubernetesClusterCosts"));
+
 export { GetKubernetesVersionsArgs, GetKubernetesVersionsResult, GetKubernetesVersionsOutputArgs } from "./getKubernetesVersions";
 export const getKubernetesVersions: typeof import("./getKubernetesVersions").getKubernetesVersions = null as any;
 export const getKubernetesVersionsOutput: typeof import("./getKubernetesVersions").getKubernetesVersionsOutput = null as any;
@@ -374,6 +389,11 @@ export { KubernetesClusterArgs, KubernetesClusterState } from "./kubernetesClust
 export type KubernetesCluster = import("./kubernetesCluster").KubernetesCluster;
 export const KubernetesCluster: typeof import("./kubernetesCluster").KubernetesCluster = null as any;
 utilities.lazyLoad(exports, ["KubernetesCluster"], () => require("./kubernetesCluster"));
+
+export { KubernetesCostInsightsArgs, KubernetesCostInsightsState } from "./kubernetesCostInsights";
+export type KubernetesCostInsights = import("./kubernetesCostInsights").KubernetesCostInsights;
+export const KubernetesCostInsights: typeof import("./kubernetesCostInsights").KubernetesCostInsights = null as any;
+utilities.lazyLoad(exports, ["KubernetesCostInsights"], () => require("./kubernetesCostInsights"));
 
 export { KubernetesNodePoolArgs, KubernetesNodePoolState } from "./kubernetesNodePool";
 export type KubernetesNodePool = import("./kubernetesNodePool").KubernetesNodePool;
@@ -493,6 +513,8 @@ const _module = {
                 return new AccessPolicyAttachment(name, <any>undefined, { urn })
             case "pantech:index/accessSettings:AccessSettings":
                 return new AccessSettings(name, <any>undefined, { urn })
+            case "pantech:index/alertRule:AlertRule":
+                return new AlertRule(name, <any>undefined, { urn })
             case "pantech:index/bucket:Bucket":
                 return new Bucket(name, <any>undefined, { urn })
             case "pantech:index/bucketDomain:BucketDomain":
@@ -551,6 +573,8 @@ const _module = {
                 return new KubernetesAddon(name, <any>undefined, { urn })
             case "pantech:index/kubernetesCluster:KubernetesCluster":
                 return new KubernetesCluster(name, <any>undefined, { urn })
+            case "pantech:index/kubernetesCostInsights:KubernetesCostInsights":
+                return new KubernetesCostInsights(name, <any>undefined, { urn })
             case "pantech:index/kubernetesNodePool:KubernetesNodePool":
                 return new KubernetesNodePool(name, <any>undefined, { urn })
             case "pantech:index/loadBalancer:LoadBalancer":
@@ -597,6 +621,7 @@ const _module = {
 pulumi.runtime.registerResourceModule("pantech", "index/accessPolicy", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/accessPolicyAttachment", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/accessSettings", _module)
+pulumi.runtime.registerResourceModule("pantech", "index/alertRule", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/bucket", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/bucketDomain", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/bucketNotification", _module)
@@ -626,6 +651,7 @@ pulumi.runtime.registerResourceModule("pantech", "index/image", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/instance", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/kubernetesAddon", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/kubernetesCluster", _module)
+pulumi.runtime.registerResourceModule("pantech", "index/kubernetesCostInsights", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/kubernetesNodePool", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/loadBalancer", _module)
 pulumi.runtime.registerResourceModule("pantech", "index/network", _module)

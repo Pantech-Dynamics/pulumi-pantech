@@ -6,6 +6,25 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- Regenerated from the Terraform provider's 0.19.0 branch (`provider/go.mod` still pins v0.18.0 until 0.19.0 is
+  released):
+  - New resource `AlertRule`: a rule of Monitoring and alerts (part of Pantech Pro) that tells people when something
+    unusual happens, such as many servers created or deleted, a spend spike or budget, a sign-in from a new country,
+    failed sign-ins, an API key used from a new address, a team change, SSH or RDP open to the internet, or high
+    outbound traffic. `enabled`, `parameters`, `channels` and `cooldownMinutes` change in place; `effectiveParameters`
+    reports every parameter with its default. One rule per type per organization: a second one is refused with an
+    error that names the existing rule to import (by id or by type). The type and each parameter are checked in
+    preview against the catalogue the API publishes, and removing a parameter puts it back to its default. Without
+    Pantech Pro it fails with "Pantech Pro required"; while a Pro renewal is unpaid and in grace, changes fail with
+    "Pantech Pro renewal failed" and the date to renew by, and a refresh keeps the state with a warning.
+  - New function `getAlertTypes`: every alert type with its parameters, defaults and ranges.
+  - New resource `KubernetesCostInsights`: turns collection of a Kubernetes cluster's costs off (or on again) and
+    reports how collection is going. Deleting it leaves the setting as it is.
+  - New function `getKubernetesClusterCosts`: what a cluster's nodes cost over a window of days, split between
+    namespaces or workloads, idle capacity and the cluster itself, with each day (`daily`) and a forecast.
+  - `getAccessPolicy` mentions the new managed policy `pol_pantech_alerts_manager`; access policies accept
+    `alerts:Read`, `alerts:Manage`, `kubernetes:ReadCosts` and `kubernetes:ManageInsights`.
+  - The examples gain an `AlertRule`.
 - `Function.runtime` accepts `go1.27` (Go 1.27); `go1.25` is deprecated but still deploys.
 - Regenerated from the Terraform provider's 0.18.0 branch: `getDiskOfferings` takes `currency` and reports
   `monthlyPriceMinor`, `getInstance` reports `userDataPresent` and `customImageId`, and the `baseUrl` description

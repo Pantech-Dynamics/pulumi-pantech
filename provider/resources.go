@@ -80,6 +80,13 @@ var secretDataSourceFields = map[string][]string{
 	"pantechdynamics_certificate_export": {"private_key_pem"},
 }
 
+// dataSourceFieldNames keeps, per Terraform data source, the Pulumi name of a
+// list field the bridge would otherwise make plural in a way that reads
+// badly (daily would become dailies).
+var dataSourceFieldNames = map[string]map[string]string{
+	"pantechdynamics_kubernetes_cluster_costs": {"daily": "daily"},
+}
+
 // Provider returns the mapping from the Terraform provider to the Pulumi provider.
 func Provider() tfbridge.ProviderInfo {
 	return providerInfo(context.Background())
@@ -142,6 +149,7 @@ func providerInfo(ctx context.Context) tfbridge.ProviderInfo {
 	prov.DocRules = &tfbridge.DocRuleInfo{EditRules: editRules(attributeNames(prov.P))}
 	prov.MustComputeTokens(tokens.SingleModule(tfPrefix, mainMod, tokens.MakeStandard(mainPkg)))
 	mustMarkSecrets(&prov)
+	mustNameFields(&prov)
 	names := pulumiNames(&prov)
 	prov.SchemaPostProcessor = func(spec *pschema.PackageSpec) { rewordSpec(spec, names) }
 	prov.MustApplyAutoAliases()
@@ -200,6 +208,50 @@ func markSecrets(prov *tfbridge.ProviderInfo) error {
 		}
 	}
 	return nil
+}
+
+// mustNameFields applies dataSourceFieldNames. Like mustMarkSecrets it panics
+// when a listed data source or field no longer exists upstream.
+func mustNameFields(prov *tfbridge.ProviderInfo) {
+	if err := nameFields(prov, dataSourceFieldNames); err != nil {
+		panic(err)
+	}
+}
+
+func nameFields(prov *tfbridge.ProviderInfo, names map[string]map[string]string) error {
+	dataSources := prov.P.DataSourcesMap()
+	for _, ds := range sortedNameKeys(names) {
+		upstream, ok := dataSources.GetOk(ds)
+		if !ok {
+			return fmt.Errorf("field names: data source %q is not in the upstream provider", ds)
+		}
+		info := prov.DataSources[ds]
+		if info == nil {
+			return fmt.Errorf("field names: data source %q has no token", ds)
+		}
+		if info.Fields == nil {
+			info.Fields = map[string]*tfbridge.SchemaInfo{}
+		}
+		for field, name := range names[ds] {
+			if _, ok := upstream.Schema().GetOk(field); !ok {
+				return fmt.Errorf("field names: data source %q has no field %q", ds, field)
+			}
+			if info.Fields[field] == nil {
+				info.Fields[field] = &tfbridge.SchemaInfo{}
+			}
+			info.Fields[field].Name = name
+		}
+	}
+	return nil
+}
+
+func sortedNameKeys(m map[string]map[string]string) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // attributeNames returns every attribute name, at any depth, of every

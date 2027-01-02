@@ -7,7 +7,8 @@ layout: package
 The Pantech provider lets you create and manage [Pantech](https://pantechdynamics.com) cloud resources with Pulumi, in
 TypeScript, JavaScript, Python or Go: instances with first-boot user data, custom images, managed databases (PostgreSQL,
 MySQL, MariaDB and Valkey), load balancers with a web application firewall, Pantech Tunnel, networks and firewalls, DNS,
-domains, certificates, object storage, container registry, Kubernetes, functions, IAM and more.
+domains, certificates, object storage, container registry, Kubernetes with cost insights, functions, IAM, Monitoring
+and alerts and more.
 
 The provider is built from the official Pantech Terraform provider, so it offers every resource and data source of it,
 with the same validation and the same API behaviour. Data sources are functions here: the `pantechdynamics_images` data
@@ -584,6 +585,87 @@ How to roll it out safely:
 The targets receive plain HTTP on port 80 with `X-Forwarded-*` headers, and their security groups must allow it. The
 WAF and country rules are billed per hour while they are on; rate limits, IP lists and trusted proxies are free. See the
 `pantech.getRateCard()` function for current prices.
+
+## Example: Monitoring and alerts, and what a Kubernetes cluster costs
+
+An alert rule (part of Pantech Pro) tells people when something unusual happens in your organization, such as many
+servers created in a short time, a spend spike, a sign-in from a new country or SSH open to the internet. Alerts only
+tell: nothing is ever blocked or changed. Each type is one rule per organization, so a second rule of a type is refused
+with an error that names the existing rule; import it with `pulumi import pantech:index/alertRule:AlertRule <name>
+<type or id>`. Collection of a Kubernetes cluster's costs is on for every cluster until you turn it off, and
+`getKubernetesClusterCosts` reads what each namespace or workload costs.
+
+{{< chooser language "typescript,python,go" >}}
+
+{{% choosable language typescript %}}
+
+```typescript
+// Parameters left out keep their defaults (windowMinutes is 10 here).
+const servers = new pantech.AlertRule("servers", {
+    type: "vm_burst",
+    parameters: { count: 10 },
+    channels: { email: true, inbox: true, webhook: true },
+    cooldownMinutes: 120,
+});
+
+const costs = pantech.getKubernetesClusterCostsOutput({ clusterId: cluster.id, groupBy: "workload" });
+
+export const idleMinor = costs.idleMinor; // null when the nodes cannot be priced right now
+```
+
+{{% /choosable %}}
+
+{{% choosable language python %}}
+
+```python
+# Parameters left out keep their defaults (window_minutes is 10 here).
+servers = pantech.AlertRule(
+    "servers",
+    type="vm_burst",
+    parameters={"count": 10},
+    channels=pantech.AlertRuleChannelsArgs(email=True, inbox=True, webhook=True),
+    cooldown_minutes=120,
+)
+
+costs = pantech.get_kubernetes_cluster_costs_output(cluster_id=cluster.id, group_by="workload")
+
+pulumi.export("idle_minor", costs.idle_minor)  # null when the nodes cannot be priced right now
+```
+
+{{% /choosable %}}
+
+{{% choosable language go %}}
+
+```go
+// Parameters left out keep their defaults (windowMinutes is 10 here).
+_, err = pantech.NewAlertRule(ctx, "servers", &pantech.AlertRuleArgs{
+	Type:       pulumi.String("vm_burst"),
+	Parameters: pulumi.IntMap{"count": pulumi.Int(10)},
+	Channels: &pantech.AlertRuleChannelsArgs{
+		Email:   pulumi.Bool(true),
+		Inbox:   pulumi.Bool(true),
+		Webhook: pulumi.Bool(true),
+	},
+	CooldownMinutes: pulumi.Int(120),
+})
+if err != nil {
+	return err
+}
+costs := pantech.GetKubernetesClusterCostsOutput(ctx, pantech.GetKubernetesClusterCostsOutputArgs{
+	ClusterId: cluster.ID(),
+	GroupBy:   pulumi.String("workload"),
+})
+ctx.Export("idleMinor", costs.IdleMinor()) // 0 when the nodes cannot be priced right now; check costs.Priced()
+```
+
+{{% /choosable %}}
+
+{{< /chooser >}}
+
+Removing a parameter from `parameters` puts it back to its default; `effectiveParameters` shows every parameter as
+the rule uses it, and the `pantech.getAlertTypes()` function lists every type with its parameters, defaults and ranges. To stop collecting a cluster's costs, add a
+`pantech.KubernetesCostInsights` with `enabled: false`; this removes the cluster's read-only cost add-on. Amounts are
+in minor units of your currency (kobo, cents), excluding VAT.
 
 ## More examples
 

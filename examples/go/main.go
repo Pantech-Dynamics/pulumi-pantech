@@ -168,6 +168,23 @@ func program(ctx *pulumi.Context) error {
 		return err
 	}
 
+	// 6. Monitoring and alerts (Pantech Pro): hear about many servers created.
+	// Needs Pantech Pro; remove it if your organization does not have it. Each
+	// type is one rule per organization. Parameters left out keep their defaults.
+	serverBurst, err := pantech.NewAlertRule(ctx, "servers", &pantech.AlertRuleArgs{
+		Type:       pulumi.String("vm_burst"),
+		Parameters: pulumi.IntMap{"count": pulumi.Int(10)},
+		Channels: &pantech.AlertRuleChannelsArgs{
+			Email:   pulumi.Bool(true),
+			Inbox:   pulumi.Bool(true),
+			Webhook: pulumi.Bool(true),
+		},
+		CooldownMinutes: pulumi.Int(120),
+	})
+	if err != nil {
+		return err
+	}
+
 	ctx.Export("webIp", web.PublicIpv4)
 	ctx.Export("imageId", golden.ID())
 	ctx.Export("cacheUri", cache.ConnectionUri)
@@ -175,5 +192,6 @@ func program(ctx *pulumi.Context) error {
 	ctx.Export("tunnelRunCommand", tunnel.RunCommand)
 	ctx.Export("tunnelLoginCode", laptop.EnrollmentCode) // a secret
 	ctx.Export("shopAddress", shop.PublicIpAddress)
+	ctx.Export("serverBurstRule", serverBurst.EffectiveParameters)
 	return nil
 }

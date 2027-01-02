@@ -19,6 +19,8 @@ __all__ = [
     'AccessPolicyStatementArgsDict',
     'AccessPolicyStatementConditionsArgs',
     'AccessPolicyStatementConditionsArgsDict',
+    'AlertRuleChannelsArgs',
+    'AlertRuleChannelsArgsDict',
     'BucketCorsRuleArgs',
     'BucketCorsRuleArgsDict',
     'BucketDefaultObjectLockArgs',
@@ -294,6 +296,95 @@ class AccessPolicyStatementConditionsArgs:
     @source_ips.setter
     def source_ips(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "source_ips", value)
+
+
+class AlertRuleChannelsArgsDict(TypedDict):
+    email: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Email the alert: to `email_recipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+    """
+    email_recipients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+    """
+    inbox: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Write an in-app notice for the same people. Defaults to false inside channels.
+    """
+    webhook: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+    """
+
+@pulumi.input_type
+class AlertRuleChannelsArgs:
+    def __init__(__self__, *,
+                 email: pulumi.Input[Optional[_builtins.bool]] = None,
+                 email_recipients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 inbox: pulumi.Input[Optional[_builtins.bool]] = None,
+                 webhook: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] email: Email the alert: to `email_recipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] email_recipients: User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+        :param pulumi.Input[_builtins.bool] inbox: Write an in-app notice for the same people. Defaults to false inside channels.
+        :param pulumi.Input[_builtins.bool] webhook: Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+        """
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+        if email_recipients is not None:
+            pulumi.set(__self__, "email_recipients", email_recipients)
+        if inbox is not None:
+            pulumi.set(__self__, "inbox", inbox)
+        if webhook is not None:
+            pulumi.set(__self__, "webhook", webhook)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Email the alert: to `email_recipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+        """
+        return pulumi.get(self, "email")
+
+    @email.setter
+    def email(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "email", value)
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecipients")
+    def email_recipients(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+        """
+        return pulumi.get(self, "email_recipients")
+
+    @email_recipients.setter
+    def email_recipients(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "email_recipients", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def inbox(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Write an in-app notice for the same people. Defaults to false inside channels.
+        """
+        return pulumi.get(self, "inbox")
+
+    @inbox.setter
+    def inbox(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "inbox", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def webhook(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+        """
+        return pulumi.get(self, "webhook")
+
+    @webhook.setter
+    def webhook(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "webhook", value)
 
 
 class BucketCorsRuleArgsDict(TypedDict):

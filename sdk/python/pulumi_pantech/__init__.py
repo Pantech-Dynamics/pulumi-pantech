@@ -9,6 +9,7 @@ import typing
 from .access_policy import *
 from .access_policy_attachment import *
 from .access_settings import *
+from .alert_rule import *
 from .bucket import *
 from .bucket_domain import *
 from .bucket_notification import *
@@ -35,6 +36,7 @@ from .function_schedule import *
 from .function_secret import *
 from .get_access_policy import *
 from .get_access_policy_document import *
+from .get_alert_types import *
 from .get_apps import *
 from .get_bucket import *
 from .get_certificate import *
@@ -60,6 +62,7 @@ from .get_instance_access import *
 from .get_instance_sizing import *
 from .get_ip_preset import *
 from .get_kubernetes_cluster import *
+from .get_kubernetes_cluster_costs import *
 from .get_kubernetes_versions import *
 from .get_load_balancer import *
 from .get_network import *
@@ -80,6 +83,7 @@ from .image import *
 from .instance import *
 from .kubernetes_addon import *
 from .kubernetes_cluster import *
+from .kubernetes_cost_insights import *
 from .kubernetes_node_pool import *
 from .load_balancer import *
 from .network import *
@@ -135,6 +139,14 @@ _utilities.register(
   "fqn": "pulumi_pantech",
   "classes": {
    "pantech:index/accessSettings:AccessSettings": "AccessSettings"
+  }
+ },
+ {
+  "pkg": "pantech",
+  "mod": "index/alertRule",
+  "fqn": "pulumi_pantech",
+  "classes": {
+   "pantech:index/alertRule:AlertRule": "AlertRule"
   }
  },
  {
@@ -367,6 +379,14 @@ _utilities.register(
   "fqn": "pulumi_pantech",
   "classes": {
    "pantech:index/kubernetesCluster:KubernetesCluster": "KubernetesCluster"
+  }
+ },
+ {
+  "pkg": "pantech",
+  "mod": "index/kubernetesCostInsights",
+  "fqn": "pulumi_pantech",
+  "classes": {
+   "pantech:index/kubernetesCostInsights:KubernetesCostInsights": "KubernetesCostInsights"
   }
  },
  {

@@ -2,7 +2,7 @@
 
 Each folder is a complete Pulumi program with the same five examples: a web server configured with user data, a custom
 image, Managed Valkey, Pantech Tunnel with an enrollment credential, and an HTTPS load balancer behind Cloudflare with
-the web application firewall.
+the web application firewall. They also declare an alert rule of Monitoring and alerts, which needs Pantech Pro.
 
 | Folder | Language |
 |---|---|

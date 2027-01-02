@@ -39,6 +39,25 @@ export interface AccessPolicyStatementConditions {
     sourceIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
 
+export interface AlertRuleChannels {
+    /**
+     * Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+     */
+    email?: pulumi.Input<boolean | undefined>;
+    /**
+     * User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+     */
+    emailRecipients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Write an in-app notice for the same people. Defaults to false inside channels.
+     */
+    inbox?: pulumi.Input<boolean | undefined>;
+    /**
+     * Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+     */
+    webhook?: pulumi.Input<boolean | undefined>;
+}
+
 export interface BucketCorsRule {
     /**
      * Headers allowed in preflight requests. Defaults to an empty list.

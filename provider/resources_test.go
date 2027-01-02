@@ -95,20 +95,22 @@ func TestEveryUpstreamResourceIsMapped(t *testing.T) {
 func TestExpectedTokens(t *testing.T) {
 	prov := Provider()
 	resources := map[string]string{
-		"pantechdynamics_instance":           "pantech:index/instance:Instance",
-		"pantechdynamics_image":              "pantech:index/image:Image",
-		"pantechdynamics_tunnel":             "pantech:index/tunnel:Tunnel",
-		"pantechdynamics_tunnel_domain":      "pantech:index/tunnelDomain:TunnelDomain",
-		"pantechdynamics_tunnel_credential":  "pantech:index/tunnelCredential:TunnelCredential",
-		"pantechdynamics_load_balancer":      "pantech:index/loadBalancer:LoadBalancer",
-		"pantechdynamics_database":           "pantech:index/database:Database",
-		"pantechdynamics_security_group":     "pantech:index/securityGroup:SecurityGroup",
-		"pantechdynamics_ssh_key":            "pantech:index/sshKey:SshKey",
-		"pantechdynamics_network":            "pantech:index/network:Network",
-		"pantechdynamics_firewall_rule":      "pantech:index/firewallRule:FirewallRule",
-		"pantechdynamics_bucket":             "pantech:index/bucket:Bucket",
-		"pantechdynamics_kubernetes_cluster": "pantech:index/kubernetesCluster:KubernetesCluster",
-		"pantechdynamics_access_policy":      "pantech:index/accessPolicy:AccessPolicy",
+		"pantechdynamics_instance":                 "pantech:index/instance:Instance",
+		"pantechdynamics_image":                    "pantech:index/image:Image",
+		"pantechdynamics_tunnel":                   "pantech:index/tunnel:Tunnel",
+		"pantechdynamics_tunnel_domain":            "pantech:index/tunnelDomain:TunnelDomain",
+		"pantechdynamics_tunnel_credential":        "pantech:index/tunnelCredential:TunnelCredential",
+		"pantechdynamics_load_balancer":            "pantech:index/loadBalancer:LoadBalancer",
+		"pantechdynamics_database":                 "pantech:index/database:Database",
+		"pantechdynamics_security_group":           "pantech:index/securityGroup:SecurityGroup",
+		"pantechdynamics_ssh_key":                  "pantech:index/sshKey:SshKey",
+		"pantechdynamics_network":                  "pantech:index/network:Network",
+		"pantechdynamics_firewall_rule":            "pantech:index/firewallRule:FirewallRule",
+		"pantechdynamics_bucket":                   "pantech:index/bucket:Bucket",
+		"pantechdynamics_kubernetes_cluster":       "pantech:index/kubernetesCluster:KubernetesCluster",
+		"pantechdynamics_access_policy":            "pantech:index/accessPolicy:AccessPolicy",
+		"pantechdynamics_alert_rule":               "pantech:index/alertRule:AlertRule",
+		"pantechdynamics_kubernetes_cost_insights": "pantech:index/kubernetesCostInsights:KubernetesCostInsights",
 	}
 	for tf, want := range resources {
 		info := prov.Resources[tf]
@@ -121,16 +123,18 @@ func TestExpectedTokens(t *testing.T) {
 		}
 	}
 	functions := map[string]string{
-		"pantechdynamics_image":          "pantech:index/getImage:getImage",
-		"pantechdynamics_images":         "pantech:index/getImages:getImages",
-		"pantechdynamics_apps":           "pantech:index/getApps:getApps",
-		"pantechdynamics_rate_card":      "pantech:index/getRateCard:getRateCard",
-		"pantechdynamics_ip_preset":      "pantech:index/getIpPreset:getIpPreset",
-		"pantechdynamics_tunnels":        "pantech:index/getTunnels:getTunnels",
-		"pantechdynamics_tunnel_summary": "pantech:index/getTunnelSummary:getTunnelSummary",
-		"pantechdynamics_iam_actions":    "pantech:index/getIamActions:getIamActions",
-		"pantechdynamics_regions":        "pantech:index/getRegions:getRegions",
-		"pantechdynamics_plans":          "pantech:index/getPlans:getPlans",
+		"pantechdynamics_image":                    "pantech:index/getImage:getImage",
+		"pantechdynamics_images":                   "pantech:index/getImages:getImages",
+		"pantechdynamics_apps":                     "pantech:index/getApps:getApps",
+		"pantechdynamics_rate_card":                "pantech:index/getRateCard:getRateCard",
+		"pantechdynamics_ip_preset":                "pantech:index/getIpPreset:getIpPreset",
+		"pantechdynamics_tunnels":                  "pantech:index/getTunnels:getTunnels",
+		"pantechdynamics_tunnel_summary":           "pantech:index/getTunnelSummary:getTunnelSummary",
+		"pantechdynamics_iam_actions":              "pantech:index/getIamActions:getIamActions",
+		"pantechdynamics_regions":                  "pantech:index/getRegions:getRegions",
+		"pantechdynamics_plans":                    "pantech:index/getPlans:getPlans",
+		"pantechdynamics_kubernetes_cluster_costs": "pantech:index/getKubernetesClusterCosts:getKubernetesClusterCosts",
+		"pantechdynamics_alert_types":              "pantech:index/getAlertTypes:getAlertTypes",
 	}
 	for tf, want := range functions {
 		info := prov.DataSources[tf]
@@ -184,6 +188,40 @@ func TestSecretFieldsAreMarked(t *testing.T) {
 	want := []string{"PANTECH_API_KEY", "PANTECHDYNAMICS_API_KEY"}
 	if got := prov.Config["api_key"].Default.EnvVars; strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Errorf("api_key env vars %v, want %v", got, want)
+	}
+}
+
+// TestFieldNames checks that the listed fields keep their names, in the
+// provider and in the committed schema, and that an unknown name fails.
+func TestFieldNames(t *testing.T) {
+	prov := Provider()
+	for ds, fields := range dataSourceFieldNames {
+		for field, name := range fields {
+			if fi := prov.DataSources[ds].Fields[field]; fi == nil || fi.Name != name {
+				t.Errorf("data source %s.%s is not named %q", ds, field, name)
+			}
+		}
+	}
+	spec := loadCommittedSchema(t)
+	fn, ok := spec.Functions["pantech:index/getKubernetesClusterCosts:getKubernetesClusterCosts"]
+	outs := fn.Outputs
+	if outs == nil && fn.ReturnType != nil {
+		outs = fn.ReturnType.ObjectTypeSpec
+	}
+	if !ok || outs == nil {
+		t.Fatal("getKubernetesClusterCosts is not in the committed schema")
+	}
+	if _, ok := outs.Properties["daily"]; !ok {
+		t.Error("getKubernetesClusterCosts has no daily output in the committed schema")
+	}
+	for _, bad := range []map[string]map[string]string{
+		{"pantechdynamics_nope": {"x": "x"}},
+		{"pantechdynamics_kubernetes_cluster_costs": {"nope": "nope"}},
+	} {
+		p := Provider()
+		if err := nameFields(&p, bad); err == nil {
+			t.Errorf("nameFields(%v) did not fail", bad)
+		}
 	}
 }
 

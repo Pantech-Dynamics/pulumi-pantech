@@ -3,7 +3,7 @@ module github.com/Pantech-Dynamics/pulumi-pantech/provider
 go 1.27.5
 
 require (
-	github.com/Pantech-Dynamics/terraform-provider-pantechdynamics v0.18.0
+	github.com/Pantech-Dynamics/terraform-provider-pantechdynamics v0.19.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.146.0
 	github.com/pulumi/pulumi/pkg/v3 v3.283.0
 	github.com/pulumi/pulumi/sdk/v3 v3.283.0
