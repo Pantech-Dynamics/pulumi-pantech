@@ -302,6 +302,200 @@ func (o AccessPolicyStatementConditionsPtrOutput) SourceIps() pulumi.StringArray
 	}).(pulumi.StringArrayOutput)
 }
 
+type AlertRuleChannels struct {
+	// Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+	Email *bool `pulumi:"email"`
+	// User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+	EmailRecipients []string `pulumi:"emailRecipients"`
+	// Write an in-app notice for the same people. Defaults to false inside channels.
+	Inbox *bool `pulumi:"inbox"`
+	// Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+	Webhook *bool `pulumi:"webhook"`
+}
+
+// AlertRuleChannelsInput is an input type that accepts AlertRuleChannelsArgs and AlertRuleChannelsOutput values.
+// You can construct a concrete instance of `AlertRuleChannelsInput` via:
+//
+//	AlertRuleChannelsArgs{...}
+type AlertRuleChannelsInput interface {
+	pulumi.Input
+
+	ToAlertRuleChannelsOutput() AlertRuleChannelsOutput
+	ToAlertRuleChannelsOutputWithContext(context.Context) AlertRuleChannelsOutput
+}
+
+type AlertRuleChannelsArgs struct {
+	// Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+	Email pulumi.BoolPtrInput `pulumi:"email"`
+	// User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+	EmailRecipients pulumi.StringArrayInput `pulumi:"emailRecipients"`
+	// Write an in-app notice for the same people. Defaults to false inside channels.
+	Inbox pulumi.BoolPtrInput `pulumi:"inbox"`
+	// Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+	Webhook pulumi.BoolPtrInput `pulumi:"webhook"`
+}
+
+func (AlertRuleChannelsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleChannels)(nil)).Elem()
+}
+
+func (i AlertRuleChannelsArgs) ToAlertRuleChannelsOutput() AlertRuleChannelsOutput {
+	return i.ToAlertRuleChannelsOutputWithContext(context.Background())
+}
+
+func (i AlertRuleChannelsArgs) ToAlertRuleChannelsOutputWithContext(ctx context.Context) AlertRuleChannelsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleChannelsOutput)
+}
+
+func (i AlertRuleChannelsArgs) ToAlertRuleChannelsPtrOutput() AlertRuleChannelsPtrOutput {
+	return i.ToAlertRuleChannelsPtrOutputWithContext(context.Background())
+}
+
+func (i AlertRuleChannelsArgs) ToAlertRuleChannelsPtrOutputWithContext(ctx context.Context) AlertRuleChannelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleChannelsOutput).ToAlertRuleChannelsPtrOutputWithContext(ctx)
+}
+
+// AlertRuleChannelsPtrInput is an input type that accepts AlertRuleChannelsArgs, AlertRuleChannelsPtr and AlertRuleChannelsPtrOutput values.
+// You can construct a concrete instance of `AlertRuleChannelsPtrInput` via:
+//
+//	        AlertRuleChannelsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertRuleChannelsPtrInput interface {
+	pulumi.Input
+
+	ToAlertRuleChannelsPtrOutput() AlertRuleChannelsPtrOutput
+	ToAlertRuleChannelsPtrOutputWithContext(context.Context) AlertRuleChannelsPtrOutput
+}
+
+type alertRuleChannelsPtrType AlertRuleChannelsArgs
+
+func AlertRuleChannelsPtr(v *AlertRuleChannelsArgs) AlertRuleChannelsPtrInput {
+	return (*alertRuleChannelsPtrType)(v)
+}
+
+func (*alertRuleChannelsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleChannels)(nil)).Elem()
+}
+
+func (i *alertRuleChannelsPtrType) ToAlertRuleChannelsPtrOutput() AlertRuleChannelsPtrOutput {
+	return i.ToAlertRuleChannelsPtrOutputWithContext(context.Background())
+}
+
+func (i *alertRuleChannelsPtrType) ToAlertRuleChannelsPtrOutputWithContext(ctx context.Context) AlertRuleChannelsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleChannelsPtrOutput)
+}
+
+type AlertRuleChannelsOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleChannelsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRuleChannels)(nil)).Elem()
+}
+
+func (o AlertRuleChannelsOutput) ToAlertRuleChannelsOutput() AlertRuleChannelsOutput {
+	return o
+}
+
+func (o AlertRuleChannelsOutput) ToAlertRuleChannelsOutputWithContext(ctx context.Context) AlertRuleChannelsOutput {
+	return o
+}
+
+func (o AlertRuleChannelsOutput) ToAlertRuleChannelsPtrOutput() AlertRuleChannelsPtrOutput {
+	return o.ToAlertRuleChannelsPtrOutputWithContext(context.Background())
+}
+
+func (o AlertRuleChannelsOutput) ToAlertRuleChannelsPtrOutputWithContext(ctx context.Context) AlertRuleChannelsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertRuleChannels) *AlertRuleChannels {
+		return &v
+	}).(AlertRuleChannelsPtrOutput)
+}
+
+// Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+func (o AlertRuleChannelsOutput) Email() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleChannels) *bool { return v.Email }).(pulumi.BoolPtrOutput)
+}
+
+// User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+func (o AlertRuleChannelsOutput) EmailRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertRuleChannels) []string { return v.EmailRecipients }).(pulumi.StringArrayOutput)
+}
+
+// Write an in-app notice for the same people. Defaults to false inside channels.
+func (o AlertRuleChannelsOutput) Inbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleChannels) *bool { return v.Inbox }).(pulumi.BoolPtrOutput)
+}
+
+// Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+func (o AlertRuleChannelsOutput) Webhook() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRuleChannels) *bool { return v.Webhook }).(pulumi.BoolPtrOutput)
+}
+
+type AlertRuleChannelsPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleChannelsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRuleChannels)(nil)).Elem()
+}
+
+func (o AlertRuleChannelsPtrOutput) ToAlertRuleChannelsPtrOutput() AlertRuleChannelsPtrOutput {
+	return o
+}
+
+func (o AlertRuleChannelsPtrOutput) ToAlertRuleChannelsPtrOutputWithContext(ctx context.Context) AlertRuleChannelsPtrOutput {
+	return o
+}
+
+func (o AlertRuleChannelsPtrOutput) Elem() AlertRuleChannelsOutput {
+	return o.ApplyT(func(v *AlertRuleChannels) AlertRuleChannels {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRuleChannels
+		return ret
+	}).(AlertRuleChannelsOutput)
+}
+
+// Email the alert: to `emailRecipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+func (o AlertRuleChannelsPtrOutput) Email() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRuleChannels) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Email
+	}).(pulumi.BoolPtrOutput)
+}
+
+// User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+func (o AlertRuleChannelsPtrOutput) EmailRecipients() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AlertRuleChannels) []string {
+		if v == nil {
+			return nil
+		}
+		return v.EmailRecipients
+	}).(pulumi.StringArrayOutput)
+}
+
+// Write an in-app notice for the same people. Defaults to false inside channels.
+func (o AlertRuleChannelsPtrOutput) Inbox() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRuleChannels) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Inbox
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+func (o AlertRuleChannelsPtrOutput) Webhook() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRuleChannels) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Webhook
+	}).(pulumi.BoolPtrOutput)
+}
+
 type BucketCorsRule struct {
 	// Headers allowed in preflight requests. Defaults to an empty list.
 	AllowedHeaders []string `pulumi:"allowedHeaders"`
@@ -14076,6 +14270,414 @@ func (o GetKubernetesClusterAutoscalingOutput) MinWorkers() pulumi.IntOutput {
 	return o.ApplyT(func(v GetKubernetesClusterAutoscaling) int { return v.MinWorkers }).(pulumi.IntOutput)
 }
 
+type GetKubernetesClusterCostsDaily struct {
+	// The part your workloads took.
+	AllocatedMinor int `pulumi:"allocatedMinor"`
+	// The day, YYYY-MM-DD.
+	Date string `pulumi:"date"`
+	// Capacity nobody used.
+	IdleMinor int `pulumi:"idleMinor"`
+	// What runs the cluster itself.
+	SharedMinor int `pulumi:"sharedMinor"`
+	// What the nodes cost that day.
+	TotalMinor int `pulumi:"totalMinor"`
+}
+
+// GetKubernetesClusterCostsDailyInput is an input type that accepts GetKubernetesClusterCostsDailyArgs and GetKubernetesClusterCostsDailyOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterCostsDailyInput` via:
+//
+//	GetKubernetesClusterCostsDailyArgs{...}
+type GetKubernetesClusterCostsDailyInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterCostsDailyOutput() GetKubernetesClusterCostsDailyOutput
+	ToGetKubernetesClusterCostsDailyOutputWithContext(context.Context) GetKubernetesClusterCostsDailyOutput
+}
+
+type GetKubernetesClusterCostsDailyArgs struct {
+	// The part your workloads took.
+	AllocatedMinor pulumi.IntInput `pulumi:"allocatedMinor"`
+	// The day, YYYY-MM-DD.
+	Date pulumi.StringInput `pulumi:"date"`
+	// Capacity nobody used.
+	IdleMinor pulumi.IntInput `pulumi:"idleMinor"`
+	// What runs the cluster itself.
+	SharedMinor pulumi.IntInput `pulumi:"sharedMinor"`
+	// What the nodes cost that day.
+	TotalMinor pulumi.IntInput `pulumi:"totalMinor"`
+}
+
+func (GetKubernetesClusterCostsDailyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsDaily)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterCostsDailyArgs) ToGetKubernetesClusterCostsDailyOutput() GetKubernetesClusterCostsDailyOutput {
+	return i.ToGetKubernetesClusterCostsDailyOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterCostsDailyArgs) ToGetKubernetesClusterCostsDailyOutputWithContext(ctx context.Context) GetKubernetesClusterCostsDailyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterCostsDailyOutput)
+}
+
+// GetKubernetesClusterCostsDailyArrayInput is an input type that accepts GetKubernetesClusterCostsDailyArray and GetKubernetesClusterCostsDailyArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterCostsDailyArrayInput` via:
+//
+//	GetKubernetesClusterCostsDailyArray{ GetKubernetesClusterCostsDailyArgs{...} }
+type GetKubernetesClusterCostsDailyArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterCostsDailyArrayOutput() GetKubernetesClusterCostsDailyArrayOutput
+	ToGetKubernetesClusterCostsDailyArrayOutputWithContext(context.Context) GetKubernetesClusterCostsDailyArrayOutput
+}
+
+type GetKubernetesClusterCostsDailyArray []GetKubernetesClusterCostsDailyInput
+
+func (GetKubernetesClusterCostsDailyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterCostsDaily)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterCostsDailyArray) ToGetKubernetesClusterCostsDailyArrayOutput() GetKubernetesClusterCostsDailyArrayOutput {
+	return i.ToGetKubernetesClusterCostsDailyArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterCostsDailyArray) ToGetKubernetesClusterCostsDailyArrayOutputWithContext(ctx context.Context) GetKubernetesClusterCostsDailyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterCostsDailyArrayOutput)
+}
+
+type GetKubernetesClusterCostsDailyOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterCostsDailyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsDaily)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterCostsDailyOutput) ToGetKubernetesClusterCostsDailyOutput() GetKubernetesClusterCostsDailyOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsDailyOutput) ToGetKubernetesClusterCostsDailyOutputWithContext(ctx context.Context) GetKubernetesClusterCostsDailyOutput {
+	return o
+}
+
+// The part your workloads took.
+func (o GetKubernetesClusterCostsDailyOutput) AllocatedMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsDaily) int { return v.AllocatedMinor }).(pulumi.IntOutput)
+}
+
+// The day, YYYY-MM-DD.
+func (o GetKubernetesClusterCostsDailyOutput) Date() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsDaily) string { return v.Date }).(pulumi.StringOutput)
+}
+
+// Capacity nobody used.
+func (o GetKubernetesClusterCostsDailyOutput) IdleMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsDaily) int { return v.IdleMinor }).(pulumi.IntOutput)
+}
+
+// What runs the cluster itself.
+func (o GetKubernetesClusterCostsDailyOutput) SharedMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsDaily) int { return v.SharedMinor }).(pulumi.IntOutput)
+}
+
+// What the nodes cost that day.
+func (o GetKubernetesClusterCostsDailyOutput) TotalMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsDaily) int { return v.TotalMinor }).(pulumi.IntOutput)
+}
+
+type GetKubernetesClusterCostsDailyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterCostsDailyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterCostsDaily)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterCostsDailyArrayOutput) ToGetKubernetesClusterCostsDailyArrayOutput() GetKubernetesClusterCostsDailyArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsDailyArrayOutput) ToGetKubernetesClusterCostsDailyArrayOutputWithContext(ctx context.Context) GetKubernetesClusterCostsDailyArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsDailyArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterCostsDailyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterCostsDaily {
+		return vs[0].([]GetKubernetesClusterCostsDaily)[vs[1].(int)]
+	}).(GetKubernetesClusterCostsDailyOutput)
+}
+
+type GetKubernetesClusterCostsForecast struct {
+	// How many complete days the projection is based on.
+	BasisDays int `pulumi:"basisDays"`
+	// The month, YYYY-MM.
+	Month string `pulumi:"month"`
+	// What the month has cost so far.
+	MonthToDateMinor int `pulumi:"monthToDateMinor"`
+	// What the whole month is likely to cost.
+	ProjectedMonthMinor int `pulumi:"projectedMonthMinor"`
+}
+
+// GetKubernetesClusterCostsForecastInput is an input type that accepts GetKubernetesClusterCostsForecastArgs and GetKubernetesClusterCostsForecastOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterCostsForecastInput` via:
+//
+//	GetKubernetesClusterCostsForecastArgs{...}
+type GetKubernetesClusterCostsForecastInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterCostsForecastOutput() GetKubernetesClusterCostsForecastOutput
+	ToGetKubernetesClusterCostsForecastOutputWithContext(context.Context) GetKubernetesClusterCostsForecastOutput
+}
+
+type GetKubernetesClusterCostsForecastArgs struct {
+	// How many complete days the projection is based on.
+	BasisDays pulumi.IntInput `pulumi:"basisDays"`
+	// The month, YYYY-MM.
+	Month pulumi.StringInput `pulumi:"month"`
+	// What the month has cost so far.
+	MonthToDateMinor pulumi.IntInput `pulumi:"monthToDateMinor"`
+	// What the whole month is likely to cost.
+	ProjectedMonthMinor pulumi.IntInput `pulumi:"projectedMonthMinor"`
+}
+
+func (GetKubernetesClusterCostsForecastArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsForecast)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterCostsForecastArgs) ToGetKubernetesClusterCostsForecastOutput() GetKubernetesClusterCostsForecastOutput {
+	return i.ToGetKubernetesClusterCostsForecastOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterCostsForecastArgs) ToGetKubernetesClusterCostsForecastOutputWithContext(ctx context.Context) GetKubernetesClusterCostsForecastOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterCostsForecastOutput)
+}
+
+type GetKubernetesClusterCostsForecastOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterCostsForecastOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsForecast)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterCostsForecastOutput) ToGetKubernetesClusterCostsForecastOutput() GetKubernetesClusterCostsForecastOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsForecastOutput) ToGetKubernetesClusterCostsForecastOutputWithContext(ctx context.Context) GetKubernetesClusterCostsForecastOutput {
+	return o
+}
+
+// How many complete days the projection is based on.
+func (o GetKubernetesClusterCostsForecastOutput) BasisDays() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsForecast) int { return v.BasisDays }).(pulumi.IntOutput)
+}
+
+// The month, YYYY-MM.
+func (o GetKubernetesClusterCostsForecastOutput) Month() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsForecast) string { return v.Month }).(pulumi.StringOutput)
+}
+
+// What the month has cost so far.
+func (o GetKubernetesClusterCostsForecastOutput) MonthToDateMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsForecast) int { return v.MonthToDateMinor }).(pulumi.IntOutput)
+}
+
+// What the whole month is likely to cost.
+func (o GetKubernetesClusterCostsForecastOutput) ProjectedMonthMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsForecast) int { return v.ProjectedMonthMinor }).(pulumi.IntOutput)
+}
+
+type GetKubernetesClusterCostsItem struct {
+	// Its cost.
+	CostMinor int `pulumi:"costMinor"`
+	// The CPU part of its cost.
+	CpuCostMinor int `pulumi:"cpuCostMinor"`
+	// CPU it requested, in core-hours.
+	CpuRequestCoreHours float64 `pulumi:"cpuRequestCoreHours"`
+	// CPU it used, in core-hours.
+	CpuUsedCoreHours float64 `pulumi:"cpuUsedCoreHours"`
+	// The workload's kind, such as Deployment, when grouped by workload.
+	Kind string `pulumi:"kind"`
+	// The memory part of its cost.
+	MemoryCostMinor int `pulumi:"memoryCostMinor"`
+	// Memory it requested, in GiB-hours.
+	MemoryRequestGibHours float64 `pulumi:"memoryRequestGibHours"`
+	// Memory it used, in GiB-hours.
+	MemoryUsedGibHours float64 `pulumi:"memoryUsedGibHours"`
+	// The namespace.
+	Namespace string `pulumi:"namespace"`
+	// The most containers seen ended by running out of memory at once.
+	OomKills int `pulumi:"oomKills"`
+	// The most container restarts seen at once.
+	Restarts int `pulumi:"restarts"`
+	// The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+	Workload string `pulumi:"workload"`
+}
+
+// GetKubernetesClusterCostsItemInput is an input type that accepts GetKubernetesClusterCostsItemArgs and GetKubernetesClusterCostsItemOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterCostsItemInput` via:
+//
+//	GetKubernetesClusterCostsItemArgs{...}
+type GetKubernetesClusterCostsItemInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterCostsItemOutput() GetKubernetesClusterCostsItemOutput
+	ToGetKubernetesClusterCostsItemOutputWithContext(context.Context) GetKubernetesClusterCostsItemOutput
+}
+
+type GetKubernetesClusterCostsItemArgs struct {
+	// Its cost.
+	CostMinor pulumi.IntInput `pulumi:"costMinor"`
+	// The CPU part of its cost.
+	CpuCostMinor pulumi.IntInput `pulumi:"cpuCostMinor"`
+	// CPU it requested, in core-hours.
+	CpuRequestCoreHours pulumi.Float64Input `pulumi:"cpuRequestCoreHours"`
+	// CPU it used, in core-hours.
+	CpuUsedCoreHours pulumi.Float64Input `pulumi:"cpuUsedCoreHours"`
+	// The workload's kind, such as Deployment, when grouped by workload.
+	Kind pulumi.StringInput `pulumi:"kind"`
+	// The memory part of its cost.
+	MemoryCostMinor pulumi.IntInput `pulumi:"memoryCostMinor"`
+	// Memory it requested, in GiB-hours.
+	MemoryRequestGibHours pulumi.Float64Input `pulumi:"memoryRequestGibHours"`
+	// Memory it used, in GiB-hours.
+	MemoryUsedGibHours pulumi.Float64Input `pulumi:"memoryUsedGibHours"`
+	// The namespace.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// The most containers seen ended by running out of memory at once.
+	OomKills pulumi.IntInput `pulumi:"oomKills"`
+	// The most container restarts seen at once.
+	Restarts pulumi.IntInput `pulumi:"restarts"`
+	// The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+	Workload pulumi.StringInput `pulumi:"workload"`
+}
+
+func (GetKubernetesClusterCostsItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsItem)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterCostsItemArgs) ToGetKubernetesClusterCostsItemOutput() GetKubernetesClusterCostsItemOutput {
+	return i.ToGetKubernetesClusterCostsItemOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterCostsItemArgs) ToGetKubernetesClusterCostsItemOutputWithContext(ctx context.Context) GetKubernetesClusterCostsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterCostsItemOutput)
+}
+
+// GetKubernetesClusterCostsItemArrayInput is an input type that accepts GetKubernetesClusterCostsItemArray and GetKubernetesClusterCostsItemArrayOutput values.
+// You can construct a concrete instance of `GetKubernetesClusterCostsItemArrayInput` via:
+//
+//	GetKubernetesClusterCostsItemArray{ GetKubernetesClusterCostsItemArgs{...} }
+type GetKubernetesClusterCostsItemArrayInput interface {
+	pulumi.Input
+
+	ToGetKubernetesClusterCostsItemArrayOutput() GetKubernetesClusterCostsItemArrayOutput
+	ToGetKubernetesClusterCostsItemArrayOutputWithContext(context.Context) GetKubernetesClusterCostsItemArrayOutput
+}
+
+type GetKubernetesClusterCostsItemArray []GetKubernetesClusterCostsItemInput
+
+func (GetKubernetesClusterCostsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterCostsItem)(nil)).Elem()
+}
+
+func (i GetKubernetesClusterCostsItemArray) ToGetKubernetesClusterCostsItemArrayOutput() GetKubernetesClusterCostsItemArrayOutput {
+	return i.ToGetKubernetesClusterCostsItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetKubernetesClusterCostsItemArray) ToGetKubernetesClusterCostsItemArrayOutputWithContext(ctx context.Context) GetKubernetesClusterCostsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetKubernetesClusterCostsItemArrayOutput)
+}
+
+type GetKubernetesClusterCostsItemOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterCostsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetKubernetesClusterCostsItem)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterCostsItemOutput) ToGetKubernetesClusterCostsItemOutput() GetKubernetesClusterCostsItemOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsItemOutput) ToGetKubernetesClusterCostsItemOutputWithContext(ctx context.Context) GetKubernetesClusterCostsItemOutput {
+	return o
+}
+
+// Its cost.
+func (o GetKubernetesClusterCostsItemOutput) CostMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) int { return v.CostMinor }).(pulumi.IntOutput)
+}
+
+// The CPU part of its cost.
+func (o GetKubernetesClusterCostsItemOutput) CpuCostMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) int { return v.CpuCostMinor }).(pulumi.IntOutput)
+}
+
+// CPU it requested, in core-hours.
+func (o GetKubernetesClusterCostsItemOutput) CpuRequestCoreHours() pulumi.Float64Output {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) float64 { return v.CpuRequestCoreHours }).(pulumi.Float64Output)
+}
+
+// CPU it used, in core-hours.
+func (o GetKubernetesClusterCostsItemOutput) CpuUsedCoreHours() pulumi.Float64Output {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) float64 { return v.CpuUsedCoreHours }).(pulumi.Float64Output)
+}
+
+// The workload's kind, such as Deployment, when grouped by workload.
+func (o GetKubernetesClusterCostsItemOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+// The memory part of its cost.
+func (o GetKubernetesClusterCostsItemOutput) MemoryCostMinor() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) int { return v.MemoryCostMinor }).(pulumi.IntOutput)
+}
+
+// Memory it requested, in GiB-hours.
+func (o GetKubernetesClusterCostsItemOutput) MemoryRequestGibHours() pulumi.Float64Output {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) float64 { return v.MemoryRequestGibHours }).(pulumi.Float64Output)
+}
+
+// Memory it used, in GiB-hours.
+func (o GetKubernetesClusterCostsItemOutput) MemoryUsedGibHours() pulumi.Float64Output {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) float64 { return v.MemoryUsedGibHours }).(pulumi.Float64Output)
+}
+
+// The namespace.
+func (o GetKubernetesClusterCostsItemOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+// The most containers seen ended by running out of memory at once.
+func (o GetKubernetesClusterCostsItemOutput) OomKills() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) int { return v.OomKills }).(pulumi.IntOutput)
+}
+
+// The most container restarts seen at once.
+func (o GetKubernetesClusterCostsItemOutput) Restarts() pulumi.IntOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) int { return v.Restarts }).(pulumi.IntOutput)
+}
+
+// The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+func (o GetKubernetesClusterCostsItemOutput) Workload() pulumi.StringOutput {
+	return o.ApplyT(func(v GetKubernetesClusterCostsItem) string { return v.Workload }).(pulumi.StringOutput)
+}
+
+type GetKubernetesClusterCostsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetKubernetesClusterCostsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetKubernetesClusterCostsItem)(nil)).Elem()
+}
+
+func (o GetKubernetesClusterCostsItemArrayOutput) ToGetKubernetesClusterCostsItemArrayOutput() GetKubernetesClusterCostsItemArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsItemArrayOutput) ToGetKubernetesClusterCostsItemArrayOutputWithContext(ctx context.Context) GetKubernetesClusterCostsItemArrayOutput {
+	return o
+}
+
+func (o GetKubernetesClusterCostsItemArrayOutput) Index(i pulumi.IntInput) GetKubernetesClusterCostsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetKubernetesClusterCostsItem {
+		return vs[0].([]GetKubernetesClusterCostsItem)[vs[1].(int)]
+	}).(GetKubernetesClusterCostsItemOutput)
+}
+
 type GetKubernetesClusterNode struct {
 	// Disk, in GB.
 	DiskGb int `pulumi:"diskGb"`
@@ -16732,6 +17334,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPolicyStatementArrayInput)(nil)).Elem(), AccessPolicyStatementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPolicyStatementConditionsInput)(nil)).Elem(), AccessPolicyStatementConditionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AccessPolicyStatementConditionsPtrInput)(nil)).Elem(), AccessPolicyStatementConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleChannelsInput)(nil)).Elem(), AlertRuleChannelsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleChannelsPtrInput)(nil)).Elem(), AlertRuleChannelsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsRuleInput)(nil)).Elem(), BucketCorsRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsRuleArrayInput)(nil)).Elem(), BucketCorsRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDefaultObjectLockInput)(nil)).Elem(), BucketDefaultObjectLockArgs{})
@@ -16897,6 +17501,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceSizingSuggestionPlanInput)(nil)).Elem(), GetInstanceSizingSuggestionPlanArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceSizingUsageInput)(nil)).Elem(), GetInstanceSizingUsageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterAutoscalingInput)(nil)).Elem(), GetKubernetesClusterAutoscalingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterCostsDailyInput)(nil)).Elem(), GetKubernetesClusterCostsDailyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterCostsDailyArrayInput)(nil)).Elem(), GetKubernetesClusterCostsDailyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterCostsForecastInput)(nil)).Elem(), GetKubernetesClusterCostsForecastArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterCostsItemInput)(nil)).Elem(), GetKubernetesClusterCostsItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterCostsItemArrayInput)(nil)).Elem(), GetKubernetesClusterCostsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesClusterNodeInput)(nil)).Elem(), GetKubernetesClusterNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesVersionsVersionInput)(nil)).Elem(), GetKubernetesVersionsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetKubernetesVersionsVersionArrayInput)(nil)).Elem(), GetKubernetesVersionsVersionArray{})
@@ -16939,6 +17548,8 @@ func init() {
 	pulumi.RegisterOutputType(AccessPolicyStatementArrayOutput{})
 	pulumi.RegisterOutputType(AccessPolicyStatementConditionsOutput{})
 	pulumi.RegisterOutputType(AccessPolicyStatementConditionsPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleChannelsOutput{})
+	pulumi.RegisterOutputType(AlertRuleChannelsPtrOutput{})
 	pulumi.RegisterOutputType(BucketCorsRuleOutput{})
 	pulumi.RegisterOutputType(BucketCorsRuleArrayOutput{})
 	pulumi.RegisterOutputType(BucketDefaultObjectLockOutput{})
@@ -17104,6 +17715,11 @@ func init() {
 	pulumi.RegisterOutputType(GetInstanceSizingSuggestionPlanOutput{})
 	pulumi.RegisterOutputType(GetInstanceSizingUsageOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterAutoscalingOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterCostsDailyOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterCostsDailyArrayOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterCostsForecastOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterCostsItemOutput{})
+	pulumi.RegisterOutputType(GetKubernetesClusterCostsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetKubernetesClusterNodeOutput{})
 	pulumi.RegisterOutputType(GetKubernetesVersionsVersionOutput{})
 	pulumi.RegisterOutputType(GetKubernetesVersionsVersionArrayOutput{})

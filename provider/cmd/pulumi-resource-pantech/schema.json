@@ -128,6 +128,40 @@
             },
             "type": "object"
         },
+        "pantech:index/AlertRuleChannels:AlertRuleChannels": {
+            "properties": {
+                "email": {
+                    "type": "boolean",
+                    "description": "Email the alert: to \u003cspan pulumi-lang-nodejs=\"`emailRecipients`\" pulumi-lang-dotnet=\"`EmailRecipients`\" pulumi-lang-go=\"`emailRecipients`\" pulumi-lang-python=\"`email_recipients`\" pulumi-lang-yaml=\"`emailRecipients`\" pulumi-lang-java=\"`emailRecipients`\" pulumi-lang-hcl=\"`email_recipients`\"\u003e`emailRecipients`\u003c/span\u003e, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.\n"
+                },
+                "emailRecipients": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.\n"
+                },
+                "inbox": {
+                    "type": "boolean",
+                    "description": "Write an in-app notice for the same people. Defaults to false inside channels.\n"
+                },
+                "webhook": {
+                    "type": "boolean",
+                    "description": "Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "email",
+                        "emailRecipients",
+                        "inbox",
+                        "webhook"
+                    ]
+                }
+            }
+        },
         "pantech:index/BucketCorsRule:BucketCorsRule": {
             "properties": {
                 "allowedHeaders": {
@@ -2943,6 +2977,147 @@
                 }
             }
         },
+        "pantech:index/getKubernetesClusterCostsDaily:getKubernetesClusterCostsDaily": {
+            "properties": {
+                "allocatedMinor": {
+                    "type": "integer",
+                    "description": "The part your workloads took.\n"
+                },
+                "date": {
+                    "type": "string",
+                    "description": "The day, YYYY-MM-DD.\n"
+                },
+                "idleMinor": {
+                    "type": "integer",
+                    "description": "Capacity nobody used.\n"
+                },
+                "sharedMinor": {
+                    "type": "integer",
+                    "description": "What runs the cluster itself.\n"
+                },
+                "totalMinor": {
+                    "type": "integer",
+                    "description": "What the nodes cost that day.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allocatedMinor",
+                "date",
+                "idleMinor",
+                "sharedMinor",
+                "totalMinor"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "pantech:index/getKubernetesClusterCostsForecast:getKubernetesClusterCostsForecast": {
+            "properties": {
+                "basisDays": {
+                    "type": "integer",
+                    "description": "How many complete days the projection is based on.\n"
+                },
+                "month": {
+                    "type": "string",
+                    "description": "The month, YYYY-MM.\n"
+                },
+                "monthToDateMinor": {
+                    "type": "integer",
+                    "description": "What the month has cost so far.\n"
+                },
+                "projectedMonthMinor": {
+                    "type": "integer",
+                    "description": "What the whole month is likely to cost.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "basisDays",
+                "month",
+                "monthToDateMinor",
+                "projectedMonthMinor"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "pantech:index/getKubernetesClusterCostsItem:getKubernetesClusterCostsItem": {
+            "properties": {
+                "costMinor": {
+                    "type": "integer",
+                    "description": "Its cost.\n"
+                },
+                "cpuCostMinor": {
+                    "type": "integer",
+                    "description": "The CPU part of its cost.\n"
+                },
+                "cpuRequestCoreHours": {
+                    "type": "number",
+                    "description": "CPU it requested, in core-hours.\n"
+                },
+                "cpuUsedCoreHours": {
+                    "type": "number",
+                    "description": "CPU it used, in core-hours.\n"
+                },
+                "kind": {
+                    "type": "string",
+                    "description": "The workload's kind, such as Deployment, when grouped by workload.\n"
+                },
+                "memoryCostMinor": {
+                    "type": "integer",
+                    "description": "The memory part of its cost.\n"
+                },
+                "memoryRequestGibHours": {
+                    "type": "number",
+                    "description": "Memory it requested, in GiB-hours.\n"
+                },
+                "memoryUsedGibHours": {
+                    "type": "number",
+                    "description": "Memory it used, in GiB-hours.\n"
+                },
+                "namespace": {
+                    "type": "string",
+                    "description": "The namespace.\n"
+                },
+                "oomKills": {
+                    "type": "integer",
+                    "description": "The most containers seen ended by running out of memory at once.\n"
+                },
+                "restarts": {
+                    "type": "integer",
+                    "description": "The most container restarts seen at once.\n"
+                },
+                "workload": {
+                    "type": "string",
+                    "description": "The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "costMinor",
+                "cpuCostMinor",
+                "cpuRequestCoreHours",
+                "cpuUsedCoreHours",
+                "kind",
+                "memoryCostMinor",
+                "memoryRequestGibHours",
+                "memoryUsedGibHours",
+                "namespace",
+                "oomKills",
+                "restarts",
+                "workload"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "pantech:index/getKubernetesClusterNode:getKubernetesClusterNode": {
             "properties": {
                 "diskGb": {
@@ -4016,6 +4191,130 @@
                     "version": {
                         "type": "integer",
                         "description": "Version of the setting.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "pantech:index/alertRule:AlertRule": {
+            "description": "An alert rule of Monitoring and alerts, part of Pantech Pro: it watches what already happens in your organization (the activity log, sign-ins, spend, traffic) and tells people when something unusual happens. Alerts only tell: nothing is ever blocked or changed. Each type is one rule per organization, so a second rule of a type is refused with ALERT_RULE_EXISTS; import the existing rule instead. A rule fires at most once per \u003cspan pulumi-lang-nodejs=\"`cooldownMinutes`\" pulumi-lang-dotnet=\"`CooldownMinutes`\" pulumi-lang-go=\"`cooldownMinutes`\" pulumi-lang-python=\"`cooldown_minutes`\" pulumi-lang-yaml=\"`cooldownMinutes`\" pulumi-lang-java=\"`cooldownMinutes`\" pulumi-lang-hcl=\"`cooldown_minutes`\"\u003e`cooldownMinutes`\u003c/span\u003e; a threshold rule fires when it is crossed and recovers silently when it is not. Only events after the rule is created, or last changed, count. Needs alerts:Manage to change (alerts:Read to read), and an organization with Pantech Pro (PRO_REQUIRED otherwise). Disk, processor and connection alerts of a managed database are set on the database itself and do not need Pantech Pro.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as pantech from \"@pantechdynamic/pulumi\";\n\n// Many servers created in a short time, for example by a leaked API key.\n// Parameters left out keep their defaults (window_minutes = 10).\nconst serverBurst = new pantech.AlertRule(\"serverBurst\", {\n    parameters: {\n        count: 10,\n    },\n    type: \"vm_burst\",\n});\n// Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n// naira), told to two members by email and in the inbox, and to your\n// webhooks, at most once every 6 hours.\nconst spend = new pantech.AlertRule(\"spend\", {\n    channels: {\n        email: true,\n        email_recipients: [\n            \"usr_06gk3x9tq7m2v8r4y1c5d0zp8w\",\n            \"usr_06gk3x9tq7m2v8r4y1c5d0zp8x\",\n        ],\n        inbox: true,\n        webhook: true,\n    },\n    cooldownMinutes: 360,\n    parameters: {\n        daily_budget_minor: 5000000,\n        multiplier_percent: 0,\n    },\n    type: \"spend_spike\",\n});\n// SSH or RDP opened to the whole internet. This type has no parameters.\nconst riskyNetwork = new pantech.AlertRule(\"riskyNetwork\", {type: \"risky_network\"});\n```\n```python\nimport pulumi\nimport pulumi_pantech as pantech\n\n# Many servers created in a short time, for example by a leaked API key.\n# Parameters left out keep their defaults (window_minutes = 10).\nserver_burst = pantech.AlertRule(\"serverBurst\",\n    parameters={\n        \"count\": 10,\n    },\n    type=\"vm_burst\")\n# Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n# naira), told to two members by email and in the inbox, and to your\n# webhooks, at most once every 6 hours.\nspend = pantech.AlertRule(\"spend\",\n    channels={\n        \"email\": True,\n        \"email_recipients\": [\n            \"usr_06gk3x9tq7m2v8r4y1c5d0zp8w\",\n            \"usr_06gk3x9tq7m2v8r4y1c5d0zp8x\",\n        ],\n        \"inbox\": True,\n        \"webhook\": True,\n    },\n    cooldown_minutes=360,\n    parameters={\n        \"daily_budget_minor\": 5000000,\n        \"multiplier_percent\": 0,\n    },\n    type=\"spend_spike\")\n# SSH or RDP opened to the whole internet. This type has no parameters.\nrisky_network = pantech.AlertRule(\"riskyNetwork\", type=\"risky_network\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pantech = Pulumi.Pantech;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Many servers created in a short time, for example by a leaked API key.\n    // Parameters left out keep their defaults (window_minutes = 10).\n    var serverBurst = new Pantech.AlertRule(\"serverBurst\", new()\n    {\n        Parameters = \n        {\n            { \"count\", 10 },\n        },\n        Type = \"vm_burst\",\n    });\n\n    // Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n    // naira), told to two members by email and in the inbox, and to your\n    // webhooks, at most once every 6 hours.\n    var spend = new Pantech.AlertRule(\"spend\", new()\n    {\n        Channels = new Pantech.Inputs.AlertRuleChannelsArgs\n        {\n            Email = true,\n            Email_recipients = new[]\n            {\n                \"usr_06gk3x9tq7m2v8r4y1c5d0zp8w\",\n                \"usr_06gk3x9tq7m2v8r4y1c5d0zp8x\",\n            },\n            Inbox = true,\n            Webhook = true,\n        },\n        CooldownMinutes = 360,\n        Parameters = \n        {\n            { \"daily_budget_minor\", 5000000 },\n            { \"multiplier_percent\", 0 },\n        },\n        Type = \"spend_spike\",\n    });\n\n    // SSH or RDP opened to the whole internet. This type has no parameters.\n    var riskyNetwork = new Pantech.AlertRule(\"riskyNetwork\", new()\n    {\n        Type = \"risky_network\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Many servers created in a short time, for example by a leaked API key.\n\t\t// Parameters left out keep their defaults (window_minutes = 10).\n\t\t_, err := pantech.NewAlertRule(ctx, \"serverBurst\", \u0026pantech.AlertRuleArgs{\n\t\t\tParameters: pulumi.IntMap{\n\t\t\t\t\"count\": pulumi.Int(10),\n\t\t\t},\n\t\t\tType: pulumi.String(\"vm_burst\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n\t\t// naira), told to two members by email and in the inbox, and to your\n\t\t// webhooks, at most once every 6 hours.\n\t\t_, err = pantech.NewAlertRule(ctx, \"spend\", \u0026pantech.AlertRuleArgs{\n\t\t\tChannels: \u0026pantech.AlertRuleChannelsArgs{\n\t\t\t\tEmail: pulumi.Bool(true),\n\t\t\t\tEmail_recipients: []string{\n\t\t\t\t\t\"usr_06gk3x9tq7m2v8r4y1c5d0zp8w\",\n\t\t\t\t\t\"usr_06gk3x9tq7m2v8r4y1c5d0zp8x\",\n\t\t\t\t},\n\t\t\t\tInbox:   pulumi.Bool(true),\n\t\t\t\tWebhook: pulumi.Bool(true),\n\t\t\t},\n\t\t\tCooldownMinutes: pulumi.Int(360),\n\t\t\tParameters: pulumi.IntMap{\n\t\t\t\t\"daily_budget_minor\": pulumi.Int(5000000),\n\t\t\t\t\"multiplier_percent\": pulumi.Int(0),\n\t\t\t},\n\t\t\tType: pulumi.String(\"spend_spike\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// SSH or RDP opened to the whole internet. This type has no parameters.\n\t\t_, err = pantech.NewAlertRule(ctx, \"riskyNetwork\", \u0026pantech.AlertRuleArgs{\n\t\t\tType: pulumi.String(\"risky_network\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.pantech.AlertRule;\nimport com.pulumi.pantech.AlertRuleArgs;\nimport com.pulumi.pantech.inputs.AlertRuleChannelsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Many servers created in a short time, for example by a leaked API key.\n        // Parameters left out keep their defaults (window_minutes = 10).\n        var serverBurst = new AlertRule(\"serverBurst\", AlertRuleArgs.builder()\n            .parameters(Map.of(\"count\", 10))\n            .type(\"vm_burst\")\n            .build());\n\n        // Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n        // naira), told to two members by email and in the inbox, and to your\n        // webhooks, at most once every 6 hours.\n        var spend = new AlertRule(\"spend\", AlertRuleArgs.builder()\n            .channels(AlertRuleChannelsArgs.builder()\n                .email(true)\n                .email_recipients(Arrays.asList(                \n                    \"usr_06gk3x9tq7m2v8r4y1c5d0zp8w\",\n                    \"usr_06gk3x9tq7m2v8r4y1c5d0zp8x\"))\n                .inbox(true)\n                .webhook(true)\n                .build())\n            .cooldownMinutes(360)\n            .parameters(Map.ofEntries(\n                Map.entry(\"daily_budget_minor\", 5000000),\n                Map.entry(\"multiplier_percent\", 0)\n            ))\n            .type(\"spend_spike\")\n            .build());\n\n        // SSH or RDP opened to the whole internet. This type has no parameters.\n        var riskyNetwork = new AlertRule(\"riskyNetwork\", AlertRuleArgs.builder()\n            .type(\"risky_network\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Many servers created in a short time, for example by a leaked API key.\n  # // Parameters left out keep their defaults (window_minutes = 10).\n  serverBurst:\n    type: pantech:AlertRule\n    properties:\n      parameters:\n        count: 10\n      type: vm_burst\n  # Spend above a daily budget (in minor units: 5,000,000 kobo is 50,000\n  # // naira), told to two members by email and in the inbox, and to your\n  # // webhooks, at most once every 6 hours.\n  spend:\n    type: pantech:AlertRule\n    properties:\n      channels:\n        email: true\n        email_recipients:\n          - usr_06gk3x9tq7m2v8r4y1c5d0zp8w\n          - usr_06gk3x9tq7m2v8r4y1c5d0zp8x\n        inbox: true\n        webhook: true\n      cooldownMinutes: 360\n      parameters:\n        daily_budget_minor: 5e+06\n        multiplier_percent: 0\n      type: spend_spike\n  # SSH or RDP opened to the whole internet. This type has no parameters.\n  riskyNetwork:\n    type: pantech:AlertRule\n    properties:\n      type: risky_network\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nAlert rules are imported by id, or by type, since each type is one rule per\norganization.\n\n```sh\n$ pulumi import pantech:index/alertRule:AlertRule server_burst alr_06gk3x9tq7m2v8r4y1c5d0zp8w\n$ pulumi import pantech:index/alertRule:AlertRule server_burst vm_burst\n```\n\n",
+            "properties": {
+                "channels": {
+                    "$ref": "#/types/pantech:index/AlertRuleChannels:AlertRuleChannels",
+                    "description": "Where the rule's alerts go. Left out, email and the in-app inbox go to the organization's owners and admins. Set, it replaces the channels as a whole: an attribute left out of it is off. Changed in place.\n"
+                },
+                "cooldownMinutes": {
+                    "type": "integer",
+                    "description": "The rule fires at most once in this many minutes, 5 to 10080. Defaults to 60. Changed in place.\n"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the rule was created, in RFC 3339 UTC, to the second.\n"
+                },
+                "effectiveParameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer"
+                    },
+                    "description": "Every parameter of the type as the rule uses it, defaults included.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the rule is checked. Defaults to true. Changed in place.\n"
+                },
+                "parameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer"
+                    },
+                    "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "The type's title, such as \"Many servers created\".\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "What the rule watches, one of: 'vm_burst' ('count' [5] servers created within 'window_minutes' [10]), 'delete_burst' ('count' [3] servers, databases or volumes deleted within 'window_minutes' [10]), 'spend_spike' (today's spend at 'multiplier_percent' [200] of the 14-day daily average, 0 turns the comparison off, or over 'daily_budget_minor' / 'monthly_budget_minor' [0, none] in minor units of your currency; checked hourly), 'sign_in_new_country', 'failed_sign_ins' ('count' [5] failed sign-ins of one member within 'window_minutes' [15]), 'api_key_new_location' (an API key used from an address it has not used in 'lookback_days' [30]), 'team_change', 'risky_network' (a security group or subnet firewall rule opens SSH or RDP to the whole internet) or 'high_egress' (a server's last hour of outbound traffic at 'multiplier_percent' [500] of its 7-day hourly average and at least 'floor_mb' [1024] megabytes; checked hourly). Parameters and their defaults are in brackets. Changing the type replaces the rule.\n"
+                }
+            },
+            "required": [
+                "channels",
+                "cooldownMinutes",
+                "createdAt",
+                "effectiveParameters",
+                "enabled",
+                "title",
+                "type"
+            ],
+            "inputProperties": {
+                "channels": {
+                    "$ref": "#/types/pantech:index/AlertRuleChannels:AlertRuleChannels",
+                    "description": "Where the rule's alerts go. Left out, email and the in-app inbox go to the organization's owners and admins. Set, it replaces the channels as a whole: an attribute left out of it is off. Changed in place.\n"
+                },
+                "cooldownMinutes": {
+                    "type": "integer",
+                    "description": "The rule fires at most once in this many minutes, 5 to 10080. Defaults to 60. Changed in place.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the rule is checked. Defaults to true. Changed in place.\n"
+                },
+                "parameters": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer"
+                    },
+                    "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "What the rule watches, one of: 'vm_burst' ('count' [5] servers created within 'window_minutes' [10]), 'delete_burst' ('count' [3] servers, databases or volumes deleted within 'window_minutes' [10]), 'spend_spike' (today's spend at 'multiplier_percent' [200] of the 14-day daily average, 0 turns the comparison off, or over 'daily_budget_minor' / 'monthly_budget_minor' [0, none] in minor units of your currency; checked hourly), 'sign_in_new_country', 'failed_sign_ins' ('count' [5] failed sign-ins of one member within 'window_minutes' [15]), 'api_key_new_location' (an API key used from an address it has not used in 'lookback_days' [30]), 'team_change', 'risky_network' (a security group or subnet firewall rule opens SSH or RDP to the whole internet) or 'high_egress' (a server's last hour of outbound traffic at 'multiplier_percent' [500] of its 7-day hourly average and at least 'floor_mb' [1024] megabytes; checked hourly). Parameters and their defaults are in brackets. Changing the type replaces the rule.\n"
+                }
+            },
+            "requiredInputs": [
+                "type"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AlertRule resources.\n",
+                "properties": {
+                    "channels": {
+                        "$ref": "#/types/pantech:index/AlertRuleChannels:AlertRuleChannels",
+                        "description": "Where the rule's alerts go. Left out, email and the in-app inbox go to the organization's owners and admins. Set, it replaces the channels as a whole: an attribute left out of it is off. Changed in place.\n"
+                    },
+                    "cooldownMinutes": {
+                        "type": "integer",
+                        "description": "The rule fires at most once in this many minutes, 5 to 10080. Defaults to 60. Changed in place.\n"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "description": "When the rule was created, in RFC 3339 UTC, to the second.\n"
+                    },
+                    "effectiveParameters": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer"
+                        },
+                        "description": "Every parameter of the type as the rule uses it, defaults included.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the rule is checked. Defaults to true. Changed in place.\n"
+                    },
+                    "parameters": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer"
+                        },
+                        "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The type's title, such as \"Many servers created\".\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "What the rule watches, one of: 'vm_burst' ('count' [5] servers created within 'window_minutes' [10]), 'delete_burst' ('count' [3] servers, databases or volumes deleted within 'window_minutes' [10]), 'spend_spike' (today's spend at 'multiplier_percent' [200] of the 14-day daily average, 0 turns the comparison off, or over 'daily_budget_minor' / 'monthly_budget_minor' [0, none] in minor units of your currency; checked hourly), 'sign_in_new_country', 'failed_sign_ins' ('count' [5] failed sign-ins of one member within 'window_minutes' [15]), 'api_key_new_location' (an API key used from an address it has not used in 'lookback_days' [30]), 'team_change', 'risky_network' (a security group or subnet firewall rule opens SSH or RDP to the whole internet) or 'high_egress' (a server's last hour of outbound traffic at 'multiplier_percent' [500] of its 7-day hourly average and at least 'floor_mb' [1024] megabytes; checked hourly). Parameters and their defaults are in brackets. Changing the type replaces the rule.\n"
                     }
                 },
                 "type": "object"
@@ -9380,6 +9679,78 @@
                 "type": "object"
             }
         },
+        "pantech:index/kubernetesCostInsights:KubernetesCostInsights": {
+            "description": "Whether the costs of a\u003cspan pulumi-lang-nodejs=\" pantech.KubernetesCluster \" pulumi-lang-dotnet=\" pantech.KubernetesCluster \" pulumi-lang-go=\" KubernetesCluster \" pulumi-lang-python=\" KubernetesCluster \" pulumi-lang-yaml=\" pantech.KubernetesCluster \" pulumi-lang-java=\" pantech.KubernetesCluster \" pulumi-lang-hcl=\" pantechdynamics_kubernetes_cluster \"\u003e pantech.KubernetesCluster \u003c/span\u003eare collected, so you can see what each namespace and workload costs (pantech.getKubernetesClusterCosts), with a forecast and recommendations. Collection is on for every cluster until you turn it off, and costs nothing extra. It runs a read-only add-on in the cluster (a ServiceAccount pantech-cost-reader in kube-system that can read nodes, pods and workloads, and cannot read Secrets, ConfigMaps or ServiceAccounts); names of your namespaces and workloads are never shared outside Pantech. enabled = false stops collecting and removes the add-on within about five minutes; figures already collected are kept for 90 days. Declare it at most once per cluster. Destroying it only removes it from Pulumi state and leaves collection as it is (with a warning). Needs kubernetes:ManageInsights to change and kubernetes:ReadCosts to read.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as pantech from \"@pantechdynamic/pulumi\";\n\n// Cost collection is on for every cluster until you turn it off. This stops\n// it and removes the cluster's read-only cost add-on.\nconst prod = new pantech.KubernetesCostInsights(\"prod\", {\n    clusterId: pantechdynamics_kubernetes_cluster.prod.id,\n    enabled: false,\n});\n```\n```python\nimport pulumi\nimport pulumi_pantech as pantech\n\n# Cost collection is on for every cluster until you turn it off. This stops\n# it and removes the cluster's read-only cost add-on.\nprod = pantech.KubernetesCostInsights(\"prod\",\n    cluster_id=pantechdynamics_kubernetes_cluster[\"prod\"][\"id\"],\n    enabled=False)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pantech = Pulumi.Pantech;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Cost collection is on for every cluster until you turn it off. This stops\n    // it and removes the cluster's read-only cost add-on.\n    var prod = new Pantech.KubernetesCostInsights(\"prod\", new()\n    {\n        ClusterId = pantechdynamics_kubernetes_cluster.Prod.Id,\n        Enabled = false,\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Cost collection is on for every cluster until you turn it off. This stops\n\t\t// it and removes the cluster's read-only cost add-on.\n\t\t_, err := pantech.NewKubernetesCostInsights(ctx, \"prod\", \u0026pantech.KubernetesCostInsightsArgs{\n\t\t\tClusterId: pulumi.Any(pantechdynamics_kubernetes_cluster.Prod.Id),\n\t\t\tEnabled:   pulumi.Bool(false),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.pantech.KubernetesCostInsights;\nimport com.pulumi.pantech.KubernetesCostInsightsArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Cost collection is on for every cluster until you turn it off. This stops\n        // it and removes the cluster's read-only cost add-on.\n        var prod = new KubernetesCostInsights(\"prod\", KubernetesCostInsightsArgs.builder()\n            .clusterId(pantechdynamics_kubernetes_cluster.get(\"prod\").get(\"id\"))\n            .enabled(false)\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Cost collection is on for every cluster until you turn it off. This stops\n  # it and removes the cluster's read-only cost add-on.\n  prod:\n    type: pantech:KubernetesCostInsights\n    properties:\n      clusterId: ${pantechdynamics_kubernetes_cluster.prod.id}\n      enabled: false\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nCost insights are imported by the cluster's id.\n\n```sh\n$ pulumi import pantech:index/kubernetesCostInsights:KubernetesCostInsights prod k8s_06ggex1abcdefghjkmnpqrstvw\n```\n\n",
+            "properties": {
+                "clusterId": {
+                    "type": "string",
+                    "description": "Id of the cluster, starting with k8s_. Changing it replaces the resource.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the cluster's costs are collected. Changed in place.\n"
+                },
+                "lastSampleAt": {
+                    "type": "string",
+                    "description": "When the cluster was last measured, in RFC 3339 UTC, or null.\n"
+                },
+                "state": {
+                    "type": "string",
+                    "description": "How collection is going: \"collecting\", \"waiting\" (nothing measured yet), \"off\" (turned off), \"paused\" (paused by Pantech), \"excluded\", \"not_running\" (the cluster is not running), \"unreachable\" (the cluster did not answer) or \"usage_unavailable\" (requests are read, but usage is not: turn the cluster's metrics-server add-on on).\n"
+                },
+                "usageAvailable": {
+                    "type": "boolean",
+                    "description": "Whether what workloads actually use is measured, not only what they request.\n"
+                }
+            },
+            "required": [
+                "clusterId",
+                "enabled",
+                "lastSampleAt",
+                "state",
+                "usageAvailable"
+            ],
+            "inputProperties": {
+                "clusterId": {
+                    "type": "string",
+                    "description": "Id of the cluster, starting with k8s_. Changing it replaces the resource.\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the cluster's costs are collected. Changed in place.\n"
+                }
+            },
+            "requiredInputs": [
+                "clusterId",
+                "enabled"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering KubernetesCostInsights resources.\n",
+                "properties": {
+                    "clusterId": {
+                        "type": "string",
+                        "description": "Id of the cluster, starting with k8s_. Changing it replaces the resource.\n"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the cluster's costs are collected. Changed in place.\n"
+                    },
+                    "lastSampleAt": {
+                        "type": "string",
+                        "description": "When the cluster was last measured, in RFC 3339 UTC, or null.\n"
+                    },
+                    "state": {
+                        "type": "string",
+                        "description": "How collection is going: \"collecting\", \"waiting\" (nothing measured yet), \"off\" (turned off), \"paused\" (paused by Pantech), \"excluded\", \"not_running\" (the cluster is not running), \"unreachable\" (the cluster did not answer) or \"usage_unavailable\" (requests are read, but usage is not: turn the cluster's metrics-server add-on on).\n"
+                    },
+                    "usageAvailable": {
+                        "type": "boolean",
+                        "description": "Whether what workloads actually use is measured, not only what they request.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "pantech:index/kubernetesNodePool:KubernetesNodePool": {
             "description": "A group of workers of a\u003cspan pulumi-lang-nodejs=\" pantech.KubernetesCluster \" pulumi-lang-dotnet=\" pantech.KubernetesCluster \" pulumi-lang-go=\" KubernetesCluster \" pulumi-lang-python=\" KubernetesCluster \" pulumi-lang-yaml=\" pantech.KubernetesCluster \" pulumi-lang-java=\" pantech.KubernetesCluster \" pulumi-lang-hcl=\" pantechdynamics_kubernetes_cluster \"\u003e pantech.KubernetesCluster \u003c/span\u003ewith its own plan, size, Kubernetes labels and taints, for example bigger nodes for a database, or nodes only some workloads may use. Every worker is a VM of \u003cspan pulumi-lang-nodejs=\"`nodePlan`\" pulumi-lang-dotnet=\"`NodePlan`\" pulumi-lang-go=\"`nodePlan`\" pulumi-lang-python=\"`node_plan`\" pulumi-lang-yaml=\"`nodePlan`\" pulumi-lang-java=\"`nodePlan`\" pulumi-lang-hcl=\"`node_plan`\"\u003e`nodePlan`\u003c/span\u003e, joined with the pool's labels, the label pantech.io/node-pool=\u003cname\u003e and the pool's taints, so a workload picks the pool with a nodeSelector and tolerations. Each worker is billed as a VM of \u003cspan pulumi-lang-nodejs=\"`nodePlan`\" pulumi-lang-dotnet=\"`NodePlan`\" pulumi-lang-go=\"`nodePlan`\" pulumi-lang-python=\"`node_plan`\" pulumi-lang-yaml=\"`nodePlan`\" pulumi-lang-java=\"`nodePlan`\" pulumi-lang-hcl=\"`node_plan`\"\u003e`nodePlan`\u003c/span\u003e once it has joined the cluster (\u003cspan pulumi-lang-nodejs=\"`observedWorkers`\" pulumi-lang-dotnet=\"`ObservedWorkers`\" pulumi-lang-go=\"`observedWorkers`\" pulumi-lang-python=\"`observed_workers`\" pulumi-lang-yaml=\"`observedWorkers`\" pulumi-lang-java=\"`observedWorkers`\" pulumi-lang-hcl=\"`observed_workers`\"\u003e`observedWorkers`\u003c/span\u003e). With autoscaling, the platform adds a worker when a pod the pool could run is waiting for room, and removes the newest one after 10 idle minutes. In a zone where every node has one fixed size (af-abj-2: 2 vCPU, 4 GB) the plan must be that size, or the create fails with KUBERNETES_PLAN_NOT_IN_ZONE. Create waits until every worker has joined. workers and autoscaling change in place; changing anything else replaces the pool.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as pantech from \"@pantechdynamic/pulumi\";\n\n// Workers of their own plan; each is billed as a VM of that plan once it has\n// joined the cluster (observed_workers).\n// Bigger workers only database pods may use: they must tolerate the taint and\n// can select the nodes by the label.\nconst db = new pantech.KubernetesNodePool(\"db\", {\n    clusterId: pantechdynamics_kubernetes_cluster.prod.id,\n    name: \"db\",\n    nodePlan: \"s-4vcpu-8gb\",\n    workers: 2,\n    labels: {\n        role: \"db\",\n    },\n    taints: [{\n        key: \"dedicated\",\n        value: \"db\",\n        effect: \"NoSchedule\",\n    }],\n});\n// Workers the autoscaler keeps between 1 and 5, starting at 1.\nconst burst = new pantech.KubernetesNodePool(\"burst\", {\n    clusterId: pantechdynamics_kubernetes_cluster.prod.id,\n    name: \"burst\",\n    nodePlan: \"s-2vcpu-4gb\",\n    autoscaling: {\n        enabled: true,\n        min_workers: 1,\n        max_workers: 5,\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_pantech as pantech\n\n# Workers of their own plan; each is billed as a VM of that plan once it has\n# joined the cluster (observed_workers).\n# Bigger workers only database pods may use: they must tolerate the taint and\n# can select the nodes by the label.\ndb = pantech.KubernetesNodePool(\"db\",\n    cluster_id=pantechdynamics_kubernetes_cluster[\"prod\"][\"id\"],\n    name=\"db\",\n    node_plan=\"s-4vcpu-8gb\",\n    workers=2,\n    labels={\n        \"role\": \"db\",\n    },\n    taints=[{\n        \"key\": \"dedicated\",\n        \"value\": \"db\",\n        \"effect\": \"NoSchedule\",\n    }])\n# Workers the autoscaler keeps between 1 and 5, starting at 1.\nburst = pantech.KubernetesNodePool(\"burst\",\n    cluster_id=pantechdynamics_kubernetes_cluster[\"prod\"][\"id\"],\n    name=\"burst\",\n    node_plan=\"s-2vcpu-4gb\",\n    autoscaling={\n        \"enabled\": True,\n        \"min_workers\": 1,\n        \"max_workers\": 5,\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pantech = Pulumi.Pantech;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    // Workers of their own plan; each is billed as a VM of that plan once it has\n    // joined the cluster (observed_workers).\n    // Bigger workers only database pods may use: they must tolerate the taint and\n    // can select the nodes by the label.\n    var db = new Pantech.KubernetesNodePool(\"db\", new()\n    {\n        ClusterId = pantechdynamics_kubernetes_cluster.Prod.Id,\n        Name = \"db\",\n        NodePlan = \"s-4vcpu-8gb\",\n        Workers = 2,\n        Labels = \n        {\n            { \"role\", \"db\" },\n        },\n        Taints = new[]\n        {\n            new Pantech.Inputs.KubernetesNodePoolTaintArgs\n            {\n                Key = \"dedicated\",\n                Value = \"db\",\n                Effect = \"NoSchedule\",\n            },\n        },\n    });\n\n    // Workers the autoscaler keeps between 1 and 5, starting at 1.\n    var burst = new Pantech.KubernetesNodePool(\"burst\", new()\n    {\n        ClusterId = pantechdynamics_kubernetes_cluster.Prod.Id,\n        Name = \"burst\",\n        NodePlan = \"s-2vcpu-4gb\",\n        Autoscaling = new Pantech.Inputs.KubernetesNodePoolAutoscalingArgs\n        {\n            Enabled = true,\n            Min_workers = 1,\n            Max_workers = 5,\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t// Workers of their own plan; each is billed as a VM of that plan once it has\n\t\t// joined the cluster (observed_workers).\n\t\t// Bigger workers only database pods may use: they must tolerate the taint and\n\t\t// can select the nodes by the label.\n\t\t_, err := pantech.NewKubernetesNodePool(ctx, \"db\", \u0026pantech.KubernetesNodePoolArgs{\n\t\t\tClusterId: pulumi.Any(pantechdynamics_kubernetes_cluster.Prod.Id),\n\t\t\tName:      pulumi.String(\"db\"),\n\t\t\tNodePlan:  pulumi.String(\"s-4vcpu-8gb\"),\n\t\t\tWorkers:   pulumi.Int(2),\n\t\t\tLabels: pulumi.StringMap{\n\t\t\t\t\"role\": pulumi.String(\"db\"),\n\t\t\t},\n\t\t\tTaints: pantech.KubernetesNodePoolTaintArray{\n\t\t\t\t\u0026pantech.KubernetesNodePoolTaintArgs{\n\t\t\t\t\tKey:    pulumi.String(\"dedicated\"),\n\t\t\t\t\tValue:  pulumi.String(\"db\"),\n\t\t\t\t\tEffect: pulumi.String(\"NoSchedule\"),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Workers the autoscaler keeps between 1 and 5, starting at 1.\n\t\t_, err = pantech.NewKubernetesNodePool(ctx, \"burst\", \u0026pantech.KubernetesNodePoolArgs{\n\t\t\tClusterId: pulumi.Any(pantechdynamics_kubernetes_cluster.Prod.Id),\n\t\t\tName:      pulumi.String(\"burst\"),\n\t\t\tNodePlan:  pulumi.String(\"s-2vcpu-4gb\"),\n\t\t\tAutoscaling: \u0026pantech.KubernetesNodePoolAutoscalingArgs{\n\t\t\t\tEnabled:     pulumi.Bool(true),\n\t\t\t\tMin_workers: 1,\n\t\t\t\tMax_workers: 5,\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.pantech.KubernetesNodePool;\nimport com.pulumi.pantech.KubernetesNodePoolArgs;\nimport com.pulumi.pantech.inputs.KubernetesNodePoolTaintArgs;\nimport com.pulumi.pantech.inputs.KubernetesNodePoolAutoscalingArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        // Workers of their own plan; each is billed as a VM of that plan once it has\n        // joined the cluster (observed_workers).\n        // Bigger workers only database pods may use: they must tolerate the taint and\n        // can select the nodes by the label.\n        var db = new KubernetesNodePool(\"db\", KubernetesNodePoolArgs.builder()\n            .clusterId(pantechdynamics_kubernetes_cluster.get(\"prod\").get(\"id\"))\n            .name(\"db\")\n            .nodePlan(\"s-4vcpu-8gb\")\n            .workers(2)\n            .labels(Map.of(\"role\", \"db\"))\n            .taints(KubernetesNodePoolTaintArgs.builder()\n                .key(\"dedicated\")\n                .value(\"db\")\n                .effect(\"NoSchedule\")\n                .build())\n            .build());\n\n        // Workers the autoscaler keeps between 1 and 5, starting at 1.\n        var burst = new KubernetesNodePool(\"burst\", KubernetesNodePoolArgs.builder()\n            .clusterId(pantechdynamics_kubernetes_cluster.get(\"prod\").get(\"id\"))\n            .name(\"burst\")\n            .nodePlan(\"s-2vcpu-4gb\")\n            .autoscaling(KubernetesNodePoolAutoscalingArgs.builder()\n                .enabled(true)\n                .min_workers(1)\n                .max_workers(5)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  # Workers of their own plan; each is billed as a VM of that plan once it has\n  # joined the cluster (observed_workers).\n\n  # Bigger workers only database pods may use: they must tolerate the taint and\n  # can select the nodes by the label.\n  db:\n    type: pantech:KubernetesNodePool\n    properties:\n      clusterId: ${pantechdynamics_kubernetes_cluster.prod.id}\n      name: db\n      nodePlan: s-4vcpu-8gb\n      # each worker is billed as a VM of this plan\n      workers: 2 # changes in place\n      labels:\n        role: db\n      taints:\n        - key: dedicated\n          value: db\n          effect: NoSchedule\n  # Workers the autoscaler keeps between 1 and 5, starting at 1.\n  burst:\n    type: pantech:KubernetesNodePool\n    properties:\n      clusterId: ${pantechdynamics_kubernetes_cluster.prod.id}\n      name: burst\n      nodePlan: s-2vcpu-4gb\n      autoscaling:\n        enabled: true\n        min_workers: 1\n        max_workers: 5\n```\n\u003c!--End PulumiCodeChooser --\u003e\n\n## Import\n\nThe `pulumi import` command can be used, for example:\n\nA node pool is imported as \"\u003ccluster_id\u003e/\u003cpool_id\u003e\".\u003cspan pulumi-lang-nodejs=\" nodePlan \" pulumi-lang-dotnet=\" NodePlan \" pulumi-lang-go=\" nodePlan \" pulumi-lang-python=\" node_plan \" pulumi-lang-yaml=\" nodePlan \" pulumi-lang-java=\" nodePlan \" pulumi-lang-hcl=\" node_plan \"\u003e nodePlan \u003c/span\u003ecannot be read\nback: set it in the configuration.\n\n```sh\n$ pulumi import pantech:index/kubernetesNodePool:KubernetesNodePool db k8s_06ggex1abcdefghjkmnpqrstvw/k8spool_06ggex1abcdefghjkmnpqrst\n```\n\n",
             "properties": {
@@ -11838,7 +12209,7 @@
     },
     "functions": {
         "pantech:index/getAccessPolicy:getAccessPolicy": {
-            "description": "Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only,\u003cspan pulumi-lang-nodejs=\" polPantechTunnelManager \" pulumi-lang-dotnet=\" PolPantechTunnelManager \" pulumi-lang-go=\" polPantechTunnelManager \" pulumi-lang-python=\" pol_pantech_tunnel_manager \" pulumi-lang-yaml=\" polPantechTunnelManager \" pulumi-lang-java=\" polPantechTunnelManager \" pulumi-lang-hcl=\" pol_pantech_tunnel_manager \"\u003e polPantechTunnelManager \u003c/span\u003e(tunnels, their domains and credentials),\u003cspan pulumi-lang-nodejs=\" polPantechRegistryAdmin \" pulumi-lang-dotnet=\" PolPantechRegistryAdmin \" pulumi-lang-go=\" polPantechRegistryAdmin \" pulumi-lang-python=\" pol_pantech_registry_admin \" pulumi-lang-yaml=\" polPantechRegistryAdmin \" pulumi-lang-java=\" polPantechRegistryAdmin \" pulumi-lang-hcl=\" pol_pantech_registry_admin \"\u003e polPantechRegistryAdmin \u003c/span\u003e(the container registry),\u003cspan pulumi-lang-nodejs=\" polPantechWebhookManager \" pulumi-lang-dotnet=\" PolPantechWebhookManager \" pulumi-lang-go=\" polPantechWebhookManager \" pulumi-lang-python=\" pol_pantech_webhook_manager \" pulumi-lang-yaml=\" polPantechWebhookManager \" pulumi-lang-java=\" polPantechWebhookManager \" pulumi-lang-hcl=\" pol_pantech_webhook_manager \"\u003e polPantechWebhookManager \u003c/span\u003e(webhooks) or\u003cspan pulumi-lang-nodejs=\" polPantechDenyDelete \" pulumi-lang-dotnet=\" PolPantechDenyDelete \" pulumi-lang-go=\" polPantechDenyDelete \" pulumi-lang-python=\" pol_pantech_deny_delete \" pulumi-lang-yaml=\" polPantechDenyDelete \" pulumi-lang-java=\" polPantechDenyDelete \" pulumi-lang-hcl=\" pol_pantech_deny_delete \"\u003e polPantechDenyDelete \u003c/span\u003e(denies every destructive action), for example to attach it with\u003cspan pulumi-lang-nodejs=\" pantech.AccessPolicyAttachment \" pulumi-lang-dotnet=\" pantech.AccessPolicyAttachment \" pulumi-lang-go=\" AccessPolicyAttachment \" pulumi-lang-python=\" AccessPolicyAttachment \" pulumi-lang-yaml=\" pantech.AccessPolicyAttachment \" pulumi-lang-java=\" pantech.AccessPolicyAttachment \" pulumi-lang-hcl=\" pantechdynamics_access_policy_attachment \"\u003e pantech.AccessPolicyAttachment \u003c/span\u003eor to reuse its statements.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as pantech from \"@pantechdynamic/pulumi\";\n\nconst readOnly = pantech.getAccessPolicy({\n    id: \"pol_pantech_read_only\",\n});\nexport const readOnlyStatements = readOnly.then(readOnly =\u003e readOnly.policyJson);\n```\n```python\nimport pulumi\nimport pulumi_pantech as pantech\n\nread_only = pantech.get_access_policy(id=\"pol_pantech_read_only\")\npulumi.export(\"readOnlyStatements\", read_only.policy_json)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pantech = Pulumi.Pantech;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var readOnly = Pantech.GetAccessPolicy.Invoke(new()\n    {\n        Id = \"pol_pantech_read_only\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"readOnlyStatements\"] = readOnly.Apply(getAccessPolicyResult =\u003e getAccessPolicyResult.PolicyJson),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\treadOnly, err := pantech.GetAccessPolicy(ctx, \u0026pantech.LookupAccessPolicyArgs{\n\t\t\tId: pulumi.StringRef(\"pol_pantech_read_only\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"readOnlyStatements\", readOnly.PolicyJson)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.pantech.PantechFunctions;\nimport com.pulumi.pantech.inputs.GetAccessPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var readOnly = PantechFunctions.getAccessPolicy(GetAccessPolicyArgs.builder()\n            .id(\"pol_pantech_read_only\")\n            .build());\n\n        ctx.export(\"readOnlyStatements\", readOnly.policyJson());\n    }\n}\n```\n```yaml\nvariables:\n  readOnly:\n    fn::invoke:\n      function: pantech:getAccessPolicy\n      arguments:\n        id: pol_pantech_read_only\noutputs:\n  readOnlyStatements: ${readOnly.policyJson}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "description": "Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only,\u003cspan pulumi-lang-nodejs=\" polPantechTunnelManager \" pulumi-lang-dotnet=\" PolPantechTunnelManager \" pulumi-lang-go=\" polPantechTunnelManager \" pulumi-lang-python=\" pol_pantech_tunnel_manager \" pulumi-lang-yaml=\" polPantechTunnelManager \" pulumi-lang-java=\" polPantechTunnelManager \" pulumi-lang-hcl=\" pol_pantech_tunnel_manager \"\u003e polPantechTunnelManager \u003c/span\u003e(tunnels, their domains and credentials),\u003cspan pulumi-lang-nodejs=\" polPantechRegistryAdmin \" pulumi-lang-dotnet=\" PolPantechRegistryAdmin \" pulumi-lang-go=\" polPantechRegistryAdmin \" pulumi-lang-python=\" pol_pantech_registry_admin \" pulumi-lang-yaml=\" polPantechRegistryAdmin \" pulumi-lang-java=\" polPantechRegistryAdmin \" pulumi-lang-hcl=\" pol_pantech_registry_admin \"\u003e polPantechRegistryAdmin \u003c/span\u003e(the container registry),\u003cspan pulumi-lang-nodejs=\" polPantechWebhookManager \" pulumi-lang-dotnet=\" PolPantechWebhookManager \" pulumi-lang-go=\" polPantechWebhookManager \" pulumi-lang-python=\" pol_pantech_webhook_manager \" pulumi-lang-yaml=\" polPantechWebhookManager \" pulumi-lang-java=\" polPantechWebhookManager \" pulumi-lang-hcl=\" pol_pantech_webhook_manager \"\u003e polPantechWebhookManager \u003c/span\u003e(webhooks),\u003cspan pulumi-lang-nodejs=\" polPantechAlertsManager \" pulumi-lang-dotnet=\" PolPantechAlertsManager \" pulumi-lang-go=\" polPantechAlertsManager \" pulumi-lang-python=\" pol_pantech_alerts_manager \" pulumi-lang-yaml=\" polPantechAlertsManager \" pulumi-lang-java=\" polPantechAlertsManager \" pulumi-lang-hcl=\" pol_pantech_alerts_manager \"\u003e polPantechAlertsManager \u003c/span\u003e(Monitoring and alerts rules) or\u003cspan pulumi-lang-nodejs=\" polPantechDenyDelete \" pulumi-lang-dotnet=\" PolPantechDenyDelete \" pulumi-lang-go=\" polPantechDenyDelete \" pulumi-lang-python=\" pol_pantech_deny_delete \" pulumi-lang-yaml=\" polPantechDenyDelete \" pulumi-lang-java=\" polPantechDenyDelete \" pulumi-lang-hcl=\" pol_pantech_deny_delete \"\u003e polPantechDenyDelete \u003c/span\u003e(denies every destructive action), for example to attach it with\u003cspan pulumi-lang-nodejs=\" pantech.AccessPolicyAttachment \" pulumi-lang-dotnet=\" pantech.AccessPolicyAttachment \" pulumi-lang-go=\" AccessPolicyAttachment \" pulumi-lang-python=\" AccessPolicyAttachment \" pulumi-lang-yaml=\" pantech.AccessPolicyAttachment \" pulumi-lang-java=\" pantech.AccessPolicyAttachment \" pulumi-lang-hcl=\" pantechdynamics_access_policy_attachment \"\u003e pantech.AccessPolicyAttachment \u003c/span\u003eor to reuse its statements.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as pantech from \"@pantechdynamic/pulumi\";\n\nconst readOnly = pantech.getAccessPolicy({\n    id: \"pol_pantech_read_only\",\n});\nexport const readOnlyStatements = readOnly.then(readOnly =\u003e readOnly.policyJson);\n```\n```python\nimport pulumi\nimport pulumi_pantech as pantech\n\nread_only = pantech.get_access_policy(id=\"pol_pantech_read_only\")\npulumi.export(\"readOnlyStatements\", read_only.policy_json)\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Pantech = Pulumi.Pantech;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var readOnly = Pantech.GetAccessPolicy.Invoke(new()\n    {\n        Id = \"pol_pantech_read_only\",\n    });\n\n    return new Dictionary\u003cstring, object?\u003e\n    {\n        [\"readOnlyStatements\"] = readOnly.Apply(getAccessPolicyResult =\u003e getAccessPolicyResult.PolicyJson),\n    };\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/Pantech-Dynamics/pulumi-pantech/sdk/go/pantech\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\treadOnly, err := pantech.GetAccessPolicy(ctx, \u0026pantech.LookupAccessPolicyArgs{\n\t\t\tId: pulumi.StringRef(\"pol_pantech_read_only\"),\n\t\t}, nil)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tctx.Export(\"readOnlyStatements\", readOnly.PolicyJson)\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.pantech.PantechFunctions;\nimport com.pulumi.pantech.inputs.GetAccessPolicyArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        final var readOnly = PantechFunctions.getAccessPolicy(GetAccessPolicyArgs.builder()\n            .id(\"pol_pantech_read_only\")\n            .build());\n\n        ctx.export(\"readOnlyStatements\", readOnly.policyJson());\n    }\n}\n```\n```yaml\nvariables:\n  readOnly:\n    fn::invoke:\n      function: pantech:getAccessPolicy\n      arguments:\n        id: pol_pantech_read_only\noutputs:\n  readOnlyStatements: ${readOnly.policyJson}\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
             "inputs": {
                 "description": "A collection of arguments for invoking getAccessPolicy.\n",
                 "properties": {
@@ -13572,6 +13943,133 @@
                     "volumeStorageGb",
                     "workers",
                     "zoneId"
+                ]
+            }
+        },
+        "pantech:index/getKubernetesClusterCosts:getKubernetesClusterCosts": {
+            "description": "What a pantech.KubernetesCluster's nodes cost over a window of days, and how that cost splits between your namespaces or workloads, capacity nobody used (\u003cspan pulumi-lang-nodejs=\"`idleMinor`\" pulumi-lang-dotnet=\"`IdleMinor`\" pulumi-lang-go=\"`idleMinor`\" pulumi-lang-python=\"`idle_minor`\" pulumi-lang-yaml=\"`idleMinor`\" pulumi-lang-java=\"`idleMinor`\" pulumi-lang-hcl=\"`idle_minor`\"\u003e`idleMinor`\u003c/span\u003e) and what runs the cluster itself (\u003cspan pulumi-lang-nodejs=\"`sharedMinor`\" pulumi-lang-dotnet=\"`SharedMinor`\" pulumi-lang-go=\"`sharedMinor`\" pulumi-lang-python=\"`shared_minor`\" pulumi-lang-yaml=\"`sharedMinor`\" pulumi-lang-java=\"`sharedMinor`\" pulumi-lang-hcl=\"`shared_minor`\"\u003e`sharedMinor`\u003c/span\u003e: system namespaces, capacity the nodes keep back for Kubernetes, and the control node). Each node's price for your organization, times the hours it ran, is split into a CPU part and a memory part, and each workload takes, of each, the larger of what it requested and what it used. \u003cspan pulumi-lang-nodejs=\"`allocatedMinor`\" pulumi-lang-dotnet=\"`AllocatedMinor`\" pulumi-lang-go=\"`allocatedMinor`\" pulumi-lang-python=\"`allocated_minor`\" pulumi-lang-yaml=\"`allocatedMinor`\" pulumi-lang-java=\"`allocatedMinor`\" pulumi-lang-hcl=\"`allocated_minor`\"\u003e`allocatedMinor`\u003c/span\u003e + \u003cspan pulumi-lang-nodejs=\"`idleMinor`\" pulumi-lang-dotnet=\"`IdleMinor`\" pulumi-lang-go=\"`idleMinor`\" pulumi-lang-python=\"`idle_minor`\" pulumi-lang-yaml=\"`idleMinor`\" pulumi-lang-java=\"`idleMinor`\" pulumi-lang-hcl=\"`idle_minor`\"\u003e`idleMinor`\u003c/span\u003e + \u003cspan pulumi-lang-nodejs=\"`sharedMinor`\" pulumi-lang-dotnet=\"`SharedMinor`\" pulumi-lang-go=\"`sharedMinor`\" pulumi-lang-python=\"`shared_minor`\" pulumi-lang-yaml=\"`sharedMinor`\" pulumi-lang-java=\"`sharedMinor`\" pulumi-lang-hcl=\"`shared_minor`\"\u003e`sharedMinor`\u003c/span\u003e = \u003cspan pulumi-lang-nodejs=\"`totalMinor`\" pulumi-lang-dotnet=\"`TotalMinor`\" pulumi-lang-go=\"`totalMinor`\" pulumi-lang-python=\"`total_minor`\" pulumi-lang-yaml=\"`totalMinor`\" pulumi-lang-java=\"`totalMinor`\" pulumi-lang-hcl=\"`total_minor`\"\u003e`totalMinor`\u003c/span\u003e, and the items add up to \u003cspan pulumi-lang-nodejs=\"`allocatedMinor`\" pulumi-lang-dotnet=\"`AllocatedMinor`\" pulumi-lang-go=\"`allocatedMinor`\" pulumi-lang-python=\"`allocated_minor`\" pulumi-lang-yaml=\"`allocatedMinor`\" pulumi-lang-java=\"`allocatedMinor`\" pulumi-lang-hcl=\"`allocated_minor`\"\u003e`allocatedMinor`\u003c/span\u003e. Amounts are in minor units of currency (kobo, cents), excluding VAT, and are null (priced = false) when the nodes cannot be priced right now; usage figures are still given. Figures come from the cluster's cost collection every five minutes (see\u003cspan pulumi-lang-nodejs=\" pantech.KubernetesCostInsights \" pulumi-lang-dotnet=\" pantech.KubernetesCostInsights \" pulumi-lang-go=\" KubernetesCostInsights \" pulumi-lang-python=\" KubernetesCostInsights \" pulumi-lang-yaml=\" pantech.KubernetesCostInsights \" pulumi-lang-java=\" pantech.KubernetesCostInsights \" pulumi-lang-hcl=\" pantechdynamics_kubernetes_cost_insights \"\u003e pantech.KubernetesCostInsights \u003c/span\u003eand state). The result changes as the cluster runs, so read it for reports and outputs, not to drive other resources. Needs kubernetes:ReadCosts.\n\n",
+            "inputs": {
+                "description": "A collection of arguments for invoking getKubernetesClusterCosts.\n",
+                "properties": {
+                    "clusterId": {
+                        "type": "string",
+                        "description": "Id of the cluster, starting with k8s_.\n"
+                    },
+                    "from": {
+                        "type": "string",
+                        "description": "The first day of the window, as YYYY-MM-DD (UTC). Defaults to 30 days before to. The window is at most 92 days; usage is kept 90 days.\n"
+                    },
+                    "groupBy": {
+                        "type": "string",
+                        "description": "\"namespace\" (the default) or \"workload\" (each Deployment, StatefulSet, DaemonSet, CronJob and so on, with its namespace and kind).\n"
+                    },
+                    "to": {
+                        "type": "string",
+                        "description": "The day after the window, as YYYY-MM-DD (UTC): to is not included. Defaults to tomorrow, so today counts.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "clusterId"
+                ]
+            },
+            "outputs": {
+                "description": "A collection of values returned by getKubernetesClusterCosts.\n",
+                "properties": {
+                    "allocatedMinor": {
+                        "type": "integer",
+                        "description": "The part your workloads took.\n"
+                    },
+                    "clusterId": {
+                        "type": "string",
+                        "description": "Id of the cluster, starting with k8s_.\n"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "description": "The currency of the amounts, such as NGN or USD, or null when they are not priced.\n"
+                    },
+                    "daily": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/pantech:index/getKubernetesClusterCostsDaily:getKubernetesClusterCostsDaily"
+                        },
+                        "description": "Each day of the window.\n"
+                    },
+                    "forecast": {
+                        "$ref": "#/types/pantech:index/getKubernetesClusterCostsForecast:getKubernetesClusterCostsForecast",
+                        "description": "This month so far plus the mean of the last complete days (up to seven) for each day left, or null before a first complete day or when the amounts are not priced.\n"
+                    },
+                    "from": {
+                        "type": "string",
+                        "description": "The first day of the window, as YYYY-MM-DD (UTC). Defaults to 30 days before to. The window is at most 92 days; usage is kept 90 days.\n"
+                    },
+                    "groupBy": {
+                        "type": "string",
+                        "description": "\"namespace\" (the default) or \"workload\" (each Deployment, StatefulSet, DaemonSet, CronJob and so on, with its namespace and kind).\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "\"\\n\\n/\\n\\n/\\n\\n/\\n\\n\".\n"
+                    },
+                    "idleMinor": {
+                        "type": "integer",
+                        "description": "Capacity nobody used.\n"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/pantech:index/getKubernetesClusterCostsItem:getKubernetesClusterCostsItem"
+                        },
+                        "description": "Each namespace's or workload's share, as \u003cspan pulumi-lang-nodejs=\"`groupBy`\" pulumi-lang-dotnet=\"`GroupBy`\" pulumi-lang-go=\"`groupBy`\" pulumi-lang-python=\"`group_by`\" pulumi-lang-yaml=\"`groupBy`\" pulumi-lang-java=\"`groupBy`\" pulumi-lang-hcl=\"`group_by`\"\u003e`groupBy`\u003c/span\u003e says.\n"
+                    },
+                    "observedNodeHours": {
+                        "type": "number",
+                        "description": "How many node-hours were measured in the window.\n"
+                    },
+                    "priced": {
+                        "type": "boolean",
+                        "description": "Whether the amounts are priced. When false, every amount is null.\n"
+                    },
+                    "sharedMinor": {
+                        "type": "integer",
+                        "description": "What runs the cluster itself.\n"
+                    },
+                    "state": {
+                        "type": "string",
+                        "description": "How collection is going: \"collecting\", \"waiting\", \"off\", \"paused\", \"excluded\", \"not_running\", \"unreachable\" or \"usage_unavailable\".\n"
+                    },
+                    "to": {
+                        "type": "string",
+                        "description": "The day after the window, as YYYY-MM-DD (UTC): to is not included. Defaults to tomorrow, so today counts.\n"
+                    },
+                    "totalMinor": {
+                        "type": "integer",
+                        "description": "What the cluster's nodes cost over the window.\n"
+                    },
+                    "usageAvailable": {
+                        "type": "boolean",
+                        "description": "Whether what workloads actually use is measured, not only what they request (it needs the metrics-server add-on).\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "allocatedMinor",
+                    "clusterId",
+                    "currency",
+                    "daily",
+                    "forecast",
+                    "from",
+                    "groupBy",
+                    "id",
+                    "idleMinor",
+                    "items",
+                    "observedNodeHours",
+                    "priced",
+                    "sharedMinor",
+                    "state",
+                    "to",
+                    "totalMinor",
+                    "usageAvailable"
                 ]
             }
         },

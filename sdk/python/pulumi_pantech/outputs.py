@@ -18,6 +18,7 @@ from . import outputs
 __all__ = [
     'AccessPolicyStatement',
     'AccessPolicyStatementConditions',
+    'AlertRuleChannels',
     'BucketCorsRule',
     'BucketDefaultObjectLock',
     'BucketLifecycleRule',
@@ -107,6 +108,9 @@ __all__ = [
     'GetInstanceSizingSuggestionPlanResult',
     'GetInstanceSizingUsageResult',
     'GetKubernetesClusterAutoscalingResult',
+    'GetKubernetesClusterCostsDailyResult',
+    'GetKubernetesClusterCostsForecastResult',
+    'GetKubernetesClusterCostsItemResult',
     'GetKubernetesClusterNodeResult',
     'GetKubernetesVersionsVersionResult',
     'GetPlansPlanResult',
@@ -239,6 +243,78 @@ class AccessPolicyStatementConditions(dict):
         The request must come from one of these 1 to 20 IPv4 or IPv6 CIDR blocks (a single address is its /32 or /128).
         """
         return pulumi.get(self, "source_ips")
+
+
+@pulumi.output_type
+class AlertRuleChannels(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "emailRecipients":
+            suggest = "email_recipients"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleChannels. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleChannels.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleChannels.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 email: Optional[_builtins.bool] = None,
+                 email_recipients: Optional[Sequence[_builtins.str]] = None,
+                 inbox: Optional[_builtins.bool] = None,
+                 webhook: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool email: Email the alert: to `email_recipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+        :param Sequence[_builtins.str] email_recipients: User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+        :param _builtins.bool inbox: Write an in-app notice for the same people. Defaults to false inside channels.
+        :param _builtins.bool webhook: Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+        """
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+        if email_recipients is not None:
+            pulumi.set(__self__, "email_recipients", email_recipients)
+        if inbox is not None:
+            pulumi.set(__self__, "inbox", inbox)
+        if webhook is not None:
+            pulumi.set(__self__, "webhook", webhook)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> Optional[_builtins.bool]:
+        """
+        Email the alert: to `email_recipients`, or to the active owners and admins when it is empty. Only members with a verified address are emailed. Defaults to false inside channels.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter(name="emailRecipients")
+    def email_recipients(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        User ids (usr_...) of the members to email and notify, at most 20, all active members of the organization. Empty means the owners and admins.
+        """
+        return pulumi.get(self, "email_recipients")
+
+    @_builtins.property
+    @pulumi.getter
+    def inbox(self) -> Optional[_builtins.bool]:
+        """
+        Write an in-app notice for the same people. Defaults to false inside channels.
+        """
+        return pulumi.get(self, "inbox")
+
+    @_builtins.property
+    @pulumi.getter
+    def webhook(self) -> Optional[_builtins.bool]:
+        """
+        Send the alert.fired event to your webhooks that subscribe to it (pantech.Webhook). Defaults to false inside channels.
+        """
+        return pulumi.get(self, "webhook")
 
 
 @pulumi.output_type
@@ -5931,6 +6007,258 @@ class GetKubernetesClusterAutoscalingResult(dict):
         Fewest workers, or 0 when autoscaling is off.
         """
         return pulumi.get(self, "min_workers")
+
+
+@pulumi.output_type
+class GetKubernetesClusterCostsDailyResult(dict):
+    def __init__(__self__, *,
+                 allocated_minor: _builtins.int,
+                 date: _builtins.str,
+                 idle_minor: _builtins.int,
+                 shared_minor: _builtins.int,
+                 total_minor: _builtins.int):
+        """
+        :param _builtins.int allocated_minor: The part your workloads took.
+        :param _builtins.str date: The day, YYYY-MM-DD.
+        :param _builtins.int idle_minor: Capacity nobody used.
+        :param _builtins.int shared_minor: What runs the cluster itself.
+        :param _builtins.int total_minor: What the nodes cost that day.
+        """
+        pulumi.set(__self__, "allocated_minor", allocated_minor)
+        pulumi.set(__self__, "date", date)
+        pulumi.set(__self__, "idle_minor", idle_minor)
+        pulumi.set(__self__, "shared_minor", shared_minor)
+        pulumi.set(__self__, "total_minor", total_minor)
+
+    @_builtins.property
+    @pulumi.getter(name="allocatedMinor")
+    def allocated_minor(self) -> _builtins.int:
+        """
+        The part your workloads took.
+        """
+        return pulumi.get(self, "allocated_minor")
+
+    @_builtins.property
+    @pulumi.getter
+    def date(self) -> _builtins.str:
+        """
+        The day, YYYY-MM-DD.
+        """
+        return pulumi.get(self, "date")
+
+    @_builtins.property
+    @pulumi.getter(name="idleMinor")
+    def idle_minor(self) -> _builtins.int:
+        """
+        Capacity nobody used.
+        """
+        return pulumi.get(self, "idle_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedMinor")
+    def shared_minor(self) -> _builtins.int:
+        """
+        What runs the cluster itself.
+        """
+        return pulumi.get(self, "shared_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="totalMinor")
+    def total_minor(self) -> _builtins.int:
+        """
+        What the nodes cost that day.
+        """
+        return pulumi.get(self, "total_minor")
+
+
+@pulumi.output_type
+class GetKubernetesClusterCostsForecastResult(dict):
+    def __init__(__self__, *,
+                 basis_days: _builtins.int,
+                 month: _builtins.str,
+                 month_to_date_minor: _builtins.int,
+                 projected_month_minor: _builtins.int):
+        """
+        :param _builtins.int basis_days: How many complete days the projection is based on.
+        :param _builtins.str month: The month, YYYY-MM.
+        :param _builtins.int month_to_date_minor: What the month has cost so far.
+        :param _builtins.int projected_month_minor: What the whole month is likely to cost.
+        """
+        pulumi.set(__self__, "basis_days", basis_days)
+        pulumi.set(__self__, "month", month)
+        pulumi.set(__self__, "month_to_date_minor", month_to_date_minor)
+        pulumi.set(__self__, "projected_month_minor", projected_month_minor)
+
+    @_builtins.property
+    @pulumi.getter(name="basisDays")
+    def basis_days(self) -> _builtins.int:
+        """
+        How many complete days the projection is based on.
+        """
+        return pulumi.get(self, "basis_days")
+
+    @_builtins.property
+    @pulumi.getter
+    def month(self) -> _builtins.str:
+        """
+        The month, YYYY-MM.
+        """
+        return pulumi.get(self, "month")
+
+    @_builtins.property
+    @pulumi.getter(name="monthToDateMinor")
+    def month_to_date_minor(self) -> _builtins.int:
+        """
+        What the month has cost so far.
+        """
+        return pulumi.get(self, "month_to_date_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="projectedMonthMinor")
+    def projected_month_minor(self) -> _builtins.int:
+        """
+        What the whole month is likely to cost.
+        """
+        return pulumi.get(self, "projected_month_minor")
+
+
+@pulumi.output_type
+class GetKubernetesClusterCostsItemResult(dict):
+    def __init__(__self__, *,
+                 cost_minor: _builtins.int,
+                 cpu_cost_minor: _builtins.int,
+                 cpu_request_core_hours: _builtins.float,
+                 cpu_used_core_hours: _builtins.float,
+                 kind: _builtins.str,
+                 memory_cost_minor: _builtins.int,
+                 memory_request_gib_hours: _builtins.float,
+                 memory_used_gib_hours: _builtins.float,
+                 namespace: _builtins.str,
+                 oom_kills: _builtins.int,
+                 restarts: _builtins.int,
+                 workload: _builtins.str):
+        """
+        :param _builtins.int cost_minor: Its cost.
+        :param _builtins.int cpu_cost_minor: The CPU part of its cost.
+        :param _builtins.float cpu_request_core_hours: CPU it requested, in core-hours.
+        :param _builtins.float cpu_used_core_hours: CPU it used, in core-hours.
+        :param _builtins.str kind: The workload's kind, such as Deployment, when grouped by workload.
+        :param _builtins.int memory_cost_minor: The memory part of its cost.
+        :param _builtins.float memory_request_gib_hours: Memory it requested, in GiB-hours.
+        :param _builtins.float memory_used_gib_hours: Memory it used, in GiB-hours.
+        :param _builtins.str namespace: The namespace.
+        :param _builtins.int oom_kills: The most containers seen ended by running out of memory at once.
+        :param _builtins.int restarts: The most container restarts seen at once.
+        :param _builtins.str workload: The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+        """
+        pulumi.set(__self__, "cost_minor", cost_minor)
+        pulumi.set(__self__, "cpu_cost_minor", cpu_cost_minor)
+        pulumi.set(__self__, "cpu_request_core_hours", cpu_request_core_hours)
+        pulumi.set(__self__, "cpu_used_core_hours", cpu_used_core_hours)
+        pulumi.set(__self__, "kind", kind)
+        pulumi.set(__self__, "memory_cost_minor", memory_cost_minor)
+        pulumi.set(__self__, "memory_request_gib_hours", memory_request_gib_hours)
+        pulumi.set(__self__, "memory_used_gib_hours", memory_used_gib_hours)
+        pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "oom_kills", oom_kills)
+        pulumi.set(__self__, "restarts", restarts)
+        pulumi.set(__self__, "workload", workload)
+
+    @_builtins.property
+    @pulumi.getter(name="costMinor")
+    def cost_minor(self) -> _builtins.int:
+        """
+        Its cost.
+        """
+        return pulumi.get(self, "cost_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuCostMinor")
+    def cpu_cost_minor(self) -> _builtins.int:
+        """
+        The CPU part of its cost.
+        """
+        return pulumi.get(self, "cpu_cost_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuRequestCoreHours")
+    def cpu_request_core_hours(self) -> _builtins.float:
+        """
+        CPU it requested, in core-hours.
+        """
+        return pulumi.get(self, "cpu_request_core_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuUsedCoreHours")
+    def cpu_used_core_hours(self) -> _builtins.float:
+        """
+        CPU it used, in core-hours.
+        """
+        return pulumi.get(self, "cpu_used_core_hours")
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> _builtins.str:
+        """
+        The workload's kind, such as Deployment, when grouped by workload.
+        """
+        return pulumi.get(self, "kind")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryCostMinor")
+    def memory_cost_minor(self) -> _builtins.int:
+        """
+        The memory part of its cost.
+        """
+        return pulumi.get(self, "memory_cost_minor")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryRequestGibHours")
+    def memory_request_gib_hours(self) -> _builtins.float:
+        """
+        Memory it requested, in GiB-hours.
+        """
+        return pulumi.get(self, "memory_request_gib_hours")
+
+    @_builtins.property
+    @pulumi.getter(name="memoryUsedGibHours")
+    def memory_used_gib_hours(self) -> _builtins.float:
+        """
+        Memory it used, in GiB-hours.
+        """
+        return pulumi.get(self, "memory_used_gib_hours")
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> _builtins.str:
+        """
+        The namespace.
+        """
+        return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="oomKills")
+    def oom_kills(self) -> _builtins.int:
+        """
+        The most containers seen ended by running out of memory at once.
+        """
+        return pulumi.get(self, "oom_kills")
+
+    @_builtins.property
+    @pulumi.getter
+    def restarts(self) -> _builtins.int:
+        """
+        The most container restarts seen at once.
+        """
+        return pulumi.get(self, "restarts")
+
+    @_builtins.property
+    @pulumi.getter
+    def workload(self) -> _builtins.str:
+        """
+        The workload, when grouped by workload. (pods) counts pods nothing owns, (jobs) Jobs no CronJob made, and (other) the rest of a namespace past 2,000 workloads.
+        """
+        return pulumi.get(self, "workload")
 
 
 @pulumi.output_type

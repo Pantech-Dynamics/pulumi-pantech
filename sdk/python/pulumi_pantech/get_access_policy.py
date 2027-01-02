@@ -138,7 +138,7 @@ def get_access_policy(id: Optional[_builtins.str] = None,
                       name: Optional[_builtins.str] = None,
                       opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAccessPolicyResult:
     """
-    Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, pol_pantech_tunnel_manager (tunnels, their domains and credentials), pol_pantech_registry_admin (the container registry), pol_pantech_webhook_manager (webhooks) or pol_pantech_deny_delete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
+    Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, pol_pantech_tunnel_manager (tunnels, their domains and credentials), pol_pantech_registry_admin (the container registry), pol_pantech_webhook_manager (webhooks), pol_pantech_alerts_manager (Monitoring and alerts rules) or pol_pantech_deny_delete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
 
     ## Example Usage
 
@@ -173,7 +173,7 @@ def get_access_policy_output(id: pulumi.Input[Optional[_builtins.str]] = None,
                              name: pulumi.Input[Optional[_builtins.str]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccessPolicyResult]:
     """
-    Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, pol_pantech_tunnel_manager (tunnels, their domains and credentials), pol_pantech_registry_admin (the container registry), pol_pantech_webhook_manager (webhooks) or pol_pantech_deny_delete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
+    Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, pol_pantech_tunnel_manager (tunnels, their domains and credentials), pol_pantech_registry_admin (the container registry), pol_pantech_webhook_manager (webhooks), pol_pantech_alerts_manager (Monitoring and alerts rules) or pol_pantech_deny_delete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
 
     ## Example Usage
 

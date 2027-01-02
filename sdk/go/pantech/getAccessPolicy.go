@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, polPantechTunnelManager (tunnels, their domains and credentials), polPantechRegistryAdmin (the container registry), polPantechWebhookManager (webhooks) or polPantechDenyDelete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
+// Looks up one access policy by id or name: one of your organization's, or a Pantech-managed one such as pol_pantech_developer, pol_pantech_read_only, polPantechTunnelManager (tunnels, their domains and credentials), polPantechRegistryAdmin (the container registry), polPantechWebhookManager (webhooks), polPantechAlertsManager (Monitoring and alerts rules) or polPantechDenyDelete (denies every destructive action), for example to attach it with AccessPolicyAttachment or to reuse its statements.
 //
 // ## Example Usage
 //
