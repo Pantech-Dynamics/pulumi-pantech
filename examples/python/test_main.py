@@ -45,11 +45,16 @@ class ExampleTest(unittest.TestCase):
         def check(args):
             user_data = args[0]
             self.assertTrue(user_data.startswith("#cloud-config"))
-            self.assertEqual(len(CREATED), 12, CREATED)
+            self.assertEqual(len(CREATED), 13, CREATED)
 
         # Wait for the resources declared last, so every resource is registered.
         return pulumi.Output.all(
-            program.web.user_data, program.shop.urn, program.cache.urn, program.golden.urn, program.from_image.urn
+            program.web.user_data,
+            program.shop.urn,
+            program.cache.urn,
+            program.golden.urn,
+            program.from_image.urn,
+            program.server_burst.urn,
         ).apply(check)
 
 

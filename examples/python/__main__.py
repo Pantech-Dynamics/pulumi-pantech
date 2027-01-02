@@ -108,6 +108,18 @@ shop = pantech.LoadBalancer(
     rate_limits=[pantech.LoadBalancerRateLimitArgs(path_prefix="/login", requests=10, window_seconds=60)],
 )
 
+# 6. Monitoring and alerts (Pantech Pro): hear about many servers created. --
+
+# Needs Pantech Pro; remove it if your organization does not have it. Each
+# type is one rule per organization. Parameters left out keep their defaults.
+server_burst = pantech.AlertRule(
+    "servers",
+    type="vm_burst",
+    parameters={"count": 10},
+    channels=pantech.AlertRuleChannelsArgs(email=True, inbox=True, webhook=True),
+    cooldown_minutes=120,
+)
+
 pulumi.export("web_ip", web.public_ipv4)
 pulumi.export("image_id", golden.id)
 pulumi.export("cache_uri", cache.connection_uri)
@@ -115,3 +127,4 @@ pulumi.export("tunnel_url", tunnel.url)
 pulumi.export("tunnel_run_command", tunnel.run_command)
 pulumi.export("tunnel_login_code", laptop.enrollment_code)  # a secret
 pulumi.export("shop_address", shop.public_ip_address)
+pulumi.export("server_burst_rule", server_burst.effective_parameters)

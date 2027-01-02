@@ -117,6 +117,21 @@ const shop = new pantech.LoadBalancer("shop", {
     rateLimits: [{ pathPrefix: "/login", requests: 10, windowSeconds: 60 }],
 });
 
+// ---------------------------------------------------------------------------
+// 6. Monitoring and alerts (Pantech Pro): hear about many servers created.
+// ---------------------------------------------------------------------------
+
+// Needs Pantech Pro; remove it if your organization does not have it. Each
+// type is one rule per organization: import an existing one with
+// `pulumi import pantech:index/alertRule:AlertRule servers vm_burst`.
+// Parameters left out keep their defaults (windowMinutes is 10 here).
+const serverBurst = new pantech.AlertRule("servers", {
+    type: "vm_burst",
+    parameters: { count: 10 },
+    channels: { email: true, inbox: true, webhook: true },
+    cooldownMinutes: 120,
+});
+
 export const webIp = web.publicIpv4;
 export const imageId = golden.id;
 export const cacheUri = cache.connectionUri;
@@ -124,3 +139,4 @@ export const tunnelUrl = tunnel.url;
 export const tunnelRunCommand = tunnel.runCommand;
 export const tunnelLoginCode = laptop.enrollmentCode; // a secret: pulumi stack output --show-secrets
 export const shopAddress = shop.publicIpAddress;
+export const serverBurstRule = serverBurst.effectiveParameters;

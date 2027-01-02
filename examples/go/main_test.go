@@ -32,7 +32,7 @@ func TestProgram(t *testing.T) {
 	if err != nil {
 		t.Fatalf("program: %v", err)
 	}
-	if len(m.created) != 12 {
-		t.Errorf("created %d resources, want 12: %v", len(m.created), m.created)
+	if len(m.created) != 13 {
+		t.Errorf("created %d resources, want 13: %v", len(m.created), m.created)
 	}
 }
