@@ -155,6 +155,11 @@ export const getAccessPolicyDocument: typeof import("./getAccessPolicyDocument")
 export const getAccessPolicyDocumentOutput: typeof import("./getAccessPolicyDocument").getAccessPolicyDocumentOutput = null as any;
 utilities.lazyLoad(exports, ["getAccessPolicyDocument","getAccessPolicyDocumentOutput"], () => require("./getAccessPolicyDocument"));
 
+export { GetAlertTypesResult } from "./getAlertTypes";
+export const getAlertTypes: typeof import("./getAlertTypes").getAlertTypes = null as any;
+export const getAlertTypesOutput: typeof import("./getAlertTypes").getAlertTypesOutput = null as any;
+utilities.lazyLoad(exports, ["getAlertTypes","getAlertTypesOutput"], () => require("./getAlertTypes"));
+
 export { GetAppsArgs, GetAppsResult, GetAppsOutputArgs } from "./getApps";
 export const getApps: typeof import("./getApps").getApps = null as any;
 export const getAppsOutput: typeof import("./getApps").getAppsOutput = null as any;

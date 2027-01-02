@@ -36,6 +36,7 @@ from .function_schedule import *
 from .function_secret import *
 from .get_access_policy import *
 from .get_access_policy_document import *
+from .get_alert_types import *
 from .get_apps import *
 from .get_bucket import *
 from .get_certificate import *

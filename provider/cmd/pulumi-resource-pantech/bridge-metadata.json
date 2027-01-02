@@ -491,6 +491,21 @@
                     }
                 }
             },
+            "pantechdynamics_alert_types": {
+                "current": "pantech:index/getAlertTypes:getAlertTypes",
+                "fields": {
+                    "alert_types": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "parameters": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "pantechdynamics_apps": {
                 "current": "pantech:index/getApps:getApps",
                 "fields": {

@@ -10873,6 +10873,281 @@ func (o GetAccessPolicyStatementConditionsOutput) SourceIps() pulumi.StringArray
 	return o.ApplyT(func(v GetAccessPolicyStatementConditions) []string { return v.SourceIps }).(pulumi.StringArrayOutput)
 }
 
+type GetAlertTypesAlertType struct {
+	// How often it is checked: "minute" or "hour".
+	Cadence string `pulumi:"cadence"`
+	// What it watches.
+	Description string `pulumi:"description"`
+	// Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+	Parameters []GetAlertTypesAlertTypeParameter `pulumi:"parameters"`
+	// How serious its alerts are: "info", "warning" or "critical".
+	Severity string `pulumi:"severity"`
+	// Its title, such as "Many servers created".
+	Title string `pulumi:"title"`
+	// The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+	Type string `pulumi:"type"`
+}
+
+// GetAlertTypesAlertTypeInput is an input type that accepts GetAlertTypesAlertTypeArgs and GetAlertTypesAlertTypeOutput values.
+// You can construct a concrete instance of `GetAlertTypesAlertTypeInput` via:
+//
+//	GetAlertTypesAlertTypeArgs{...}
+type GetAlertTypesAlertTypeInput interface {
+	pulumi.Input
+
+	ToGetAlertTypesAlertTypeOutput() GetAlertTypesAlertTypeOutput
+	ToGetAlertTypesAlertTypeOutputWithContext(context.Context) GetAlertTypesAlertTypeOutput
+}
+
+type GetAlertTypesAlertTypeArgs struct {
+	// How often it is checked: "minute" or "hour".
+	Cadence pulumi.StringInput `pulumi:"cadence"`
+	// What it watches.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+	Parameters GetAlertTypesAlertTypeParameterArrayInput `pulumi:"parameters"`
+	// How serious its alerts are: "info", "warning" or "critical".
+	Severity pulumi.StringInput `pulumi:"severity"`
+	// Its title, such as "Many servers created".
+	Title pulumi.StringInput `pulumi:"title"`
+	// The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetAlertTypesAlertTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertTypesAlertType)(nil)).Elem()
+}
+
+func (i GetAlertTypesAlertTypeArgs) ToGetAlertTypesAlertTypeOutput() GetAlertTypesAlertTypeOutput {
+	return i.ToGetAlertTypesAlertTypeOutputWithContext(context.Background())
+}
+
+func (i GetAlertTypesAlertTypeArgs) ToGetAlertTypesAlertTypeOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertTypesAlertTypeOutput)
+}
+
+// GetAlertTypesAlertTypeArrayInput is an input type that accepts GetAlertTypesAlertTypeArray and GetAlertTypesAlertTypeArrayOutput values.
+// You can construct a concrete instance of `GetAlertTypesAlertTypeArrayInput` via:
+//
+//	GetAlertTypesAlertTypeArray{ GetAlertTypesAlertTypeArgs{...} }
+type GetAlertTypesAlertTypeArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertTypesAlertTypeArrayOutput() GetAlertTypesAlertTypeArrayOutput
+	ToGetAlertTypesAlertTypeArrayOutputWithContext(context.Context) GetAlertTypesAlertTypeArrayOutput
+}
+
+type GetAlertTypesAlertTypeArray []GetAlertTypesAlertTypeInput
+
+func (GetAlertTypesAlertTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertTypesAlertType)(nil)).Elem()
+}
+
+func (i GetAlertTypesAlertTypeArray) ToGetAlertTypesAlertTypeArrayOutput() GetAlertTypesAlertTypeArrayOutput {
+	return i.ToGetAlertTypesAlertTypeArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertTypesAlertTypeArray) ToGetAlertTypesAlertTypeArrayOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertTypesAlertTypeArrayOutput)
+}
+
+type GetAlertTypesAlertTypeOutput struct{ *pulumi.OutputState }
+
+func (GetAlertTypesAlertTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertTypesAlertType)(nil)).Elem()
+}
+
+func (o GetAlertTypesAlertTypeOutput) ToGetAlertTypesAlertTypeOutput() GetAlertTypesAlertTypeOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeOutput) ToGetAlertTypesAlertTypeOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeOutput {
+	return o
+}
+
+// How often it is checked: "minute" or "hour".
+func (o GetAlertTypesAlertTypeOutput) Cadence() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) string { return v.Cadence }).(pulumi.StringOutput)
+}
+
+// What it watches.
+func (o GetAlertTypesAlertTypeOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+func (o GetAlertTypesAlertTypeOutput) Parameters() GetAlertTypesAlertTypeParameterArrayOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) []GetAlertTypesAlertTypeParameter { return v.Parameters }).(GetAlertTypesAlertTypeParameterArrayOutput)
+}
+
+// How serious its alerts are: "info", "warning" or "critical".
+func (o GetAlertTypesAlertTypeOutput) Severity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) string { return v.Severity }).(pulumi.StringOutput)
+}
+
+// Its title, such as "Many servers created".
+func (o GetAlertTypesAlertTypeOutput) Title() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) string { return v.Title }).(pulumi.StringOutput)
+}
+
+// The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+func (o GetAlertTypesAlertTypeOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertType) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetAlertTypesAlertTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertTypesAlertTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertTypesAlertType)(nil)).Elem()
+}
+
+func (o GetAlertTypesAlertTypeArrayOutput) ToGetAlertTypesAlertTypeArrayOutput() GetAlertTypesAlertTypeArrayOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeArrayOutput) ToGetAlertTypesAlertTypeArrayOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeArrayOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeArrayOutput) Index(i pulumi.IntInput) GetAlertTypesAlertTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertTypesAlertType {
+		return vs[0].([]GetAlertTypesAlertType)[vs[1].(int)]
+	}).(GetAlertTypesAlertTypeOutput)
+}
+
+type GetAlertTypesAlertTypeParameter struct {
+	// Its value when the rule leaves it out.
+	Default int `pulumi:"default"`
+	// What it sets.
+	Description string `pulumi:"description"`
+	// The largest value accepted.
+	Max int `pulumi:"max"`
+	// The smallest value accepted.
+	Min int `pulumi:"min"`
+	// The parameter's name.
+	Name string `pulumi:"name"`
+}
+
+// GetAlertTypesAlertTypeParameterInput is an input type that accepts GetAlertTypesAlertTypeParameterArgs and GetAlertTypesAlertTypeParameterOutput values.
+// You can construct a concrete instance of `GetAlertTypesAlertTypeParameterInput` via:
+//
+//	GetAlertTypesAlertTypeParameterArgs{...}
+type GetAlertTypesAlertTypeParameterInput interface {
+	pulumi.Input
+
+	ToGetAlertTypesAlertTypeParameterOutput() GetAlertTypesAlertTypeParameterOutput
+	ToGetAlertTypesAlertTypeParameterOutputWithContext(context.Context) GetAlertTypesAlertTypeParameterOutput
+}
+
+type GetAlertTypesAlertTypeParameterArgs struct {
+	// Its value when the rule leaves it out.
+	Default pulumi.IntInput `pulumi:"default"`
+	// What it sets.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The largest value accepted.
+	Max pulumi.IntInput `pulumi:"max"`
+	// The smallest value accepted.
+	Min pulumi.IntInput `pulumi:"min"`
+	// The parameter's name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetAlertTypesAlertTypeParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertTypesAlertTypeParameter)(nil)).Elem()
+}
+
+func (i GetAlertTypesAlertTypeParameterArgs) ToGetAlertTypesAlertTypeParameterOutput() GetAlertTypesAlertTypeParameterOutput {
+	return i.ToGetAlertTypesAlertTypeParameterOutputWithContext(context.Background())
+}
+
+func (i GetAlertTypesAlertTypeParameterArgs) ToGetAlertTypesAlertTypeParameterOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertTypesAlertTypeParameterOutput)
+}
+
+// GetAlertTypesAlertTypeParameterArrayInput is an input type that accepts GetAlertTypesAlertTypeParameterArray and GetAlertTypesAlertTypeParameterArrayOutput values.
+// You can construct a concrete instance of `GetAlertTypesAlertTypeParameterArrayInput` via:
+//
+//	GetAlertTypesAlertTypeParameterArray{ GetAlertTypesAlertTypeParameterArgs{...} }
+type GetAlertTypesAlertTypeParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertTypesAlertTypeParameterArrayOutput() GetAlertTypesAlertTypeParameterArrayOutput
+	ToGetAlertTypesAlertTypeParameterArrayOutputWithContext(context.Context) GetAlertTypesAlertTypeParameterArrayOutput
+}
+
+type GetAlertTypesAlertTypeParameterArray []GetAlertTypesAlertTypeParameterInput
+
+func (GetAlertTypesAlertTypeParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertTypesAlertTypeParameter)(nil)).Elem()
+}
+
+func (i GetAlertTypesAlertTypeParameterArray) ToGetAlertTypesAlertTypeParameterArrayOutput() GetAlertTypesAlertTypeParameterArrayOutput {
+	return i.ToGetAlertTypesAlertTypeParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertTypesAlertTypeParameterArray) ToGetAlertTypesAlertTypeParameterArrayOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertTypesAlertTypeParameterArrayOutput)
+}
+
+type GetAlertTypesAlertTypeParameterOutput struct{ *pulumi.OutputState }
+
+func (GetAlertTypesAlertTypeParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertTypesAlertTypeParameter)(nil)).Elem()
+}
+
+func (o GetAlertTypesAlertTypeParameterOutput) ToGetAlertTypesAlertTypeParameterOutput() GetAlertTypesAlertTypeParameterOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeParameterOutput) ToGetAlertTypesAlertTypeParameterOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeParameterOutput {
+	return o
+}
+
+// Its value when the rule leaves it out.
+func (o GetAlertTypesAlertTypeParameterOutput) Default() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertTypeParameter) int { return v.Default }).(pulumi.IntOutput)
+}
+
+// What it sets.
+func (o GetAlertTypesAlertTypeParameterOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertTypeParameter) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The largest value accepted.
+func (o GetAlertTypesAlertTypeParameterOutput) Max() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertTypeParameter) int { return v.Max }).(pulumi.IntOutput)
+}
+
+// The smallest value accepted.
+func (o GetAlertTypesAlertTypeParameterOutput) Min() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertTypeParameter) int { return v.Min }).(pulumi.IntOutput)
+}
+
+// The parameter's name.
+func (o GetAlertTypesAlertTypeParameterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAlertTypesAlertTypeParameter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetAlertTypesAlertTypeParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertTypesAlertTypeParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertTypesAlertTypeParameter)(nil)).Elem()
+}
+
+func (o GetAlertTypesAlertTypeParameterArrayOutput) ToGetAlertTypesAlertTypeParameterArrayOutput() GetAlertTypesAlertTypeParameterArrayOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeParameterArrayOutput) ToGetAlertTypesAlertTypeParameterArrayOutputWithContext(ctx context.Context) GetAlertTypesAlertTypeParameterArrayOutput {
+	return o
+}
+
+func (o GetAlertTypesAlertTypeParameterArrayOutput) Index(i pulumi.IntInput) GetAlertTypesAlertTypeParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertTypesAlertTypeParameter {
+		return vs[0].([]GetAlertTypesAlertTypeParameter)[vs[1].(int)]
+	}).(GetAlertTypesAlertTypeParameterOutput)
+}
+
 type GetAppsApp struct {
 	// Whether `appSettings`.admin_email is required.
 	AdminEmailRequired bool `pulumi:"adminEmailRequired"`
@@ -17459,6 +17734,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessPolicyStatementInput)(nil)).Elem(), GetAccessPolicyStatementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessPolicyStatementArrayInput)(nil)).Elem(), GetAccessPolicyStatementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccessPolicyStatementConditionsInput)(nil)).Elem(), GetAccessPolicyStatementConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertTypesAlertTypeInput)(nil)).Elem(), GetAlertTypesAlertTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertTypesAlertTypeArrayInput)(nil)).Elem(), GetAlertTypesAlertTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertTypesAlertTypeParameterInput)(nil)).Elem(), GetAlertTypesAlertTypeParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertTypesAlertTypeParameterArrayInput)(nil)).Elem(), GetAlertTypesAlertTypeParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsAppInput)(nil)).Elem(), GetAppsAppArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsAppArrayInput)(nil)).Elem(), GetAppsAppArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppsAppPortInput)(nil)).Elem(), GetAppsAppPortArgs{})
@@ -17673,6 +17952,10 @@ func init() {
 	pulumi.RegisterOutputType(GetAccessPolicyStatementOutput{})
 	pulumi.RegisterOutputType(GetAccessPolicyStatementArrayOutput{})
 	pulumi.RegisterOutputType(GetAccessPolicyStatementConditionsOutput{})
+	pulumi.RegisterOutputType(GetAlertTypesAlertTypeOutput{})
+	pulumi.RegisterOutputType(GetAlertTypesAlertTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertTypesAlertTypeParameterOutput{})
+	pulumi.RegisterOutputType(GetAlertTypesAlertTypeParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetAppsAppOutput{})
 	pulumi.RegisterOutputType(GetAppsAppArrayOutput{})
 	pulumi.RegisterOutputType(GetAppsAppPortOutput{})

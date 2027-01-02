@@ -119,7 +119,7 @@ export class AlertRule extends pulumi.CustomResource {
      */
     declare public readonly enabled: pulumi.Output<boolean>;
     /**
-     * The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+     * The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
      */
     declare public readonly parameters: pulumi.Output<{[key: string]: number} | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface AlertRuleState {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+     * The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
      */
     parameters?: pulumi.Input<{[key: string]: pulumi.Input<number>} | undefined>;
     /**
@@ -226,7 +226,7 @@ export interface AlertRuleArgs {
      */
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+     * The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
      */
     parameters?: pulumi.Input<{[key: string]: pulumi.Input<number>} | undefined>;
     /**

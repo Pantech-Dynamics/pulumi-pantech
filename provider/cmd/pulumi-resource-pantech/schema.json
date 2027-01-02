@@ -1752,6 +1752,88 @@
                 }
             }
         },
+        "pantech:index/getAlertTypesAlertType:getAlertTypesAlertType": {
+            "properties": {
+                "cadence": {
+                    "type": "string",
+                    "description": "How often it is checked: \"minute\" or \"hour\".\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What it watches.\n"
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/pantech:index/getAlertTypesAlertTypeParameter:getAlertTypesAlertTypeParameter"
+                    },
+                    "description": "Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.\n"
+                },
+                "severity": {
+                    "type": "string",
+                    "description": "How serious its alerts are: \"info\", \"warning\" or \"critical\".\n"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Its title, such as \"Many servers created\".\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The type, the value of type on pantech.AlertRule, such as 'vm_burst'.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "cadence",
+                "description",
+                "parameters",
+                "severity",
+                "title",
+                "type"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
+        "pantech:index/getAlertTypesAlertTypeParameter:getAlertTypesAlertTypeParameter": {
+            "properties": {
+                "default": {
+                    "type": "integer",
+                    "description": "Its value when the rule leaves it out.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "What it sets.\n"
+                },
+                "max": {
+                    "type": "integer",
+                    "description": "The largest value accepted.\n"
+                },
+                "min": {
+                    "type": "integer",
+                    "description": "The smallest value accepted.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The parameter's name.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "default",
+                "description",
+                "max",
+                "min",
+                "name"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredInputs": []
+                }
+            }
+        },
         "pantech:index/getAppsApp:getAppsApp": {
             "properties": {
                 "adminEmailRequired": {
@@ -4227,7 +4309,7 @@
                     "additionalProperties": {
                         "type": "integer"
                     },
-                    "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                    "description": "The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
                 },
                 "title": {
                     "type": "string",
@@ -4265,7 +4347,7 @@
                     "additionalProperties": {
                         "type": "integer"
                     },
-                    "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                    "description": "The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
                 },
                 "type": {
                     "type": "string",
@@ -4306,7 +4388,7 @@
                         "additionalProperties": {
                             "type": "integer"
                         },
-                        "description": "The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
+                        "description": "The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. \u003cspan pulumi-lang-nodejs=\"`effectiveParameters`\" pulumi-lang-dotnet=\"`EffectiveParameters`\" pulumi-lang-go=\"`effectiveParameters`\" pulumi-lang-python=\"`effective_parameters`\" pulumi-lang-yaml=\"`effectiveParameters`\" pulumi-lang-java=\"`effectiveParameters`\" pulumi-lang-hcl=\"`effective_parameters`\"\u003e`effectiveParameters`\u003c/span\u003e shows every parameter as the rule uses it. Changed in place.\n"
                     },
                     "title": {
                         "type": "string",
@@ -12314,6 +12396,30 @@
                 "required": [
                     "id",
                     "json"
+                ]
+            }
+        },
+        "pantech:index/getAlertTypes:getAlertTypes": {
+            "description": "The alert types of Monitoring and alerts (part of Pantech Pro): what each type of\u003cspan pulumi-lang-nodejs=\" pantech.AlertRule \" pulumi-lang-dotnet=\" pantech.AlertRule \" pulumi-lang-go=\" AlertRule \" pulumi-lang-python=\" AlertRule \" pulumi-lang-yaml=\" pantech.AlertRule \" pulumi-lang-java=\" pantech.AlertRule \" pulumi-lang-hcl=\" pantechdynamics_alert_rule \"\u003e pantech.AlertRule \u003c/span\u003ewatches, how often it is checked, and its parameters with their defaults and ranges. Each type is one rule per organization. Needs alerts:Read, and an organization with Pantech Pro.\n\n",
+            "outputs": {
+                "description": "A collection of values returned by getAlertTypes.\n",
+                "properties": {
+                    "alertTypes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/pantech:index/getAlertTypesAlertType:getAlertTypesAlertType"
+                        },
+                        "description": "The types, in a stable order.\n"
+                    },
+                    "id": {
+                        "type": "string",
+                        "description": "Always 'alert_types'.\n"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "alertTypes",
+                    "id"
                 ]
             }
         },

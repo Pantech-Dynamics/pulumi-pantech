@@ -530,6 +530,56 @@ export interface GetAccessPolicyStatementConditions {
     sourceIps: string[];
 }
 
+export interface GetAlertTypesAlertType {
+    /**
+     * How often it is checked: "minute" or "hour".
+     */
+    cadence: string;
+    /**
+     * What it watches.
+     */
+    description: string;
+    /**
+     * Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+     */
+    parameters: outputs.GetAlertTypesAlertTypeParameter[];
+    /**
+     * How serious its alerts are: "info", "warning" or "critical".
+     */
+    severity: string;
+    /**
+     * Its title, such as "Many servers created".
+     */
+    title: string;
+    /**
+     * The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+     */
+    type: string;
+}
+
+export interface GetAlertTypesAlertTypeParameter {
+    /**
+     * Its value when the rule leaves it out.
+     */
+    default: number;
+    /**
+     * What it sets.
+     */
+    description: string;
+    /**
+     * The largest value accepted.
+     */
+    max: number;
+    /**
+     * The smallest value accepted.
+     */
+    min: number;
+    /**
+     * The parameter's name.
+     */
+    name: string;
+}
+
 export interface GetAppsApp {
     /**
      * Whether `appSettings`.admin_email is required.

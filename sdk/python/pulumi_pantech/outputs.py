@@ -81,6 +81,8 @@ __all__ = [
     'GetAccessPolicyDocumentStatementConditionsResult',
     'GetAccessPolicyStatementResult',
     'GetAccessPolicyStatementConditionsResult',
+    'GetAlertTypesAlertTypeResult',
+    'GetAlertTypesAlertTypeParameterResult',
     'GetAppsAppResult',
     'GetAppsAppPortResult',
     'GetCloudProvidersProviderResult',
@@ -3915,6 +3917,141 @@ class GetAccessPolicyStatementConditionsResult(dict):
         The request must come from one of these 1 to 20 IPv4 or IPv6 CIDR blocks (a single address is its /32 or /128).
         """
         return pulumi.get(self, "source_ips")
+
+
+@pulumi.output_type
+class GetAlertTypesAlertTypeResult(dict):
+    def __init__(__self__, *,
+                 cadence: _builtins.str,
+                 description: _builtins.str,
+                 parameters: Sequence['outputs.GetAlertTypesAlertTypeParameterResult'],
+                 severity: _builtins.str,
+                 title: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str cadence: How often it is checked: "minute" or "hour".
+        :param _builtins.str description: What it watches.
+        :param Sequence['GetAlertTypesAlertTypeParameterArgs'] parameters: Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+        :param _builtins.str severity: How serious its alerts are: "info", "warning" or "critical".
+        :param _builtins.str title: Its title, such as "Many servers created".
+        :param _builtins.str type: The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+        """
+        pulumi.set(__self__, "cadence", cadence)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "parameters", parameters)
+        pulumi.set(__self__, "severity", severity)
+        pulumi.set(__self__, "title", title)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cadence(self) -> _builtins.str:
+        """
+        How often it is checked: "minute" or "hour".
+        """
+        return pulumi.get(self, "cadence")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        What it watches.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> Sequence['outputs.GetAlertTypesAlertTypeParameterResult']:
+        """
+        Its parameters, the keys of parameters on pantech.AlertRule. Empty for a type without any.
+        """
+        return pulumi.get(self, "parameters")
+
+    @_builtins.property
+    @pulumi.getter
+    def severity(self) -> _builtins.str:
+        """
+        How serious its alerts are: "info", "warning" or "critical".
+        """
+        return pulumi.get(self, "severity")
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> _builtins.str:
+        """
+        Its title, such as "Many servers created".
+        """
+        return pulumi.get(self, "title")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The type, the value of type on pantech.AlertRule, such as 'vm_burst'.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetAlertTypesAlertTypeParameterResult(dict):
+    def __init__(__self__, *,
+                 default: _builtins.int,
+                 description: _builtins.str,
+                 max: _builtins.int,
+                 min: _builtins.int,
+                 name: _builtins.str):
+        """
+        :param _builtins.int default: Its value when the rule leaves it out.
+        :param _builtins.str description: What it sets.
+        :param _builtins.int max: The largest value accepted.
+        :param _builtins.int min: The smallest value accepted.
+        :param _builtins.str name: The parameter's name.
+        """
+        pulumi.set(__self__, "default", default)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> _builtins.int:
+        """
+        Its value when the rule leaves it out.
+        """
+        return pulumi.get(self, "default")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        What it sets.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.int:
+        """
+        The largest value accepted.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.int:
+        """
+        The smallest value accepted.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The parameter's name.
+        """
+        return pulumi.get(self, "name")
 
 
 @pulumi.output_type

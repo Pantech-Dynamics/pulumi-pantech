@@ -99,7 +99,7 @@ type AlertRule struct {
 	EffectiveParameters pulumi.IntMapOutput `pulumi:"effectiveParameters"`
 	// Whether the rule is checked. Defaults to true. Changed in place.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
-	// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+	// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 	Parameters pulumi.IntMapOutput `pulumi:"parameters"`
 	// The type's title, such as "Many servers created".
 	Title pulumi.StringOutput `pulumi:"title"`
@@ -150,7 +150,7 @@ type alertRuleState struct {
 	EffectiveParameters map[string]int `pulumi:"effectiveParameters"`
 	// Whether the rule is checked. Defaults to true. Changed in place.
 	Enabled *bool `pulumi:"enabled"`
-	// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+	// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 	Parameters map[string]int `pulumi:"parameters"`
 	// The type's title, such as "Many servers created".
 	Title *string `pulumi:"title"`
@@ -169,7 +169,7 @@ type AlertRuleState struct {
 	EffectiveParameters pulumi.IntMapInput
 	// Whether the rule is checked. Defaults to true. Changed in place.
 	Enabled pulumi.BoolPtrInput
-	// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+	// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 	Parameters pulumi.IntMapInput
 	// The type's title, such as "Many servers created".
 	Title pulumi.StringPtrInput
@@ -194,7 +194,7 @@ type alertRuleArgs struct {
 	CooldownMinutes *int `pulumi:"cooldownMinutes"`
 	// Whether the rule is checked. Defaults to true. Changed in place.
 	Enabled *bool `pulumi:"enabled"`
-	// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+	// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 	Parameters map[string]int `pulumi:"parameters"`
 	// What the rule watches, one of: 'vm_burst' ('count' [5] servers created within 'window_minutes' [10]), 'delete_burst' ('count' [3] servers, databases or volumes deleted within 'window_minutes' [10]), 'spend_spike' (today's spend at 'multiplier_percent' [200] of the 14-day daily average, 0 turns the comparison off, or over 'daily_budget_minor' / 'monthly_budget_minor' [0, none] in minor units of your currency; checked hourly), 'sign_in_new_country', 'failed_sign_ins' ('count' [5] failed sign-ins of one member within 'window_minutes' [15]), 'api_key_new_location' (an API key used from an address it has not used in 'lookback_days' [30]), 'team_change', 'risky_network' (a security group or subnet firewall rule opens SSH or RDP to the whole internet) or 'high_egress' (a server's last hour of outbound traffic at 'multiplier_percent' [500] of its 7-day hourly average and at least 'floor_mb' [1024] megabytes; checked hourly). Parameters and their defaults are in brackets. Changing the type replaces the rule.
 	Type string `pulumi:"type"`
@@ -208,7 +208,7 @@ type AlertRuleArgs struct {
 	CooldownMinutes pulumi.IntPtrInput
 	// Whether the rule is checked. Defaults to true. Changed in place.
 	Enabled pulumi.BoolPtrInput
-	// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+	// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 	Parameters pulumi.IntMapInput
 	// What the rule watches, one of: 'vm_burst' ('count' [5] servers created within 'window_minutes' [10]), 'delete_burst' ('count' [3] servers, databases or volumes deleted within 'window_minutes' [10]), 'spend_spike' (today's spend at 'multiplier_percent' [200] of the 14-day daily average, 0 turns the comparison off, or over 'daily_budget_minor' / 'monthly_budget_minor' [0, none] in minor units of your currency; checked hourly), 'sign_in_new_country', 'failed_sign_ins' ('count' [5] failed sign-ins of one member within 'window_minutes' [15]), 'api_key_new_location' (an API key used from an address it has not used in 'lookback_days' [30]), 'team_change', 'risky_network' (a security group or subnet firewall rule opens SSH or RDP to the whole internet) or 'high_egress' (a server's last hour of outbound traffic at 'multiplier_percent' [500] of its 7-day hourly average and at least 'floor_mb' [1024] megabytes; checked hourly). Parameters and their defaults are in brackets. Changing the type replaces the rule.
 	Type pulumi.StringInput
@@ -326,7 +326,7 @@ func (o AlertRuleOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The type's parameters to set, by name, as whole numbers (see type for each type's parameters and defaults; the API checks each one's range). A parameter left out takes its default when the rule is created. The API merges a change onto the rule's parameters, so removing a parameter from this map later keeps its current value: set it to the value you want instead. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
+// The type's parameters to set, by name, as whole numbers (see type, or the pantech.getAlertTypes data source, for each type's parameters, defaults and ranges, which are checked at plan time). A parameter left out takes its default; removing one from this map later puts it back to its default. `effectiveParameters` shows every parameter as the rule uses it. Changed in place.
 func (o AlertRuleOutput) Parameters() pulumi.IntMapOutput {
 	return o.ApplyT(func(v *AlertRule) pulumi.IntMapOutput { return v.Parameters }).(pulumi.IntMapOutput)
 }

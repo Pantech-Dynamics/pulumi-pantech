@@ -51,6 +51,7 @@
         "functionSecret.ts",
         "getAccessPolicy.ts",
         "getAccessPolicyDocument.ts",
+        "getAlertTypes.ts",
         "getApps.ts",
         "getBucket.ts",
         "getCertificate.ts",
