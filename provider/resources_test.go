@@ -134,6 +134,7 @@ func TestExpectedTokens(t *testing.T) {
 		"pantechdynamics_regions":                  "pantech:index/getRegions:getRegions",
 		"pantechdynamics_plans":                    "pantech:index/getPlans:getPlans",
 		"pantechdynamics_kubernetes_cluster_costs": "pantech:index/getKubernetesClusterCosts:getKubernetesClusterCosts",
+		"pantechdynamics_alert_types":              "pantech:index/getAlertTypes:getAlertTypes",
 	}
 	for tf, want := range functions {
 		info := prov.DataSources[tf]
