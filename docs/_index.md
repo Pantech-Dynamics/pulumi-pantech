@@ -662,8 +662,8 @@ ctx.Export("idleMinor", costs.IdleMinor()) // 0 when the nodes cannot be priced 
 
 {{< /chooser >}}
 
-`parameters` is merged by the API: removing a parameter keeps its current value, so set it to the value you want
-instead; `effectiveParameters` shows every parameter as the rule uses it. To stop collecting a cluster's costs, add a
+Removing a parameter from `parameters` puts it back to its default; `effectiveParameters` shows every parameter as
+the rule uses it, and the `pantech.getAlertTypes()` function lists every type with its parameters, defaults and ranges. To stop collecting a cluster's costs, add a
 `pantech.KubernetesCostInsights` with `enabled: false`; this removes the cluster's read-only cost add-on. Amounts are
 in minor units of your currency (kobo, cents), excluding VAT.
 

@@ -13,8 +13,11 @@ All notable changes to this project are documented here. The format follows
     failed sign-ins, an API key used from a new address, a team change, SSH or RDP open to the internet, or high
     outbound traffic. `enabled`, `parameters`, `channels` and `cooldownMinutes` change in place; `effectiveParameters`
     reports every parameter with its default. One rule per type per organization: a second one is refused with an
-    error that names the existing rule to import (by id or by type). Without Pantech Pro it fails with
-    "Pantech Pro required".
+    error that names the existing rule to import (by id or by type). The type and each parameter are checked in
+    preview against the catalogue the API publishes, and removing a parameter puts it back to its default. Without
+    Pantech Pro it fails with "Pantech Pro required"; while a Pro renewal is unpaid and in grace, changes fail with
+    "Pantech Pro renewal failed" and the date to renew by, and a refresh keeps the state with a warning.
+  - New function `getAlertTypes`: every alert type with its parameters, defaults and ranges.
   - New resource `KubernetesCostInsights`: turns collection of a Kubernetes cluster's costs off (or on again) and
     reports how collection is going. Deleting it leaves the setting as it is.
   - New function `getKubernetesClusterCosts`: what a cluster's nodes cost over a window of days, split between
